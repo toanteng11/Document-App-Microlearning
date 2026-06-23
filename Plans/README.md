@@ -14,6 +14,7 @@
 | `02-Pre-Sprint-Preparation.md` | Những quyết định và chuẩn bị cần chốt trước khi phân tích từng sprint |
 | `03-Epic-Backlog-Map.md` | Map từ BA document sang Epic/Feature/Backlog để sau này tách task sprint |
 | `04-Sprint-Planning-Template.md` | Mẫu chuẩn dùng cho từng sprint khi bắt đầu phân tích chi tiết |
+| `Sprint-0/` | Thư mục chi tiết Sprint 0: overview, backend, frontend, database/API, QA/DevOps và task board |
 
 ---
 
@@ -42,18 +43,25 @@ Plans/
 ├── 02-Pre-Sprint-Preparation.md
 ├── 03-Epic-Backlog-Map.md
 ├── 04-Sprint-Planning-Template.md
-├── Sprint-00-Setup-Architecture.md
-├── Sprint-01-Auth-Profile.md
-├── Sprint-02-Course-Catalog.md
-├── Sprint-03-Authoring-Content-Upload.md
-├── Sprint-04-Enrollment-Learning-Progress.md
-├── Sprint-05-Messaging-Ticket-Notification.md
-├── Sprint-06-Admin-Audit.md
-├── Sprint-07-Security-Upload-Hardening.md
-└── Sprint-08-UAT-Production-Readiness.md
+├── Sprint-0/
+│   ├── README.md
+│   ├── 00-Sprint-0-Overview.md
+│   ├── 01-Backend-Foundation-Plan.md
+│   ├── 02-Frontend-Foundation-Plan.md
+│   ├── 03-Database-GraphQL-API-Plan.md
+│   ├── 04-QA-DevOps-Execution-Checklist.md
+│   └── 05-Sprint-0-Task-Board.md
+├── Sprint-1/
+├── Sprint-2/
+├── Sprint-3/
+├── Sprint-4/
+├── Sprint-5/
+├── Sprint-6/
+├── Sprint-7/
+└── Sprint-8/
 ```
 
-Các file sprint chưa tạo ở bước này để tránh đi quá nhanh. Bước hiện tại chỉ tạo phần nền tổng quan và chuẩn bị.
+Các thư mục Sprint 1-8 sẽ được tạo khi bắt đầu phân tích từng sprint, để tránh đi quá nhanh và giữ kế hoạch luôn bám sát scope đã chốt.
 
 ---
 
@@ -63,10 +71,10 @@ Các file sprint chưa tạo ở bước này để tránh đi quá nhanh. Bư�
 |---|---|
 | Product Owner / BA | `00-Code-Planning-Overview.md`, `03-Epic-Backlog-Map.md` |
 | Tech Lead | Tất cả file trong `Plans/` |
-| Backend Developer | `00-Code-Planning-Overview.md`, `01-Development-Methodology.md`, `03-Epic-Backlog-Map.md` |
-| Frontend Developer | `00-Code-Planning-Overview.md`, `01-Development-Methodology.md`, `03-Epic-Backlog-Map.md` |
-| QA | `02-Pre-Sprint-Preparation.md`, `03-Epic-Backlog-Map.md`, `04-Sprint-Planning-Template.md` |
-| DevOps | `02-Pre-Sprint-Preparation.md`, các tài liệu deployment trong `../BA-Documents/11-deployment-cloud-architecture/` |
+| Backend Developer | `00-Code-Planning-Overview.md`, `01-Development-Methodology.md`, `03-Epic-Backlog-Map.md`, `Sprint-0/01-Backend-Foundation-Plan.md` |
+| Frontend Developer | `00-Code-Planning-Overview.md`, `01-Development-Methodology.md`, `03-Epic-Backlog-Map.md`, `Sprint-0/02-Frontend-Foundation-Plan.md` |
+| QA | `02-Pre-Sprint-Preparation.md`, `03-Epic-Backlog-Map.md`, `04-Sprint-Planning-Template.md`, `Sprint-0/04-QA-DevOps-Execution-Checklist.md` |
+| DevOps | `02-Pre-Sprint-Preparation.md`, `Sprint-0/04-QA-DevOps-Execution-Checklist.md`, các tài liệu deployment trong `../BA-Documents/11-deployment-cloud-architecture/` |
 
 ---
 
