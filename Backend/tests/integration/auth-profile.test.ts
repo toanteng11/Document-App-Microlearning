@@ -3,6 +3,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../../src/app/createApp";
 import { UserModel } from "../../src/models/User.model";
 import { RefreshTokenModel } from "../../src/models/RefreshToken.model";
+import { PasswordResetTokenModel } from "../../src/models/PasswordResetToken.model";
 import { hashPassword } from "../../src/modules/auth/password.service";
 import { getMockEmailOutbox, resetMockEmailOutbox } from "../../src/services/email.service";
 import {
@@ -65,6 +66,12 @@ function extractResetTokenFromOutbox(): string {
   return decodeURIComponent(match[1]);
 }
 
+function indexKeys(
+  model: typeof UserModel | typeof RefreshTokenModel | typeof PasswordResetTokenModel
+) {
+  return model.schema.indexes().map(([fields]) => fields);
+}
+
 describe("Auth/Profile GraphQL", () => {
   let app: Awaited<ReturnType<typeof createApp>>;
 
@@ -80,6 +87,32 @@ describe("Auth/Profile GraphQL", () => {
 
   afterAll(async () => {
     await stopMemoryDatabase();
+  });
+
+  it("defines Sprint 1 database indexes and hides secret fields by default", async () => {
+    expect(UserModel.schema.path("password_hash").options.select).toBe(false);
+    expect(RefreshTokenModel.schema.path("token_hash").options.select).toBe(false);
+    expect(PasswordResetTokenModel.schema.path("token_hash").options.select).toBe(false);
+
+    expect(indexKeys(UserModel)).toEqual(
+      expect.arrayContaining([{ email: 1 }, { roles: 1 }, { is_active: 1 }, { created_at: -1 }])
+    );
+    expect(indexKeys(RefreshTokenModel)).toEqual(
+      expect.arrayContaining([
+        { user_id: 1 },
+        { token_hash: 1 },
+        { user_id: 1, revoked_at: 1 },
+        { expires_at: 1 }
+      ])
+    );
+    expect(indexKeys(PasswordResetTokenModel)).toEqual(
+      expect.arrayContaining([
+        { user_id: 1 },
+        { token_hash: 1 },
+        { user_id: 1, used_at: 1, created_at: -1 },
+        { expires_at: 1 }
+      ])
+    );
   });
 
   it("registers a learner and exposes the current user through me", async () => {
@@ -108,6 +141,12 @@ describe("Auth/Profile GraphQL", () => {
     });
     expect(registerResponse.body.data.register.user.password_hash).toBeUndefined();
     expect(registerResponse.headers["set-cookie"]).toBeTruthy();
+
+    const storedUser = await UserModel.findOne({ email: "learner@example.test" }).lean();
+    expect(storedUser?.password_hash).toBeUndefined();
+
+    const storedRefreshToken = await RefreshTokenModel.findOne({ user_id: storedUser?._id }).lean();
+    expect(storedRefreshToken?.token_hash).toBeUndefined();
 
     const meResponse = await agent.post("/graphql").send({ query: meQuery }).expect(200);
 
@@ -169,6 +208,66 @@ describe("Auth/Profile GraphQL", () => {
       code: "BAD_USER_INPUT",
       field: "password"
     });
+  });
+
+  it("rejects invalid login inputs with field-aware validation errors", async () => {
+    const invalidEmailResponse = await request(app)
+      .post("/graphql")
+      .send({
+        query: loginMutation,
+        variables: {
+          email: "not-an-email",
+          password: "Password123"
+        }
+      })
+      .expect(200);
+
+    expect(invalidEmailResponse.body.errors[0].extensions).toMatchObject({
+      code: "BAD_USER_INPUT",
+      field: "email"
+    });
+
+    const missingPasswordResponse = await request(app)
+      .post("/graphql")
+      .send({
+        query: loginMutation,
+        variables: {
+          email: "learner@example.test",
+          password: ""
+        }
+      })
+      .expect(200);
+
+    expect(missingPasswordResponse.body.errors[0].extensions).toMatchObject({
+      code: "BAD_USER_INPUT",
+      field: "password"
+    });
+  });
+
+  it("rejects protected Auth/Profile operations without authentication", async () => {
+    const meResponse = await request(app).post("/graphql").send({ query: meQuery }).expect(200);
+
+    expect(meResponse.body.errors[0].extensions.code).toBe("UNAUTHENTICATED");
+
+    const updateResponse = await request(app)
+      .post("/graphql")
+      .send({
+        query: `
+          mutation UpdateMyProfile($input: UpdateMyProfileInput!) {
+            updateMyProfile(input: $input) {
+              _id
+            }
+          }
+        `,
+        variables: {
+          input: {
+            full_name: "Anonymous Update"
+          }
+        }
+      })
+      .expect(200);
+
+    expect(updateResponse.body.errors[0].extensions.code).toBe("UNAUTHENTICATED");
   });
 
   it("logs in active users and blocks inactive users", async () => {
@@ -266,6 +365,49 @@ describe("Auth/Profile GraphQL", () => {
       bio: "Learning through focused lessons",
       avatar_url: "https://example.test/avatar.png"
     });
+
+    const invalidAvatarResponse = await agent
+      .post("/graphql")
+      .send({
+        query: `
+          mutation UpdateMyProfile($input: UpdateMyProfileInput!) {
+            updateMyProfile(input: $input) {
+              _id
+            }
+          }
+        `,
+        variables: {
+          input: {
+            avatar_url: "not-a-url"
+          }
+        }
+      })
+      .expect(200);
+
+    expect(invalidAvatarResponse.body.errors[0].extensions).toMatchObject({
+      code: "BAD_USER_INPUT",
+      field: "avatar_url"
+    });
+
+    const forbiddenFieldResponse = await agent
+      .post("/graphql")
+      .send({
+        query: `
+          mutation UpdateMyProfile($input: UpdateMyProfileInput!) {
+            updateMyProfile(input: $input) {
+              _id
+            }
+          }
+        `,
+        variables: {
+          input: {
+            email: "changed@example.test"
+          }
+        }
+      })
+      .expect(400);
+
+    expect(forbiddenFieldResponse.body.errors[0].extensions.code).toBe("BAD_USER_INPUT");
   });
 
   it("supports refresh token rotation and logout", async () => {
@@ -352,6 +494,29 @@ describe("Auth/Profile GraphQL", () => {
 
     expect(forgotResponse.body.errors).toBeUndefined();
     expect(forgotResponse.body.data.forgotPassword.success).toBe(true);
+    expect(getMockEmailOutbox()).toHaveLength(1);
+
+    const missingAccountForgotResponse = await request(app)
+      .post("/graphql")
+      .send({
+        query: `
+          mutation ForgotPassword($email: String!) {
+            forgotPassword(email: $email) {
+              success
+              message
+            }
+          }
+        `,
+        variables: {
+          email: "missing@example.test"
+        }
+      })
+      .expect(200);
+
+    expect(missingAccountForgotResponse.body.errors).toBeUndefined();
+    expect(missingAccountForgotResponse.body.data.forgotPassword).toEqual(
+      forgotResponse.body.data.forgotPassword
+    );
     expect(getMockEmailOutbox()).toHaveLength(1);
 
     const resetToken = extractResetTokenFromOutbox();

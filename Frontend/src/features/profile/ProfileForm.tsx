@@ -16,15 +16,24 @@ type ProfileFormProps = {
 
 export function ProfileForm({ user, isSubmitting, fieldErrors = {}, onSubmit }: ProfileFormProps) {
   const [values, setValues] = useState({
-    full_name: user.full_name,
-    email: user.email,
+    full_name: user.full_name ?? "",
+    email: user.email ?? "",
     bio: user.bio ?? "",
     avatar_url: user.avatar_url ?? ""
   });
   const [localErrors, setLocalErrors] = useState<FieldErrors<ProfileFields>>({});
+  const hasChanges =
+    values.full_name.trim() !== (user.full_name ?? "").trim() ||
+    values.bio.trim() !== (user.bio ?? "").trim() ||
+    values.avatar_url.trim() !== (user.avatar_url ?? "").trim();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (!hasChanges) {
+      return;
+    }
+
     const nextErrors = validateProfileForm(values);
     setLocalErrors(nextErrors);
 
@@ -71,7 +80,7 @@ export function ProfileForm({ user, isSubmitting, fieldErrors = {}, onSubmit }: 
         }
       />
       <div className="form-actions">
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" disabled={isSubmitting || !hasChanges}>
           {isSubmitting ? "Đang lưu" : "Lưu hồ sơ"}
         </Button>
       </div>

@@ -94,6 +94,8 @@ export function ProfilePage() {
     );
   }
 
+  const avatarInitial = profile.full_name?.trim().charAt(0).toUpperCase() || "U";
+
   return (
     <section className="surface-panel surface-panel--wide">
       <p className="eyebrow">Hồ sơ</p>
@@ -101,7 +103,7 @@ export function ProfilePage() {
       <p className="lede">Email chỉ đọc trong MVP. Tên, bio và avatar URL có thể cập nhật.</p>
       <div className="profile-summary">
         <div className="avatar-preview" aria-hidden="true">
-          {profile.avatar_url ? <img src={profile.avatar_url} alt="" /> : profile.full_name[0]}
+          {profile.avatar_url ? <img src={profile.avatar_url} alt="" /> : avatarInitial}
         </div>
         <div>
           <strong>{profile.full_name}</strong>

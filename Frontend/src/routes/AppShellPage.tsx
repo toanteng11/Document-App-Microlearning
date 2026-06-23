@@ -8,8 +8,8 @@ export function AppShellPage() {
       <p className="eyebrow">Workspace</p>
       <h1>App shell</h1>
       <p className="lede">
-        Current auth status: <strong>{auth.status}</strong>. Sprint 1 will replace this placeholder
-        with a real session.
+        Current auth status: <strong>{auth.status}</strong>. This protected shell is ready for the
+        next learner, instructor and admin modules.
       </p>
     </section>
   );

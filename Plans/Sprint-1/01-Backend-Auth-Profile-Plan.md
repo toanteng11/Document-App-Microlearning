@@ -19,26 +19,26 @@ Backend Sprint 1 phải biến GraphQL bootstrap thành API auth/profile thật:
 
 ## 2. Current Backend Baseline
 
-| Thành phần hiện có | File hiện tại | Sprint 1 cần làm |
-|---|---|---|
-| Env validation | `Backend/src/config/env.ts` | Thêm auth TTL, admin seed, password hash cost nếu thiếu |
-| Cookie config | `Backend/src/config/cookies.ts` | Hoàn thiện tên cookie, maxAge, secure/sameSite |
-| GraphQL context | `Backend/src/graphql/context.ts` | Parse token, set `context.user` |
-| TypeDefs/resolvers | `Backend/src/graphql/typeDefs/index.ts`, `Backend/src/graphql/resolvers/index.ts` | Thêm Auth/Profile schema/resolver |
-| Auth module folder | `Backend/src/modules/auth/README.md` | Tạo service/helper thật |
-| Users module folder | `Backend/src/modules/users/README.md` | Tạo profile service/resolver helper |
-| Seed admin placeholder | `Backend/src/db/seeds/seed-admin.ts` | Implement idempotent seed |
-| Error classes | `Backend/src/shared/errors/app-error.ts` | Dùng nhất quán cho Auth/Profile |
+| Thành phần hiện có     | File hiện tại                                                                     | Sprint 1 cần làm                                        |
+| ---------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Env validation         | `Backend/src/config/env.ts`                                                       | Thêm auth TTL, admin seed, password hash cost nếu thiếu |
+| Cookie config          | `Backend/src/config/cookies.ts`                                                   | Hoàn thiện tên cookie, maxAge, secure/sameSite          |
+| GraphQL context        | `Backend/src/graphql/context.ts`                                                  | Parse token, set `context.user`                         |
+| TypeDefs/resolvers     | `Backend/src/graphql/typeDefs/index.ts`, `Backend/src/graphql/resolvers/index.ts` | Thêm Auth/Profile schema/resolver                       |
+| Auth module folder     | `Backend/src/modules/auth/README.md`                                              | Tạo service/helper thật                                 |
+| Users module folder    | `Backend/src/modules/users/README.md`                                             | Tạo profile service/resolver helper                     |
+| Seed admin placeholder | `Backend/src/db/seeds/seed-admin.ts`                                              | Implement idempotent seed                               |
+| Error classes          | `Backend/src/shared/errors/app-error.ts`                                          | Dùng nhất quán cho Auth/Profile                         |
 
 ---
 
 ## 3. Dependencies Cần Chốt/Cài Thêm
 
-| Dependency | Mục đích | Ghi chú |
-|---|---|---|
-| `bcryptjs` hoặc tương đương | Hash/compare password | Không tự viết password hash |
-| `jsonwebtoken` hoặc tương đương | Sign/verify access + refresh JWT | Nếu chọn `jose`, cần kiểm tra module CommonJS hiện tại |
-| `@types/jsonwebtoken` nếu dùng `jsonwebtoken` | TypeScript type | Dev dependency |
+| Dependency                                    | Mục đích                         | Ghi chú                                                |
+| --------------------------------------------- | -------------------------------- | ------------------------------------------------------ |
+| `bcryptjs` hoặc tương đương                   | Hash/compare password            | Không tự viết password hash                            |
+| `jsonwebtoken` hoặc tương đương               | Sign/verify access + refresh JWT | Nếu chọn `jose`, cần kiểm tra module CommonJS hiện tại |
+| `@types/jsonwebtoken` nếu dùng `jsonwebtoken` | TypeScript type                  | Dev dependency                                         |
 
 Không lưu password dạng plain text trong bất kỳ env, fixture, log hoặc response nào. Riêng `ADMIN_PASSWORD` trong `.env` local/staging là secret, không commit vào git.
 
@@ -68,14 +68,14 @@ ADMIN_FULL_NAME=System Admin
 
 Validation rules:
 
-| Env | Rule |
-|---|---|
-| `JWT_ACCESS_TTL_MINUTES` | integer 1-60 |
-| `JWT_REFRESH_TTL_DAYS` | integer 1-90 |
-| `BCRYPT_COST` | integer 10-14 cho production baseline |
-| `PASSWORD_RESET_TTL_MINUTES` | integer 5-60, BA mặc định 15 |
-| `ADMIN_EMAIL` | email hợp lệ |
-| `ADMIN_PASSWORD` | min 12 chars, có chữ và số |
+| Env                          | Rule                                  |
+| ---------------------------- | ------------------------------------- |
+| `JWT_ACCESS_TTL_MINUTES`     | integer 1-60                          |
+| `JWT_REFRESH_TTL_DAYS`       | integer 1-90                          |
+| `BCRYPT_COST`                | integer 10-14 cho production baseline |
+| `PASSWORD_RESET_TTL_MINUTES` | integer 5-60, BA mặc định 15          |
+| `ADMIN_EMAIL`                | email hợp lệ                          |
+| `ADMIN_PASSWORD`             | min 12 chars, có chữ và số            |
 
 ---
 
@@ -130,16 +130,16 @@ Backend/tests/
 
 Source: `../../BA-Documents/08-backend-implementation/Mongoose-Model-Spec.md`.
 
-| Field | Rule |
-|---|---|
-| `full_name` | required, trim, 2-100 chars |
-| `email` | required, lowercase, trim, unique |
-| `password_hash` | required, `select: false` |
-| `avatar_url` | optional URL string |
-| `roles` | enum `admin/instructor/learner`, default `["learner"]` |
-| `bio` | optional, max 500 chars |
-| `is_active` | default true |
-| `created_at`, `updated_at` | timestamps |
+| Field                      | Rule                                                   |
+| -------------------------- | ------------------------------------------------------ |
+| `full_name`                | required, trim, 2-100 chars                            |
+| `email`                    | required, lowercase, trim, unique                      |
+| `password_hash`            | required, `select: false`                              |
+| `avatar_url`               | optional URL string                                    |
+| `roles`                    | enum `admin/instructor/learner`, default `["learner"]` |
+| `bio`                      | optional, max 500 chars                                |
+| `is_active`                | default true                                           |
+| `created_at`, `updated_at` | timestamps                                             |
 
 Indexes:
 
@@ -159,16 +159,16 @@ Rules:
 
 ### 6.2 RefreshToken Model
 
-| Field | Rule |
-|---|---|
-| `user_id` | ObjectId ref User |
-| `token_hash` | required, unique, `select: false` |
-| `expires_at` | required, TTL/index |
-| `revoked_at` | optional |
-| `replaced_by` | optional ObjectId for rotation trace |
-| `created_by_ip` | optional |
-| `user_agent` | optional |
-| `created_at` | timestamp |
+| Field           | Rule                                 |
+| --------------- | ------------------------------------ |
+| `user_id`       | ObjectId ref User                    |
+| `token_hash`    | required, unique, `select: false`    |
+| `expires_at`    | required, TTL/index                  |
+| `revoked_at`    | optional                             |
+| `replaced_by`   | optional ObjectId for rotation trace |
+| `created_by_ip` | optional                             |
+| `user_agent`    | optional                             |
+| `created_at`    | timestamp                            |
 
 Rules:
 
@@ -179,15 +179,15 @@ Rules:
 
 ### 6.3 PasswordResetToken Model
 
-| Field | Rule |
-|---|---|
-| `user_id` | ObjectId ref User |
-| `token_hash` | required, unique, `select: false` |
-| `expires_at` | required, 15 minutes default |
-| `used_at` | optional |
-| `requested_by_ip` | optional |
-| `user_agent` | optional |
-| `created_at` | timestamp |
+| Field             | Rule                              |
+| ----------------- | --------------------------------- |
+| `user_id`         | ObjectId ref User                 |
+| `token_hash`      | required, unique, `select: false` |
+| `expires_at`      | required, 15 minutes default      |
+| `used_at`         | optional                          |
+| `requested_by_ip` | optional                          |
+| `user_agent`      | optional                          |
+| `created_at`      | timestamp                         |
 
 Rules:
 
@@ -211,10 +211,10 @@ validatePasswordPolicy(password: string): void
 
 Policy:
 
-| Rule | Error |
-|---|---|
-| min 8 chars | `BAD_USER_INPUT`, field `password` |
-| contains letter and number | `BAD_USER_INPUT`, field `password` |
+| Rule                                 | Error                                        |
+| ------------------------------------ | -------------------------------------------- |
+| min 8 chars                          | `BAD_USER_INPUT`, field `password`           |
+| contains letter and number           | `BAD_USER_INPUT`, field `password`           |
 | new password equals current password | Prefer `BAD_USER_INPUT`, field `newPassword` |
 
 ### 7.2 TokenService
@@ -233,12 +233,12 @@ revokeAllRefreshTokens(userId): Promise<void>
 
 Claims tối thiểu:
 
-| Claim | Access | Refresh |
-|---|---:|---:|
-| `sub` user id | Yes | Yes |
-| `roles` | Yes | Optional |
-| `type` | `access` | `refresh` |
-| `iat`, `exp` | Yes | Yes |
+| Claim         |   Access |   Refresh |
+| ------------- | -------: | --------: |
+| `sub` user id |      Yes |       Yes |
+| `roles`       |      Yes |  Optional |
+| `type`        | `access` | `refresh` |
+| `iat`, `exp`  |      Yes |       Yes |
 
 ### 7.3 AuthService.register
 
@@ -262,10 +262,10 @@ Steps:
 
 Errors:
 
-| Condition | Error |
-|---|---|
-| Duplicate email | `CONFLICT`, field `email` |
-| Invalid input | `BAD_USER_INPUT`, field-specific |
+| Condition       | Error                            |
+| --------------- | -------------------------------- |
+| Duplicate email | `CONFLICT`, field `email`        |
+| Invalid input   | `BAD_USER_INPUT`, field-specific |
 
 ### 7.4 AuthService.login
 
@@ -416,11 +416,11 @@ requireAnyRole(user, roles): void
 
 Rules:
 
-| Guard | Error |
-|---|---|
-| Missing user | `UNAUTHENTICATED` |
+| Guard         | Error                      |
+| ------------- | -------------------------- |
+| Missing user  | `UNAUTHENTICATED`          |
 | Inactive user | `FORBIDDEN` locked account |
-| Missing role | `FORBIDDEN` |
+| Missing role  | `FORBIDDEN`                |
 
 ---
 
@@ -450,11 +450,11 @@ updateMyProfile(input: UpdateMyProfileInput!): User!
 
 Allowed fields:
 
-| Field | Rule |
-|---|---|
-| `full_name` | optional, 2-100 chars |
-| `bio` | optional, max 500 chars |
-| `avatar_url` | optional, valid URL |
+| Field        | Rule                    |
+| ------------ | ----------------------- |
+| `full_name`  | optional, 2-100 chars   |
+| `bio`        | optional, max 500 chars |
+| `avatar_url` | optional, valid URL     |
 
 Forbidden:
 
@@ -503,7 +503,10 @@ type Mutation {
   refreshToken: RefreshTokenPayload!
   forgotPassword(email: String!): SuccessResponse!
   resetPassword(token: String!, newPassword: String!): SuccessResponse!
-  changePassword(currentPassword: String!, newPassword: String!): SuccessResponse!
+  changePassword(
+    currentPassword: String!
+    newPassword: String!
+  ): SuccessResponse!
   updateMyProfile(input: UpdateMyProfileInput!): User!
 }
 ```
@@ -548,27 +551,27 @@ Expected:
 
 ## 12. Backend Test Plan
 
-| Test ID | Level | Scenario | Expected |
-|---|---|---|---|
-| BE-AUTH-01 | Integration | Register valid learner | User created, role learner, no password hash returned |
-| BE-AUTH-02 | Integration | Register duplicate email | `CONFLICT`, field `email` |
-| BE-AUTH-03 | Integration | Register weak password | `BAD_USER_INPUT`, field `password` |
-| BE-AUTH-04 | Integration | Login valid | AuthPayload + cookies set |
-| BE-AUTH-05 | Integration | Login wrong password | `UNAUTHENTICATED`, no user leak |
-| BE-AUTH-06 | Integration | Login inactive user | `FORBIDDEN`, locked account message |
-| BE-AUTH-07 | Integration | `me` without auth | `UNAUTHENTICATED` |
-| BE-AUTH-08 | Integration | `me` with auth | Returns current user |
-| BE-AUTH-09 | Integration | Refresh token valid | New access token returned |
-| BE-AUTH-10 | Integration | Logout | Refresh token revoked, cookies cleared |
-| BE-AUTH-11 | Integration | Forgot password existing email | Safe success, reset token hash created |
-| BE-AUTH-12 | Integration | Forgot password unknown email | Safe success, no user leak |
-| BE-AUTH-13 | Integration | Reset password valid token | Password changed, token used, refresh revoked |
-| BE-AUTH-14 | Integration | Reset password reused token | `BAD_USER_INPUT` |
-| BE-AUTH-15 | Integration | Change password wrong current password | `UNAUTHENTICATED` or `BAD_USER_INPUT` safe message |
-| BE-PROFILE-01 | Integration | Get my profile | Current user returned |
-| BE-PROFILE-02 | Integration | Update name/bio | User updated |
-| BE-PROFILE-03 | Integration | Attempt update email | Ignored or `BAD_USER_INPUT`, email unchanged |
-| BE-SEED-01 | Unit/Script | Run seed admin twice | One admin user, no duplicate |
+| Test ID       | Level       | Scenario                               | Expected                                              |
+| ------------- | ----------- | -------------------------------------- | ----------------------------------------------------- |
+| BE-AUTH-01    | Integration | Register valid learner                 | User created, role learner, no password hash returned |
+| BE-AUTH-02    | Integration | Register duplicate email               | `CONFLICT`, field `email`                             |
+| BE-AUTH-03    | Integration | Register weak password                 | `BAD_USER_INPUT`, field `password`                    |
+| BE-AUTH-04    | Integration | Login valid                            | AuthPayload + cookies set                             |
+| BE-AUTH-05    | Integration | Login wrong password                   | `UNAUTHENTICATED`, no user leak                       |
+| BE-AUTH-06    | Integration | Login inactive user                    | `FORBIDDEN`, locked account message                   |
+| BE-AUTH-07    | Integration | `me` without auth                      | `UNAUTHENTICATED`                                     |
+| BE-AUTH-08    | Integration | `me` with auth                         | Returns current user                                  |
+| BE-AUTH-09    | Integration | Refresh token valid                    | New access token returned                             |
+| BE-AUTH-10    | Integration | Logout                                 | Refresh token revoked, cookies cleared                |
+| BE-AUTH-11    | Integration | Forgot password existing email         | Safe success, reset token hash created                |
+| BE-AUTH-12    | Integration | Forgot password unknown email          | Safe success, no user leak                            |
+| BE-AUTH-13    | Integration | Reset password valid token             | Password changed, token used, refresh revoked         |
+| BE-AUTH-14    | Integration | Reset password reused token            | `BAD_USER_INPUT`                                      |
+| BE-AUTH-15    | Integration | Change password wrong current password | `UNAUTHENTICATED` or `BAD_USER_INPUT` safe message    |
+| BE-PROFILE-01 | Integration | Get my profile                         | Current user returned                                 |
+| BE-PROFILE-02 | Integration | Update name/bio                        | User updated                                          |
+| BE-PROFILE-03 | Integration | Attempt update email                   | Ignored or `BAD_USER_INPUT`, email unchanged          |
+| BE-SEED-01    | Unit/Script | Run seed admin twice                   | One admin user, no duplicate                          |
 
 Map to BA test cases:
 
@@ -581,17 +584,16 @@ Map to BA test cases:
 
 ## 13. Backend Acceptance Checklist
 
-- [ ] Models have indexes matching BA.
-- [ ] Password hash uses approved dependency and cost env.
-- [ ] Refresh/reset tokens stored as hash only.
-- [ ] Sensitive fields use `select: false`.
-- [ ] Resolver remains thin.
-- [ ] Service owns validation + business rules.
-- [ ] Cookies are HttpOnly and environment-aware.
-- [ ] Auth context never throws raw JWT errors to client.
-- [ ] `forgotPassword` does not reveal email existence.
-- [ ] `resetPassword` one-time token enforced.
-- [ ] `changePassword` revokes/clears sessions according to documented rule.
-- [ ] `me/getMyProfile/updateMyProfile` require auth.
-- [ ] Existing `serverInfo`, health, ready and payment mock dev demo still pass.
-
+- [x] Models have indexes matching BA.
+- [x] Password hash uses approved dependency and cost env.
+- [x] Refresh/reset tokens stored as hash only.
+- [x] Sensitive fields use `select: false`.
+- [x] Resolver remains thin.
+- [x] Service owns validation + business rules.
+- [x] Cookies are HttpOnly and environment-aware.
+- [x] Auth context never throws raw JWT errors to client.
+- [x] `forgotPassword` does not reveal email existence.
+- [x] `resetPassword` one-time token enforced.
+- [x] `changePassword` revokes/clears sessions according to documented rule.
+- [x] `me/getMyProfile/updateMyProfile` require auth.
+- [x] Existing `serverInfo`, health, ready and payment mock dev demo still pass.

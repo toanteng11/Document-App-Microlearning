@@ -27,6 +27,7 @@ export function ResetPasswordPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const shouldShowResetRequestLink = !token || Boolean(formError);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -101,6 +102,11 @@ export function ResetPasswordPage() {
           <Button type="submit" disabled={isSubmitting || !token}>
             {isSubmitting ? "Đang lưu" : "Lưu mật khẩu mới"}
           </Button>
+          {shouldShowResetRequestLink ? (
+            <Button variant="secondary" asChild>
+              <Link to="/forgot-password">Yêu cầu liên kết mới</Link>
+            </Button>
+          ) : null}
           <Button variant="ghost" asChild>
             <Link to="/login">Đăng nhập</Link>
           </Button>

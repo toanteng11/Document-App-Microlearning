@@ -97,5 +97,9 @@ describe("Auth pages", () => {
 
     expect(screen.getByText(/thiếu token/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Lưu mật khẩu mới" })).toBeDisabled();
+    expect(screen.getByRole("link", { name: "Yêu cầu liên kết mới" })).toHaveAttribute(
+      "href",
+      "/forgot-password"
+    );
   });
 });

@@ -103,6 +103,109 @@ curl -X POST http://localhost:4000/graphql \
 
 The `/ready` endpoint should return `status: "ready"` when MongoDB is connected.
 
+## Apollo Sandbox Testing
+
+Open:
+
+```text
+http://localhost:4000/graphql
+```
+
+Start with a public query:
+
+```graphql
+query ServerInfo {
+  serverInfo {
+    name
+    environment
+    requestId
+    time
+  }
+}
+```
+
+Then register or login before testing authenticated queries such as `me`.
+
+```graphql
+mutation Register($input: RegisterInput!) {
+  register(input: $input) {
+    accessToken
+    user {
+      _id
+      full_name
+      email
+      roles
+      is_active
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "input": {
+    "full_name": "Learner One",
+    "email": "learner@example.test",
+    "password": "Password123"
+  }
+}
+```
+
+If Apollo Sandbox does not preserve cookies, copy `accessToken` from `register` or `login`
+and add it in the Headers tab:
+
+```json
+{
+  "Authorization": "Bearer <accessToken>"
+}
+```
+
+Then test:
+
+```graphql
+query Me {
+  me {
+    _id
+    full_name
+    email
+    avatar_url
+    bio
+    roles
+    is_active
+  }
+}
+```
+
+In local development, CORS allows:
+
+- `http://localhost:5173`
+- `http://127.0.0.1:5173`
+- `http://localhost:4000`
+- `http://127.0.0.1:4000`
+- `https://studio.apollographql.com`
+- `https://sandbox.embed.apollographql.com`
+
+Restart the backend after changing CORS or `.env` values.
+
+## Port 4000 Troubleshooting
+
+If `npm run dev` fails with `EADDRINUSE`, another backend process is already using port
+`4000`. Find and stop it:
+
+```powershell
+Get-NetTCPConnection -LocalPort 4000 | Select-Object OwningProcess
+Get-Process -Id <PID>
+Stop-Process -Id <PID>
+```
+
+Then start the backend again:
+
+```bash
+npm run dev
+```
+
 ## Auth/Profile GraphQL Smoke
 
 Register learner:

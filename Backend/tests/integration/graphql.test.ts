@@ -34,6 +34,109 @@ describe("GraphQL bootstrap", () => {
     expect(response.body.data.serverInfo.time).toBeTruthy();
   });
 
+  it("exposes the Sprint 1 operation contract without sensitive token/user fields", async () => {
+    const app = await createApp();
+
+    const response = await request(app)
+      .post("/graphql")
+      .send({
+        query: `
+          query SprintOneContract {
+            userType: __type(name: "User") {
+              fields {
+                name
+              }
+            }
+            refreshTokenType: __type(name: "RefreshToken") {
+              name
+            }
+            passwordResetTokenType: __type(name: "PasswordResetToken") {
+              name
+            }
+            queryType: __schema {
+              queryType {
+                fields {
+                  name
+                }
+              }
+              mutationType {
+                fields {
+                  name
+                }
+              }
+            }
+          }
+        `
+      })
+      .expect(200);
+
+    const userFields = response.body.data.userType.fields.map(
+      (field: { name: string }) => field.name
+    );
+    const queryFields = response.body.data.queryType.queryType.fields.map(
+      (field: { name: string }) => field.name
+    );
+    const mutationFields = response.body.data.queryType.mutationType.fields.map(
+      (field: { name: string }) => field.name
+    );
+
+    expect(userFields).toEqual(
+      expect.arrayContaining([
+        "_id",
+        "full_name",
+        "email",
+        "avatar_url",
+        "roles",
+        "bio",
+        "is_active",
+        "created_at",
+        "updated_at"
+      ])
+    );
+    expect(userFields).not.toContain("password_hash");
+    expect(response.body.data.refreshTokenType).toBeNull();
+    expect(response.body.data.passwordResetTokenType).toBeNull();
+    expect(queryFields).toEqual(expect.arrayContaining(["me", "getMyProfile"]));
+    expect(mutationFields).toEqual(
+      expect.arrayContaining([
+        "register",
+        "login",
+        "logout",
+        "refreshToken",
+        "forgotPassword",
+        "resetPassword",
+        "changePassword",
+        "updateMyProfile"
+      ])
+    );
+    expect(mutationFields).not.toContain("requestPasswordReset");
+  });
+
+  it.each(["https://studio.apollographql.com", "https://sandbox.embed.apollographql.com"])(
+    "allows Apollo Sandbox origin %s in local/test environments",
+    async (origin) => {
+      const app = await createApp();
+
+      const response = await request(app)
+        .post("/graphql")
+        .set("Origin", origin)
+        .send({
+          query: `
+          query ServerInfo {
+            serverInfo {
+              name
+            }
+          }
+        `
+        })
+        .expect(200);
+
+      expect(response.headers["access-control-allow-origin"]).toBe(origin);
+      expect(response.body.errors).toBeUndefined();
+      expect(response.body.data.serverInfo.name).toBe("microlearning-api");
+    }
+  );
+
   it("returns a safe error envelope for invalid GraphQL operations", async () => {
     const app = await createApp();
 

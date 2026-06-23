@@ -19,15 +19,15 @@ Frontend Sprint 1 phải đạt:
 
 ## 2. Current Frontend Baseline
 
-| Thành phần hiện có | File hiện tại | Sprint 1 cần làm |
-|---|---|---|
-| Router | `Frontend/src/app/router.tsx` | Thêm routes Auth/Profile và guards |
-| AuthProvider placeholder | `Frontend/src/features/auth/AuthProvider.tsx` | Gọi `me`, quản lý session thật |
-| Auth context | `Frontend/src/features/auth/auth-context.ts` | Mở rộng user/status/actions |
-| Apollo client | `Frontend/src/graphql/client.ts` | Thêm unauthenticated handling, optional CSRF header |
-| Error map | `Frontend/src/graphql/errorMap.ts` | Map auth/profile error cụ thể |
-| Shared components | `Frontend/src/shared/components/*` | Dùng cho form/loading/error |
-| Layout | `Frontend/src/app/layouts/*` | PublicLayout/AppLayout dùng cho Auth/Profile |
+| Thành phần hiện có       | File hiện tại                                 | Sprint 1 cần làm                                    |
+| ------------------------ | --------------------------------------------- | --------------------------------------------------- |
+| Router                   | `Frontend/src/app/router.tsx`                 | Thêm routes Auth/Profile và guards                  |
+| AuthProvider placeholder | `Frontend/src/features/auth/AuthProvider.tsx` | Gọi `me`, quản lý session thật                      |
+| Auth context             | `Frontend/src/features/auth/auth-context.ts`  | Mở rộng user/status/actions                         |
+| Apollo client            | `Frontend/src/graphql/client.ts`              | Thêm unauthenticated handling, optional CSRF header |
+| Error map                | `Frontend/src/graphql/errorMap.ts`            | Map auth/profile error cụ thể                       |
+| Shared components        | `Frontend/src/shared/components/*`            | Dùng cho form/loading/error                         |
+| Layout                   | `Frontend/src/app/layouts/*`                  | PublicLayout/AppLayout dùng cho Auth/Profile        |
 
 ---
 
@@ -35,23 +35,23 @@ Frontend Sprint 1 phải đạt:
 
 Source: `../../BA-Documents/09-frontend-implementation/Route-Map.md`.
 
-| Screen | Route | Layout | Guard | API |
-|---|---|---|---|---|
-| `SCR-AUTH-01` Login | `/login` | PublicLayout | `publicOnly` | `login` |
-| `SCR-AUTH-02` Register | `/register` | PublicLayout | `publicOnly` | `register` |
-| `SCR-AUTH-03` Forgot Password | `/forgot-password` | PublicLayout | `publicOnly` | `forgotPassword` |
-| `SCR-AUTH-04` Reset Password | `/reset-password?token=` | PublicLayout | `publicOnly` | `resetPassword` |
-| `SCR-CMN-04` Profile | `/profile` | AppLayout | `authRequired` | `getMyProfile`, `updateMyProfile` |
+| Screen                        | Route                    | Layout       | Guard          | API                               |
+| ----------------------------- | ------------------------ | ------------ | -------------- | --------------------------------- |
+| `SCR-AUTH-01` Login           | `/login`                 | PublicLayout | `publicOnly`   | `login`                           |
+| `SCR-AUTH-02` Register        | `/register`              | PublicLayout | `publicOnly`   | `register`                        |
+| `SCR-AUTH-03` Forgot Password | `/forgot-password`       | PublicLayout | `publicOnly`   | `forgotPassword`                  |
+| `SCR-AUTH-04` Reset Password  | `/reset-password?token=` | PublicLayout | `publicOnly`   | `resetPassword`                   |
+| `SCR-CMN-04` Profile          | `/profile`               | AppLayout    | `authRequired` | `getMyProfile`, `updateMyProfile` |
 
 Existing routes to keep working:
 
-| Route | Sprint 1 rule |
-|---|---|
-| `/` | Public home vẫn chạy |
-| `/dev/health` | Dev smoke vẫn chạy |
-| `/dev/payment-demo` | Dev demo vẫn chạy |
+| Route                  | Sprint 1 rule                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `/`                    | Public home vẫn chạy                                                                                                           |
+| `/dev/health`          | Dev smoke vẫn chạy                                                                                                             |
+| `/dev/payment-demo`    | Dev demo vẫn chạy                                                                                                              |
 | `/payments/:sessionId` | Khi auth guard có thật, route này nên dùng learner guard theo BA; nếu payment mock chưa dùng auth thật, giữ dev demo tách biệt |
-| `/app` | Có thể redirect/protect bằng `authRequired` hoặc giữ placeholder protected |
+| `/app`                 | Có thể redirect/protect bằng `authRequired` hoặc giữ placeholder protected                                                     |
 
 ---
 
@@ -131,8 +131,16 @@ type AuthUser = {
 type AuthContextValue = {
   status: AuthStatus;
   user: AuthUser | null;
-  login(input: { email: string; password: string; next?: string }): Promise<void>;
-  register(input: { full_name: string; email: string; password: string }): Promise<void>;
+  login(input: {
+    email: string;
+    password: string;
+    next?: string;
+  }): Promise<void>;
+  register(input: {
+    full_name: string;
+    email: string;
+    password: string;
+  }): Promise<void>;
   logout(): Promise<void>;
   refreshSession(): Promise<boolean>;
   refetchMe(): Promise<void>;
@@ -155,10 +163,10 @@ Boot rule:
 
 Use for `/login`, `/register`, `/forgot-password`, `/reset-password`.
 
-| Auth state | Behavior |
-|---|---|
-| loading | show route-level loading |
-| anonymous | render page |
+| Auth state    | Behavior                                         |
+| ------------- | ------------------------------------------------ |
+| loading       | show route-level loading                         |
+| anonymous     | render page                                      |
 | authenticated | redirect dashboard by role or `next` safe target |
 
 Dashboard priority:
@@ -173,18 +181,18 @@ If target dashboard route chưa có ở Sprint 1, fallback `/app` hoặc `/profi
 
 Use for `/profile` and optionally `/app`.
 
-| Auth state | Behavior |
-|---|---|
-| loading | show route-level loading |
-| anonymous | redirect `/login?next=<current path>` |
-| authenticated | render page |
+| Auth state    | Behavior                              |
+| ------------- | ------------------------------------- |
+| loading       | show route-level loading              |
+| anonymous     | redirect `/login?next=<current path>` |
+| authenticated | render page                           |
 
 ### 6.3 roleRequired
 
 Baseline function for later sprint:
 
 ```ts
-roleRequired(["learner" | "instructor" | "admin"])
+roleRequired(["learner" | "instructor" | "admin"]);
 ```
 
 Sprint 1 only needs guard utility ready; full role screens come later.
@@ -230,32 +238,48 @@ query GetMyProfile {
 ```graphql
 mutation Register($input: RegisterInput!) {
   register(input: $input) {
-    user { ...CurrentUserFields }
+    user {
+      ...CurrentUserFields
+    }
     accessToken
   }
 }
 
 mutation Login($email: String!, $password: String!) {
   login(email: $email, password: $password) {
-    user { ...CurrentUserFields }
+    user {
+      ...CurrentUserFields
+    }
     accessToken
   }
 }
 
 mutation Logout {
-  logout { success message }
+  logout {
+    success
+    message
+  }
 }
 
 mutation ForgotPassword($email: String!) {
-  forgotPassword(email: $email) { success message }
+  forgotPassword(email: $email) {
+    success
+    message
+  }
 }
 
 mutation ResetPassword($token: String!, $newPassword: String!) {
-  resetPassword(token: $token, newPassword: $newPassword) { success message }
+  resetPassword(token: $token, newPassword: $newPassword) {
+    success
+    message
+  }
 }
 
 mutation ChangePassword($currentPassword: String!, $newPassword: String!) {
-  changePassword(currentPassword: $currentPassword, newPassword: $newPassword) { success message }
+  changePassword(currentPassword: $currentPassword, newPassword: $newPassword) {
+    success
+    message
+  }
 }
 
 mutation UpdateMyProfile($input: UpdateMyProfileInput!) {
@@ -278,19 +302,19 @@ Note:
 
 Fields:
 
-| Field | Rule |
-|---|---|
-| email | required, valid email |
-| password | required |
+| Field    | Rule                  |
+| -------- | --------------------- |
+| email    | required, valid email |
+| password | required              |
 
 States:
 
-| State | UI |
-|---|---|
-| loading submit | Disable submit, keep field values |
-| invalid credentials | Inline alert, do not say whether email exists |
-| locked account | Inline alert "Tài khoản đã bị khóa" |
-| success | Redirect to `next` if safe, else dashboard fallback |
+| State               | UI                                                  |
+| ------------------- | --------------------------------------------------- |
+| loading submit      | Disable submit, keep field values                   |
+| invalid credentials | Inline alert, do not say whether email exists       |
+| locked account      | Inline alert "Tài khoản đã bị khóa"                 |
+| success             | Redirect to `next` if safe, else dashboard fallback |
 
 Links:
 
@@ -301,11 +325,11 @@ Links:
 
 Fields:
 
-| Field | Rule |
-|---|---|
-| full_name | 2-100 chars |
-| email | valid email |
-| password | min 8, has letter + number |
+| Field     | Rule                       |
+| --------- | -------------------------- |
+| full_name | 2-100 chars                |
+| email     | valid email                |
+| password  | min 8, has letter + number |
 
 States:
 
@@ -317,8 +341,8 @@ States:
 
 Fields:
 
-| Field | Rule |
-|---|---|
+| Field | Rule        |
+| ----- | ----------- |
 | email | valid email |
 
 Important:
@@ -334,9 +358,9 @@ Input source:
 
 Fields:
 
-| Field | Rule |
-|---|---|
-| newPassword | min 8, has letter + number |
+| Field           | Rule                              |
+| --------------- | --------------------------------- |
+| newPassword     | min 8, has letter + number        |
 | confirmPassword | equals newPassword, frontend-only |
 
 States:
@@ -349,11 +373,11 @@ States:
 
 Fields:
 
-| Field | Rule |
-|---|---|
-| full_name | editable, 2-100 chars |
-| email | read-only |
-| bio | editable, max 500 chars |
+| Field      | Rule                                                      |
+| ---------- | --------------------------------------------------------- |
+| full_name  | editable, 2-100 chars                                     |
+| email      | read-only                                                 |
+| bio        | editable, max 500 chars                                   |
 | avatar_url | editable URL baseline or hidden if avatar upload deferred |
 
 States:
@@ -376,13 +400,13 @@ Avatar:
 
 Use frontend validation matching `../../BA-Documents/09-frontend-implementation/Form-Validation-Spec.md`.
 
-| Form | Field | Message |
-|---|---|---|
-| Register | full_name | `Họ tên cần từ 2 đến 100 ký tự` |
-| Login/Register/Forgot | email | `Email không hợp lệ` |
-| Register/Reset | password | `Mật khẩu cần tối thiểu 8 ký tự và gồm chữ, số` |
-| Login | password | `Vui lòng nhập mật khẩu` |
-| Profile | bio | `Bio không vượt quá 500 ký tự` |
+| Form                  | Field     | Message                                         |
+| --------------------- | --------- | ----------------------------------------------- |
+| Register              | full_name | `Họ tên cần từ 2 đến 100 ký tự`                 |
+| Login/Register/Forgot | email     | `Email không hợp lệ`                            |
+| Register/Reset        | password  | `Mật khẩu cần tối thiểu 8 ký tự và gồm chữ, số` |
+| Login                 | password  | `Vui lòng nhập mật khẩu`                        |
+| Profile               | bio       | `Bio không vượt quá 500 ký tự`                  |
 
 Field error mapping:
 
@@ -403,14 +427,14 @@ else:
 
 Update `Frontend/src/graphql/errorMap.ts` to cover:
 
-| Code | UI behavior |
-|---|---|
-| `BAD_USER_INPUT` | Field error if field exists |
-| `CONFLICT` | Email duplicate or domain conflict |
-| `UNAUTHENTICATED` | Redirect login with `next` |
-| `FORBIDDEN` | Forbidden/locked account state |
-| `RATE_LIMITED` | Disable retry briefly |
-| `INTERNAL_SERVER_ERROR` | Safe message with requestId |
+| Code                    | UI behavior                        |
+| ----------------------- | ---------------------------------- |
+| `BAD_USER_INPUT`        | Field error if field exists        |
+| `CONFLICT`              | Email duplicate or domain conflict |
+| `UNAUTHENTICATED`       | Redirect login with `next`         |
+| `FORBIDDEN`             | Forbidden/locked account state     |
+| `RATE_LIMITED`          | Disable retry briefly              |
+| `INTERNAL_SERVER_ERROR` | Safe message with requestId        |
 
 Optional Sprint 1:
 
@@ -423,11 +447,11 @@ Optional Sprint 1:
 
 If backend enables CSRF in Sprint 1:
 
-| Item | Rule |
-|---|---|
-| CSRF source | Read non-HttpOnly `csrfToken` cookie or bootstrap value |
-| Header | Send `X-CSRF-Token` for mutations |
-| Missing token | Show safe error and allow refresh/retry |
+| Item          | Rule                                                    |
+| ------------- | ------------------------------------------------------- |
+| CSRF source   | Read non-HttpOnly `csrfToken` cookie or bootstrap value |
+| Header        | Send `X-CSRF-Token` for mutations                       |
+| Missing token | Show safe error and allow refresh/retry                 |
 
 Do not block AuthProvider design on CSRF if backend chooses staged rollout, but document env state in sprint report.
 
@@ -435,36 +459,35 @@ Do not block AuthProvider design on CSRF if backend chooses staged rollout, but 
 
 ## 12. Frontend Test Plan
 
-| Test ID | Level | Scenario | Expected |
-|---|---|---|---|
-| FE-AUTH-01 | Component | Login form validates email/password | Field errors shown |
-| FE-AUTH-02 | Component | Login success | AuthProvider user set, redirect called |
-| FE-AUTH-03 | Component | Login locked account | Locked message shown |
-| FE-AUTH-04 | Component | Register weak password | Password field error |
-| FE-AUTH-05 | Component | Register duplicate email | Email field error |
-| FE-AUTH-06 | Component | Forgot password submit | Safe success message |
-| FE-AUTH-07 | Component | Reset password missing token | Error + forgot CTA |
-| FE-AUTH-08 | Component | Reset password success | Success + login CTA |
-| FE-AUTH-09 | Unit/Component | authRequired anonymous | Redirect `/login?next=` |
-| FE-AUTH-10 | Unit/Component | publicOnly authenticated | Redirect dashboard fallback |
-| FE-PROFILE-01 | Component | Profile loads current user | Fields populated |
-| FE-PROFILE-02 | Component | Profile update valid | Success state/refetch |
-| FE-PROFILE-03 | Component | Email is read-only | User cannot edit email |
+| Test ID       | Level          | Scenario                            | Expected                               |
+| ------------- | -------------- | ----------------------------------- | -------------------------------------- |
+| FE-AUTH-01    | Component      | Login form validates email/password | Field errors shown                     |
+| FE-AUTH-02    | Component      | Login success                       | AuthProvider user set, redirect called |
+| FE-AUTH-03    | Component      | Login locked account                | Locked message shown                   |
+| FE-AUTH-04    | Component      | Register weak password              | Password field error                   |
+| FE-AUTH-05    | Component      | Register duplicate email            | Email field error                      |
+| FE-AUTH-06    | Component      | Forgot password submit              | Safe success message                   |
+| FE-AUTH-07    | Component      | Reset password missing token        | Error + forgot CTA                     |
+| FE-AUTH-08    | Component      | Reset password success              | Success + login CTA                    |
+| FE-AUTH-09    | Unit/Component | authRequired anonymous              | Redirect `/login?next=`                |
+| FE-AUTH-10    | Unit/Component | publicOnly authenticated            | Redirect dashboard fallback            |
+| FE-PROFILE-01 | Component      | Profile loads current user          | Fields populated                       |
+| FE-PROFILE-02 | Component      | Profile update valid                | Success state/refetch                  |
+| FE-PROFILE-03 | Component      | Email is read-only                  | User cannot edit email                 |
 
 ---
 
 ## 13. Frontend Acceptance Checklist
 
-- [ ] Routes match BA route map.
-- [ ] AuthProvider has real `loading/authenticated/anonymous`.
-- [ ] No JWT localStorage/sessionStorage.
-- [ ] `credentials: "include"` remains configured.
-- [ ] Field validation matches BA messages.
-- [ ] Server field errors map to fields.
-- [ ] Forgot password response is safe and generic.
-- [ ] Reset password handles missing/expired token.
-- [ ] Profile email is read-only.
-- [ ] Protected route preserves `next`.
-- [ ] Public-only route redirects authenticated users.
-- [ ] Existing home/dev health/payment demo routes still work.
-
+- [x] Routes match BA route map.
+- [x] AuthProvider has real `loading/authenticated/anonymous`.
+- [x] No JWT localStorage/sessionStorage.
+- [x] `credentials: "include"` remains configured.
+- [x] Field validation matches BA messages.
+- [x] Server field errors map to fields.
+- [x] Forgot password response is safe and generic.
+- [x] Reset password handles missing/expired token.
+- [x] Profile email is read-only.
+- [x] Protected route preserves `next`.
+- [x] Public-only route redirects authenticated users.
+- [x] Existing home/dev health/payment demo routes still work.
