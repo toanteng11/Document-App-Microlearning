@@ -237,7 +237,7 @@ Steps:
 2. Load course.
 3. Ensure `status = published`.
 4. Ensure actor is not course instructor unless actor also intentionally uses learner profile and policy allows; default reject owner.
-5. If `price > 0`, throw `PAYMENT_REQUIRED`.
+5. If `price > 0`, require successful `payment_sessions.status = paid` for this learner/course, otherwise return a domain error instructing frontend to create payment session.
 6. Find existing enrollment by `(learner_id, course_id)`.
 7. If active/completed, throw `CONFLICT`.
 8. If cancelled, reactivate same enrollment:
@@ -252,6 +252,42 @@ Steps:
 
 Decision:
 - `enrolled_at` should update on re-enroll if product treats it as new learning attempt. Keep original only if analytics need first enrollment date.
+
+### `createPaymentSession(courseId, actor)`
+
+Steps:
+
+1. Require learner role.
+2. Load course and ensure `status = published`.
+3. Reject if `price <= 0`; free course must use `enrollCourse`.
+4. Reject if actor owns the course.
+5. Reject if active/completed enrollment already exists.
+6. Expire any previous pending session for same learner/course if it is past `expires_at`.
+7. Create or return active pending payment session with:
+   - `learner_id`
+   - `course_id`
+   - `amount = course.price`
+   - `currency = VND` by default
+   - `status = pending`
+   - `expires_at = now + configured countdown`
+8. Return session to frontend checkout screen.
+
+### `confirmPaymentSession(sessionId, actor)`
+
+Steps:
+
+1. Require learner role.
+2. Load session by id and owner.
+3. Reject if session expired/cancelled.
+4. If session already paid and enrollment exists, return current result idempotently.
+5. Mark session `paid`, set `paid_at`.
+6. Create/reactivate enrollment for the course.
+7. Create notification enrollment success.
+8. Return `PaymentResult` with session and enrollment.
+
+MVP note:
+- This is an internal/mock payment confirmation. It does not call bank/payment provider.
+- Real provider checkout, webhook verification, refund and revenue report are future scope.
 
 ### `cancelEnrollment(enrollmentId, actor)`
 

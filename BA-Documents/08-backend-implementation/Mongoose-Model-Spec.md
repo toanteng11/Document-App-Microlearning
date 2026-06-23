@@ -217,7 +217,37 @@ Re-enroll:
 
 ---
 
-## 9. LessonProgress Model
+## 9. PaymentSession Model
+
+| Field | Type | Required | Default/Rule |
+|---|---|---:|---|
+| `learner_id` | ObjectId | Yes | ref users |
+| `course_id` | ObjectId | Yes | ref courses |
+| `amount` | Number | Yes | snapshot from course price, min 0 |
+| `currency` | String | Yes | default `VND` |
+| `status` | String | Yes | `pending/paid/expired/cancelled`, default pending |
+| `expires_at` | Date | Yes | checkout countdown deadline |
+| `paid_at` | Date | No | set when mock payment confirmed |
+| `enrollment_id` | ObjectId | No | ref enrollments after paid |
+| `created_at` | Date | Yes | auto |
+| `updated_at` | Date | Yes | auto |
+
+Indexes:
+
+```text
+learner_id + course_id + status + created_at desc
+expires_at TTL or expiry job
+enrollment_id
+```
+
+Rules:
+- Do not accept `amount` from frontend input.
+- Confirm must be idempotent and must not create duplicate enrollment.
+- Session `expired/cancelled` cannot become `paid`.
+
+---
+
+## 10. LessonProgress Model
 
 | Field | Type | Required | Rule |
 |---|---|---:|---|
@@ -241,7 +271,7 @@ Completion:
 
 ---
 
-## 10. Message Model
+## 11. Message Model
 
 | Field | Type | Required | Rule |
 |---|---|---:|---|
@@ -264,7 +294,7 @@ course_id + sent_at desc
 
 ---
 
-## 11. SupportTicket Model
+## 12. SupportTicket Model
 
 | Field | Type | Required | Default/Rule |
 |---|---|---:|---|
@@ -289,7 +319,7 @@ assigned_to + status
 
 ---
 
-## 12. Notification Model
+## 13. Notification Model
 
 | Field | Type | Required | Rule |
 |---|---|---:|---|
@@ -314,7 +344,7 @@ expires_at TTL or purge job after 90 days
 
 ---
 
-## 13. UploadAsset Model
+## 14. UploadAsset Model
 
 | Field | Type | Required | Rule |
 |---|---|---:|---|
@@ -348,7 +378,7 @@ Attach rules:
 
 ---
 
-## 14. AuditLog Model
+## 15. AuditLog Model
 
 | Field | Type | Required | Rule |
 |---|---|---:|---|

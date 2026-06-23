@@ -148,7 +148,7 @@ Avoid duplicating server data in global client store unless there is a clear UX 
 | `FORBIDDEN` | Show 403 state or hide action |
 | `BAD_USER_INPUT` | Map `extensions.field` to form field |
 | `CONFLICT` | Inline/domain message |
-| `PAYMENT_REQUIRED` | Paid course MVP banner |
+| `PAYMENT_SESSION_EXPIRED` | Payment checkout expired state |
 | `RATE_LIMITED` | Toast with retry later message |
 | Network error | Retry CTA, offline-safe message |
 

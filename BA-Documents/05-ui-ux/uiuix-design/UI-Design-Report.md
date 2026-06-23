@@ -272,7 +272,7 @@ Quy tắc icon:
 | Phân hệ | Màn hình | Query/Mutation chính | UI state cần có |
 |---|---|---|---|
 | Auth | Login, Register, Forgot Password | `login`, `register`, `forgotPassword`, `resetPassword` | loading, invalid credential, locked account |
-| Catalog | Home, Search, Course Detail | `getPublishedCourses`, `searchCourses`, `getCourseById` | empty result, filter applied, paid course blocked |
+| Catalog | Home, Search, Course Detail | `getPublishedCourses`, `searchCourses`, `getCourseById`, `createPaymentSession` | empty result, filter applied, paid checkout CTA |
 | Learning | Learner Dashboard, Player, Progress | `getMyEnrollments`, `getLessonById`, `markLessonComplete` | lesson locked, saved position, completed |
 | Authoring | Course Studio, Lesson Editor | `createCourse`, `updateCourse`, `publishCourse`, `reorderLessons` | draft, validation, publish blocked |
 | Messaging | Inbox, Conversation | `getConversation`, `sendMessage`, `markMessageRead` | unread, sending, receiver-only read |
@@ -356,7 +356,7 @@ Next steps:
 | `BR-COURSE-05` Course chỉ publish khi có lesson | Publish checklist báo thiếu lesson | Course Studio | `COURSE_HAS_NO_LESSON` |
 | `BR-LESSON-06` Lesson không free preview cần enrollment | Lesson item hiển thị lock, CTA đăng ký | Course outline | `ENROLLMENT_REQUIRED` |
 | `BR-ENROLL-07` Re-enroll sau hủy | CTA `Đăng ký lại`, modal báo tiến độ sẽ reset | Course detail, enrollment card | `enrollCourse` |
-| Paid course ngoài MVP | Nút đăng ký trả phí disabled, banner `Chưa hỗ trợ trong MVP` | Course detail | `PAYMENT_REQUIRED` |
+| Paid course MVP | Nút đăng ký trả phí mở checkout mô phỏng, hiển thị số tiền và countdown | Course detail/Payment checkout | `PAYMENT_SESSION_EXPIRED` khi session hết hạn |
 | `BR-PROGRESS-03` Video xem >=80% mới hoàn thành | Nút `Đánh dấu hoàn thành` chỉ hiện khi đủ điều kiện | Video player | `LESSON_NOT_ELIGIBLE` |
 | `BR-MSG-05` Chỉ receiver được mark read | Chỉ cuộc hội thoại nhận được mới auto-mark-read | Inbox | `FORBIDDEN` |
 | `BR-TICKET-07` Ticket closed không mở lại | Ticket detail khóa action sau khi `closed` | Ticket workflow | `TICKET_CLOSED_FINAL` |

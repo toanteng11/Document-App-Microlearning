@@ -15,7 +15,7 @@
 | Contract-first | GraphQL schema, validation, error code và screen state phải chốt trước khi code sâu |
 | Security by default | Auth/RBAC/upload/rate limit không để cuối dự án |
 | Evidence-driven release | Mọi release candidate cần test report, UAT, scan, backup/restore evidence |
-| Future scope không lẫn MVP | Quiz/payment/review/engagement/moderation queue chỉ code khi mở scope có contract riêng |
+| Future scope không lẫn MVP | Quiz/payment provider thật/review/engagement/moderation queue chỉ code khi mở scope có contract riêng |
 
 ---
 
@@ -26,7 +26,7 @@
 | `M0` BA/SA baseline | Tài liệu đủ để code | Schema/API/model reviewed | Route/screen/component reviewed | Test plan reviewed | Traceability không còn gap MVP MUST |
 | `M1` Foundation/Auth/Profile | App boot, auth, profile, admin seed | Config, DB, GraphQL, auth/session, profile | Auth screens, route guard, profile | `TC-AUTH-*`, `TC-PROFILE-*` | Register/login/logout/reset/profile pass |
 | `M2` Course Authoring/Catalog | Instructor tạo course và public catalog | Course/section/lesson CRUD, publish rules | Catalog, course detail, course studio | `TC-COURSE-*`, `TC-LESSON-*` | Course published xuất hiện public |
-| `M3` Learning Core | Learner enroll và học được | Enrollment, progress, lesson access guard | Learner dashboard, video/flashcard/article | `TC-ENROLL-*`, `TC-PROGRESS-*` | Enroll free, resume video, complete course pass |
+| `M3` Learning Core | Learner enroll và học được | Enrollment, payment session mô phỏng, progress, lesson access guard | Learner dashboard, payment checkout, video/flashcard/article | `TC-ENROLL-*`, `TC-PAY-*`, `TC-PROGRESS-*` | Enroll free, mock paid checkout, resume video, complete course pass |
 | `M4` Communication/Ops Admin | Message, ticket, notification, audit | Messages, tickets, notifications, audit log | Inbox, ticket screens, admin users/tickets/audit | `TC-MSG-*`, `TC-TICKET-*`, `TC-NOTIF-*`, `TC-ADMIN-*` | Admin/ticket/message critical path pass |
 | `M5` Production Hardening | Security, upload, observability, backup, release | Upload security, health/ready, jobs, scan hooks | Error states, a11y, responsive, upload UX | `TC-UPLOAD-*`, `TC-SEC-*`, `TC-OPS-*`, `TC-UI-*` | UAT + evidence pack đủ Go/No-Go |
 
@@ -40,7 +40,7 @@
 | Sprint 1 | Auth/session/profile | Auth APIs, token/cookie/CSRF, auth screens, profile screen, auth tests |
 | Sprint 2 | Course/catalog | Course model/API, catalog/search/detail UI, course card, pagination/filter tests |
 | Sprint 3 | Authoring content | Section/lesson CRUD, course studio, lesson editors, upload thumbnail/video shell |
-| Sprint 4 | Enrollment/learning | Enroll/cancel/re-enroll, learning player, progress, completion notification |
+| Sprint 4 | Enrollment/payment/learning | Enroll/cancel/re-enroll, mock paid checkout, learning player, progress, completion notification |
 | Sprint 5 | Messaging/support | Conversation APIs/UI, ticket lifecycle, validation, notification count |
 | Sprint 6 | Admin/audit | Admin users/courses/tickets/audit, role/lock/archive, audit evidence |
 | Sprint 7 | Upload/security hardening | MIME/magic bytes/size, orphan cleanup, rate limit, GraphQL depth/cost, security tests |
@@ -57,9 +57,9 @@ Sprint thực tế có thể gộp/tách theo năng lực team, nhưng không n�
 | Foundation/config | Không | Tất cả backend module |
 | Auth/session | Foundation, users model | Profile, admin, course owner guard |
 | Upload | Auth, storage config | Avatar, thumbnail, video lesson |
-| Course | Auth, users, upload thumbnail optional | Section/lesson, catalog, enrollment |
+| Course | Auth, users, upload thumbnail optional | Section/lesson, catalog, enrollment/payment |
 | Section/lesson | Course | Learning player, progress |
-| Enrollment | Course, lesson access | Progress, messaging relationship |
+| Enrollment/payment session | Course, lesson access | Progress, messaging relationship |
 | Progress | Enrollment, lessons | Completion notification, stats |
 | Messaging | Enrollment, course owner | Notification unread badge |
 | Ticket | Auth/users | Admin support workflow |
@@ -134,7 +134,7 @@ Một backlog item được xem là done khi:
 
 | Rủi ro | Tín hiệu sớm | Cách giảm thiểu |
 |---|---|---|
-| Scope creep P1/P2 lọt vào MVP | Sprint backlog chứa payment/quiz/review chưa đủ contract | Dùng future backlog, yêu cầu DoR trước khi code |
+| Scope creep P1/P2 lọt vào MVP | Sprint backlog chứa payment provider thật/quiz/review chưa đủ contract | Dùng future backlog, yêu cầu DoR trước khi code |
 | Upload/video phức tạp hơn dự kiến | Upload timeout, storage quota, file orphan tăng | Làm upload spike sớm, có cleanup job và provider abstraction |
 | Auth/RBAC bug | Negative tests fail hoặc API dựa vào UI guard | Bắt buộc auth/ownership test cho protected operation |
 | Performance search/dashboard kém | Query chậm, full scan, N+1 | Index review, DataLoader, pagination, performance smoke |

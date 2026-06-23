@@ -7,7 +7,7 @@
 
 ## 1. Database Goal
 
-Sprint 0 chưa cần implement toàn bộ 13 models. Mục tiêu là:
+Sprint 0 chưa cần implement toàn bộ 14 collections. Mục tiêu là:
 
 - Chạy được MongoDB local/dev.
 - Backend kết nối được MongoDB.
@@ -145,13 +145,13 @@ Sprint 0 cần tạo class/mapper, chưa cần dùng hết trong business flow.
 
 ## 10. Definition Of Done
 
-- [ ] MongoDB local/dev có hướng dẫn chạy.
-- [ ] Backend connect/disconnect DB được.
-- [ ] Có convention model/migration/seed/test fixture.
-- [ ] `/health`, `/ready`, `/graphql` hoạt động.
-- [ ] Error baseline khớp API contract.
-- [ ] GraphQL context có `requestId`.
-- [ ] Không thêm business API ngoài scope Sprint 0.
+- [x] MongoDB local/dev có hướng dẫn chạy.
+- [x] Backend connect/disconnect DB được.
+- [x] Có convention model/migration/seed/test fixture.
+- [x] `/health`, `/ready`, `/graphql` hoạt động.
+- [x] Error baseline khớp API contract.
+- [x] GraphQL context có `requestId`.
+- [x] GraphQL bootstrap chạy được; sau BA update, có thêm mock payment session contract/dev demo để frontend-backend không lệch luồng paid-course MVP.
 
 ---
 

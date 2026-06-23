@@ -162,7 +162,7 @@ Props:
 States:
 - loading skeleton
 - archived/locked
-- paid outside MVP
+- paid checkout mock in MVP, provider payment outside MVP
 - enrolled/completed/cancelled
 
 ---
@@ -194,7 +194,7 @@ EmptyState:
 - No marketing-style hero inside app tools.
 
 Alert:
-- Inline domain alerts: publish blocked, locked account, paid course unavailable.
+- Inline domain alerts: publish blocked, locked account, payment session expired.
 
 ---
 

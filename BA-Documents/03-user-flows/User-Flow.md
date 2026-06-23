@@ -116,8 +116,14 @@ flowchart TD
     C -->|"Chưa"| F{"Course published?"}
     F -->|"Không"| F1["Không cho enroll<br/>Course unavailable"]
     F -->|"Có"| G{"Course miễn phí?"}
-    G -->|"Không, price > 0"| H["enrollCourse trả PAYMENT_REQUIRED"]
-    H --> H1["Hiển thị banner:<br/>Khóa trả phí chưa hỗ trợ trong MVP"]
+    G -->|"Không, price > 0"| H["createPaymentSession"]
+    H --> H1["Checkout mô phỏng<br/>SCR-PAY-01"]
+    H1 --> H2["Hiển thị số tiền + countdown"]
+    H2 --> H3{"Learner bấm thanh toán trước khi hết hạn?"}
+    H3 -->|"Không"| H4["Session expired<br/>Không tạo enrollment"]
+    H3 -->|"Có"| H5["confirmPaymentSession"]
+    H5 --> H6["Session paid + tạo enrollment active"]
+    H6 --> N
 
     G -->|"Có"| I["enrollCourse"]
     I --> J{"Enrollment cũ cancelled?"}
@@ -130,10 +136,10 @@ flowchart TD
 
 | Thành phần | Chi tiết |
 |---|---|
-| API | `checkEnrollment`, `enrollCourse`, `getMyEnrollments`, `getEnrollmentDetail` |
-| Screen | `SCR-CMN-03`, `SCR-LRN-01`, `SCR-LRN-02`, `SCR-LRN-06` |
-| Data | `enrollments`, `courses`, `notifications`, `audit_logs` nếu có admin/system policy |
-| Rule chính | Paid course trong MVP không tạo enrollment; duplicate active enrollment bị chặn |
+| API | `checkEnrollment`, `enrollCourse`, `createPaymentSession`, `getPaymentSession`, `confirmPaymentSession`, `getMyEnrollments`, `getEnrollmentDetail` |
+| Screen | `SCR-CMN-03`, `SCR-PAY-01`, `SCR-LRN-01`, `SCR-LRN-02`, `SCR-LRN-06` |
+| Data | `enrollments`, `payment_sessions`, `courses`, `notifications`, `audit_logs` nếu có admin/system policy |
+| Rule chính | Course free enroll ngay; course paid cần payment session mô phỏng thành công; duplicate active enrollment bị chặn |
 
 ---
 
@@ -502,10 +508,10 @@ flowchart TD
     E --> E1["Instructor xem feedback"]
     E1 --> E2["Admin hide review vi phạm nếu cần"]
 
-    B -->|"Payment P2"| F["Learner checkout paid course"]
-    F --> F1["Payment provider callback"]
-    F1 --> F2{"Payment success?"}
-    F2 -->|"Có"| F3["Tạo paid enrollment"]
+    B -->|"Payment provider P2"| F["Learner checkout qua provider thật"]
+    F --> F1["Provider callback/webhook"]
+    F1 --> F2{"Payment success + signature valid?"}
+    F2 -->|"Có"| F3["Đối soát payment thật"]
     F2 -->|"Không"| F4["Không cấp quyền học"]
     F3 --> F5["Refund/revenue future"]
 ```
@@ -514,7 +520,7 @@ flowchart TD
 |---|---|
 | Trạng thái | Không thuộc MVP code hiện tại |
 | Cần bổ sung trước khi code | API contract, data model bổ sung, screen spec, UAT/test case, production policy |
-| Rule chính | Payment provider là nguồn sự thật; paid enrollment chỉ tạo sau payment success |
+| Rule chính | MVP dùng payment session mô phỏng; provider thật, webhook, refund và revenue là future scope |
 
 ---
 
@@ -524,7 +530,7 @@ flowchart TD
 |---|---|---|---|---|
 | 01 Auth & Session | Guest, User, System | MVP | Covered | Có auth/session backend + frontend flow |
 | 02 Browse/Search/Preview | Guest, Learner | MVP | Covered | Public catalog |
-| 03 Enroll Course | Learner, System | MVP | Covered | Paid course trả `PAYMENT_REQUIRED` |
+| 03 Enroll Course | Learner, System | MVP | Covered | Paid course dùng checkout mô phỏng và cấp enrollment sau khi session paid |
 | 04 Learning & Progress | Learner, System | MVP | Covered | Core microlearning flow |
 | 05 Messaging | Learner, Instructor, System | MVP | Covered | Polling trong MVP; report message là P1 |
 | 06 Support Ticket | User, Admin, System | MVP | Covered | Ticket lifecycle rõ |
@@ -535,7 +541,7 @@ flowchart TD
 | 11 Notification | All, System | MVP | Covered | In-app notification covered; email/retry nâng cao là future |
 | 12 System Jobs/Health | System, Admin/Ops | MVP/Production | Evidence Required | Flow đã có; cần evidence job/health/alert khi triển khai |
 | 13 Privacy Data Rights | User, Admin | P1/Production | Evidence Required/Future | Baseline có; self-service API/UI là P1 khi public rộng |
-| 14 Roadmap Features | Learner, Instructor, Admin, System | P1/P2 | Future/Out of MVP | Quiz, engagement, review, payment |
+| 14 Roadmap Features | Learner, Instructor, Admin, System | P1/P2 | Future/Out of MVP | Quiz, engagement, review, payment provider thật |
 
 ---
 

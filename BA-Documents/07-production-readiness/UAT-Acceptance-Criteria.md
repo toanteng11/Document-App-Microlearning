@@ -67,7 +67,7 @@ No-Go ngay nếu có một trong các tình huống:
 | Mã | Scenario | Acceptance Criteria | Test Ref |
 |---|---|---|---|
 | `UAT-LEARNER-01` | Tìm, lọc và xem chi tiết course | Catalog chỉ hiển thị published; filter đúng; detail có outline và preview | `TC-COURSE-01..03` |
-| `UAT-LEARNER-02` | Enroll khóa miễn phí | Enrollment active, duplicate bị chặn, paid course trả `PAYMENT_REQUIRED` | `TC-ENROLL-01..06` |
+| `UAT-LEARNER-02` | Enroll khóa miễn phí và paid checkout mô phỏng | Free course tạo enrollment active; paid course mở checkout mô phỏng, thanh toán thành công thì enrollment active; duplicate bị chặn | `TC-ENROLL-01..06`, `TC-PAY-01..04` |
 | `UAT-LEARNER-03` | Học video và resume | Lưu vị trí mỗi 10 giây, mở lại đúng vị trí | `TC-PROGRESS-01..02` |
 | `UAT-LEARNER-04` | Hoàn thành lesson/course | Video chỉ complete sau ngưỡng, course completed khi 100%, notification tạo đúng | `TC-PROGRESS-03..07` |
 | `UAT-LEARNER-05` | Học flashcard/article | Content đúng type, sanitize article, trạng thái complete đúng | `TC-LESSON-04..08` |
@@ -123,7 +123,7 @@ Các scenario sau không chặn MVP. Khi mở scope, phải bổ sung API/UI/bac
 | Quiz/certificate | Quiz attempt, scoring, certificate verification | Có quiz/certificate schema, scoring rule, retake rule |
 | Review/feedback | Rating/review, instructor feedback view, report review | Có review policy, abuse handling, moderation path |
 | Privacy self-service | Export/anonymize/deactivate request | Có privacy request collection, signed URL, admin workflow, legal review |
-| Payment | Checkout/webhook/refund/revenue | Có order/payment model, idempotency, webhook signature, refund policy |
+| Payment provider thật | Checkout provider/webhook/refund/revenue | Có order/payment model, idempotency, webhook signature, refund policy |
 
 ---
 
@@ -135,7 +135,7 @@ Các scenario sau không chặn MVP. Khi mở scope, phải bổ sung API/UI/bac
 | Profile | Profile read/update/avatar upload/email read-only/privacy guard |
 | Course | Search/detail/create/edit/publish/archive/delete rule |
 | Lesson | Section/lesson CRUD, video/flashcard/article validation, reorder |
-| Enrollment | Enroll/cancel/re-enroll/check duplicate/paid block |
+| Enrollment | Enroll/cancel/re-enroll/check duplicate/paid checkout mô phỏng |
 | Learning | Save video position/complete/progress/course completion |
 | Messaging | Send/read/unread count/permission/pagination |
 | Ticket | Create/assign/resolve/close/final closed |

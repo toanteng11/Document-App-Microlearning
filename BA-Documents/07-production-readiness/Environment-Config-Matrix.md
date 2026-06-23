@@ -41,6 +41,9 @@ Không commit giá trị thật vào repo. File `.env.example` chỉ chứa tên
 | `GRAPHQL_COMPLEXITY_LIMIT` | `1000` | Tuned | Tuned | No | Cần đo thực tế |
 | `RATE_LIMIT_PUBLIC` | Relaxed | Configured | Strict | No | Ví dụ req/min/IP |
 | `RATE_LIMIT_AUTH` | Configured | Configured | Strict | No | Login/reset riêng thấp hơn |
+| `PAYMENT_SESSION_TTL_MINUTES` | `10` | Configured | Configured | No | Countdown checkout mô phỏng |
+| `PAYMENT_MOCK_CHECKOUT_ENABLED` | `true` | Theo scope/UAT | Theo scope release | No | Bật/tắt payment session mô phỏng |
+| `PAYMENT_PROVIDER_ENABLED` | `false` | `false/sandbox` nếu P2 | Chỉ bật khi có provider thật | No | Không bật trong MVP nếu chưa có ngân hàng/provider |
 | `UPLOAD_PROVIDER` | `local` | `s3/cloudinary` | `s3/cloudinary` | No | Provider abstraction |
 | `UPLOAD_MAX_IMAGE_MB` | `5` | `5` | `5` | No | Avatar/thumbnail |
 | `UPLOAD_MAX_VIDEO_MB` | `500` | `500` | Theo plan | No | Có thể giảm/tăng theo infra |
@@ -88,7 +91,7 @@ Frontend env không được chứa secret. Mọi biến `VITE_*` có thể bị
 | Backup | Optional/manual | Scheduled drill | Automated scheduled backup | Bắt buộc trước Go production |
 | Malware scan | Optional/mock | Optional/quarantine test | Required nếu public upload rộng | Có thể bật theo risk |
 | CDN/media | Optional | Staging CDN/provider | Production CDN/provider | Required cho video lớn |
-| Payment | Disabled | Disabled/sandbox nếu P2 | Provider thật khi mở P2 | Ngoài MVP |
+| Payment provider thật | Disabled | Disabled/sandbox nếu P2 | Provider thật khi mở P2 | Ngoài MVP; payment session mô phỏng dùng DB nội bộ |
 
 ---
 

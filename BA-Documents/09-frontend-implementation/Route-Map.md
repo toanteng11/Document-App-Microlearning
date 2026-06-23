@@ -39,7 +39,8 @@ Nếu user nhiều role, hiển thị role switcher hoặc ưu tiên theo bảng
 | `SCR-AUTH-04` Reset Password | `/reset-password?token=` | PublicLayout | publicOnly | `resetPassword` |
 | `SCR-CMN-01` Home | `/` | PublicLayout | optionalAuth | `getPublishedCourses` |
 | `SCR-CMN-02` Search | `/courses` | PublicLayout | optionalAuth | `searchCourses`, `getPublishedCourses` |
-| `SCR-CMN-03` Course Detail | `/courses/:courseId` | PublicLayout | optionalAuth | `getCourseById`, `checkEnrollment`, `enrollCourse` |
+| `SCR-CMN-03` Course Detail | `/courses/:courseId` | PublicLayout | optionalAuth | `getCourseById`, `checkEnrollment`, `enrollCourse`, `createPaymentSession` |
+| `SCR-PAY-01` Mock Payment Checkout | `/payments/:sessionId` | AppLayout | learnerRequired | `getPaymentSession`, `confirmPaymentSession` |
 | `SCR-CMN-04` Profile | `/profile` | AppLayout | authRequired | `getMyProfile`, `updateMyProfile` |
 | `SCR-CMN-05` Notifications | `/notifications` | AppLayout | authRequired | `getMyNotifications`, `markNotificationRead` |
 
@@ -120,4 +121,4 @@ Create lesson routes:
 | Instructor | Dashboard, My Courses, Messages, Support |
 | Admin | Dashboard, Users, Courses, Tickets, Audit |
 
-Nav item hidden if actor lacks permission. For disabled feature such as paid enrollment, show disabled CTA with reason only where user needs context.
+Nav item hidden if actor lacks permission. Paid course enrollment uses mock payment checkout in MVP; real provider checkout remains hidden until future scope is enabled.

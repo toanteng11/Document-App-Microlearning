@@ -13,10 +13,10 @@ Sản phẩm được định hướng như một web application production-rea
 
 | Thành phần | Định hướng |
 |---|---|
-| Frontend | React SPA, role-based routing, 37 screens |
+| Frontend | React SPA, role-based routing, 38 screens |
 | Backend | Node.js, modular monolith, GraphQL là API chính |
 | Upload | REST upload riêng cho avatar, thumbnail, video |
-| Database | MongoDB với 13 collections, index/query pattern rõ ràng |
+| Database | MongoDB với 14 collections, index/query pattern rõ ràng |
 | Auth | JWT access token, refresh token, cookie/session hardening, CSRF baseline |
 | Actor chính | Guest, Learner, Instructor, Admin, System |
 | Production baseline | Security, privacy, SLO, observability, backup/recovery, release, UAT |
@@ -79,7 +79,7 @@ Các pain point chính:
 Xây dựng một nền tảng web Microlearning có thể demo và có thể phát triển tiếp lên production, trong đó:
 
 - Guest có thể xem catalog, tìm kiếm khóa học và xem preview.
-- Learner có thể đăng ký khóa học miễn phí, học bài, lưu tiến độ, nhận thông báo và trao đổi với Instructor.
+- Learner có thể đăng ký khóa học miễn phí, thanh toán mô phỏng khóa trả phí, học bài, lưu tiến độ, nhận thông báo và trao đổi với Instructor.
 - Instructor có thể tạo khóa học, tổ chức section/lesson, upload học liệu và theo dõi learner.
 - Admin có thể quản lý user, course, ticket, audit và vận hành hệ thống.
 - System có thể tạo notification, tính progress, cleanup token/upload và ghi audit theo rule.
@@ -90,7 +90,7 @@ Sau MVP, sản phẩm có thể mở rộng theo các hướng:
 
 - Quiz, knowledge check và certificate.
 - Review/rating, bookmark, note, reminder và learning streak.
-- Payment checkout, payment webhook, refund và revenue report.
+- Payment provider thật, payment webhook, refund và revenue report.
 - Recommendation/personalization.
 - Mobile app, realtime messaging, notification subscription.
 - RBAC chi tiết hơn cho Content Moderator, Support Staff, Finance/Ops.
@@ -140,7 +140,7 @@ Các persona như `Content Moderator`, `Support Staff`, `Finance/Ops` được x
 
 | Nhóm | Phạm vi |
 |---|---|
-| Payment đầy đủ | Checkout, webhook, payment history, refund, instructor revenue |
+| Payment provider đầy đủ | Provider checkout, webhook, payment history, refund, instructor revenue |
 | Personalization | Recommendation theo category/progress/popular course |
 | Realtime | GraphQL subscription/WebSocket cho message/notification |
 | Mobile native | iOS/Android hoặc React Native |
@@ -151,7 +151,7 @@ Các persona như `Content Moderator`, `Support Staff`, `Finance/Ops` được x
 
 | Hạng mục | Lý do |
 |---|---|
-| Enroll khóa trả phí | MVP chỉ hiển thị paid course; `enrollCourse` trả `PAYMENT_REQUIRED` nếu `price > 0` |
+| Thanh toán provider thật | MVP chỉ có checkout mô phỏng; chưa tích hợp ngân hàng, webhook, refund hoặc doanh thu |
 | AI tutor/adaptive learning | Cần dữ liệu học tập lớn và mô hình riêng |
 | Marketplace/revenue sharing hoàn chỉnh | Phụ thuộc payment, thuế, payout, chính sách thương mại |
 | Native mobile app | Frontend hiện tại ưu tiên web responsive |
@@ -178,7 +178,7 @@ flowchart LR
 
 ### 6.1. Trong phạm vi hệ thống
 
-- React web frontend và UI flow cho 37 màn hình.
+- React web frontend và UI flow cho 38 màn hình.
 - GraphQL contract cho query/mutation nghiệp vụ.
 - REST upload endpoints cho avatar, thumbnail, video.
 - Backend modules: auth, users, courses, sections, lessons, enrollments, progress, messages, tickets, notifications, audit, upload.
@@ -187,7 +187,7 @@ flowchart LR
 
 ### 6.2. Ngoài phạm vi hoặc chỉ là integration point
 
-- Payment provider thật: chỉ mô tả future, chưa triển khai trong MVP.
+- Payment provider thật: chỉ mô tả future, chưa triển khai trong MVP. MVP chỉ có payment session mô phỏng để cấp quyền học khóa trả phí.
 - Email provider thật: cần ở production, trong BA mô tả requirement/flow.
 - Cloud storage/CDN thật: có abstraction, provider cụ thể có thể là S3/Cloudinary/local mock.
 - Analytics platform ngoài: chỉ là hướng mở rộng.
@@ -199,15 +199,15 @@ flowchart LR
 
 | Hạng mục | Trạng thái hiện tại |
 |---|---:|
-| Tài liệu/artifact | 65 |
+| Tài liệu/artifact | 66 |
 | Business rules | 143 |
 | Functional requirements | 106 |
 | Non-functional requirements | 63 |
 | Use cases | 80 |
-| MongoDB collections | 13 |
-| API endpoints | 68 business APIs = 65 GraphQL operations + 3 REST upload endpoints; thêm 2 operational endpoints |
-| Screens | 37 |
-| Test cases | 112 |
+| MongoDB collections | 14 |
+| API endpoints | 71 business APIs = 68 GraphQL operations + 3 REST upload endpoints; thêm 2 operational endpoints |
+| Screens | 38 |
+| Test cases | 115 |
 | Production readiness docs | 11 |
 | Backend implementation docs | 10 |
 | Frontend implementation docs | 10 |
@@ -227,7 +227,7 @@ Các con số này phải được xem là baseline hiện tại của bộ tài
 | ADR-OV-002 | REST chỉ dùng cho upload file | Upload binary qua REST dễ kiểm soát multipart, size limit, storage metadata |
 | ADR-OV-003 | MongoDB là database chính | Phù hợp nội dung học đa dạng và document-oriented modeling |
 | ADR-OV-004 | MVP dùng 3 role chính: `admin`, `instructor`, `learner` | Giảm độ phức tạp authorization; operational personas tách sau |
-| ADR-OV-005 | Paid course được hiển thị nhưng chưa enroll | Chuẩn bị dữ liệu thương mại nhưng tránh làm payment nửa vời |
+| ADR-OV-005 | Paid course dùng payment session mô phỏng trong MVP | Cho phép demo luồng trả phí và cấp quyền học mà chưa tích hợp ngân hàng/provider thật |
 | ADR-OV-006 | Notification/message MVP dùng polling | Đơn giản hơn realtime; có thể nâng lên subscription/WebSocket |
 | ADR-OV-007 | Course publish trực tiếp trong MVP | Instructor tự publish, Admin post-moderation/archive khi vi phạm |
 | ADR-OV-008 | Audit là bắt buộc cho hành động admin/security | Hỗ trợ điều tra, compliance và vận hành production |
@@ -258,8 +258,8 @@ Metric cụ thể theo số mục tiêu nên chốt sau khi có dữ liệu ngư
 
 | Loại | Nội dung |
 |---|---|
-| Product | MVP ưu tiên learning core, không ưu tiên thương mại hóa trả phí |
-| Business | Paid course là backlog; không tạo enrollment trả phí khi chưa có payment provider |
+| Product | MVP ưu tiên learning core, có checkout mô phỏng tối giản cho khóa trả phí |
+| Business | Payment provider thật, refund và revenue là backlog; MVP chỉ cấp paid enrollment sau payment session mô phỏng thành công |
 | Technical | Backend là modular monolith, có thể tách service sau khi quy mô tăng |
 | API | GraphQL dùng cho nghiệp vụ; REST dùng cho upload binary |
 | Data | MongoDB cần index rõ cho list/search/progress/ticket/audit |
@@ -274,7 +274,7 @@ Metric cụ thể theo số mục tiêu nên chốt sau khi có dữ liệu ngư
 | Rủi ro | Ảnh hưởng | Cách giảm thiểu trong tài liệu hiện tại |
 |---|---|---|
 | Scope creep giữa MVP/P1/P2 | Dễ code lan man, trễ tiến độ | Scope theo phase, requirement có MUST/SHOULD/COULD |
-| Payment bị triển khai nửa vời | Rủi ro tiền, access, refund | Paid enroll bị chặn bằng `PAYMENT_REQUIRED` trong MVP |
+| Payment bị hiểu nhầm là giao dịch thật | Rủi ro tiền, access, refund | UI/BA ghi rõ checkout MVP là mô phỏng, không nhập thông tin ngân hàng/thẻ; provider thật là future scope |
 | Xóa dữ liệu học tập ngoài ý muốn | Mất progress/audit | Safe delete/archive rules, database implementation spec |
 | Upload video tốn storage/bandwidth | Chi phí và lỗi vận hành | Upload asset tracking, cleanup orphan upload, provider abstraction |
 | Admin quyền quá rộng | Rủi ro privacy | Authorization matrix, audit log, rule không đọc message tùy tiện |

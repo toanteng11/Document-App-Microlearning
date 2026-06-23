@@ -26,7 +26,7 @@
 | `ADR-OV-002` | Accepted | REST chỉ dùng cho upload file | Upload binary qua REST dễ kiểm soát multipart, size limit, storage metadata | `Problem-context.md`, `Upload-Implementation-Spec.md` |
 | `ADR-OV-003` | Accepted | MongoDB là database chính | Phù hợp nội dung học đa dạng và document-oriented modeling | `Problem-context.md`, `Collection-Schema-Design.md` |
 | `ADR-OV-004` | Accepted | MVP dùng 3 role: `admin`, `instructor`, `learner` | Giảm độ phức tạp authorization; operational personas tách sau | `Problem-context.md`, `Authorization-Matrix.md` |
-| `ADR-OV-005` | Accepted | Paid course hiển thị nhưng chưa enroll trong MVP | Tránh làm payment nửa vời, vẫn chuẩn bị dữ liệu thương mại | `Problem-context.md`, `Functional-Requirements.md` |
+| `ADR-OV-005` | Accepted | Paid course dùng payment session mô phỏng trong MVP | Demo được luồng trả phí và cấp quyền học mà chưa tích hợp ngân hàng/provider thật | `Problem-context.md`, `Functional-Requirements.md` |
 | `ADR-OV-006` | Accepted | Notification/message MVP dùng polling | Đơn giản hơn realtime; có thể nâng cấp subscription/WebSocket | `Problem-context.md`, `GraphQL-Client-Spec.md` |
 | `ADR-OV-007` | Accepted | Course publish trực tiếp trong MVP | Instructor tự publish; Admin post-moderation/archive nếu vi phạm | `Problem-context.md`, `Content-Moderation-Policy.md` |
 | `ADR-OV-008` | Accepted | Audit bắt buộc cho admin/security action | Hỗ trợ điều tra, compliance và vận hành production | `Problem-context.md`, `Security-Requirements.md` |
@@ -39,7 +39,7 @@
 | ADR | Status | Quyết định | Lý do | Tài liệu nguồn |
 |---|---|---|---|---|
 | `DB-ADR-001` | Accepted | Dùng MongoDB document database | Course/lesson content linh hoạt, tốc độ phát triển MVP tốt | `Database-Implementation-Spec.md` |
-| `DB-ADR-002` | Accepted | Dùng 13 collection chính | Bao phủ content, auth token, upload, progress, communication, ops | `Collection-Schema-Design.md` |
+| `DB-ADR-002` | Accepted | Dùng 14 collection chính | Bao phủ content, auth token, payment session mô phỏng, upload, progress, communication, ops | `Collection-Schema-Design.md` |
 | `DB-ADR-003` | Accepted | Không tạo collection `roles` trong MVP | Role enum đủ cho 3 role chính, tránh RBAC động sớm | `Database-Implementation-Spec.md` |
 | `DB-ADR-004` | Accepted | Token chỉ lưu dạng hash | Giảm rủi ro nếu DB/log bị lộ | `Auth-Session-Implementation.md` |
 | `DB-ADR-005` | Accepted | Upload có metadata collection riêng | Cần cleanup orphan, ownership, audit file storage | `Upload-Implementation-Spec.md` |
@@ -98,7 +98,7 @@
 | `PEND-003` | Proposed | Monitoring/APM provider | Chọn provider có logs/metrics/alert/requestId trace | Production evidence/incident response |
 | `PEND-004` | Proposed | Backup provider/retention thực tế | Managed DB backup + file storage backup/versioning | Go/No-Go production |
 | `PEND-005` | Deferred | Background queue | Bắt đầu sync service interface; thêm queue khi notification/upload tăng | Scale notification/job |
-| `PEND-006` | Deferred | Payment provider | Chỉ mở khi chuyển payment vào scope P2 | Paid course enrollment |
+| `PEND-006` | Deferred | Payment provider thật | Chỉ mở khi cần giao dịch ngân hàng, webhook, refund, revenue | Paid course provider integration |
 | `PEND-007` | Deferred | RBAC động/Support/Moderator roles | MVP gom vào Admin; tách role khi ops workload tăng | Moderation/support scale |
 
 ---

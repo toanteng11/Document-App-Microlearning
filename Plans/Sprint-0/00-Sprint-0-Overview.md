@@ -3,7 +3,8 @@
 > **Sprint:** Sprint 0 - Setup & Architecture Foundation  
 > **Mục tiêu:** Dựng nền kỹ thuật tối thiểu để dự án bắt đầu code theo contract-first và vertical slice.  
 > **Milestone:** `M0 - BA/SA baseline`, chuẩn bị cho `M1 - Auth/Profile`.  
-> **Thời lượng đề xuất:** 1 tuần.
+> **Thời lượng đề xuất:** 1 tuần.  
+> **Trạng thái rà soát:** Foundation đã hoàn thành, sẵn sàng lập kế hoạch Sprint 1 Auth/Profile.
 
 ---
 
@@ -47,9 +48,9 @@ Không làm trong Sprint 0:
 - Auth/register/login thật.
 - Course, lesson, enrollment, progress, message, ticket, admin feature.
 - Upload file thật.
-- Full Mongoose schema cho 13 collections.
+- Full Mongoose schema cho 14 collections.
 - Production/staging deployment thật.
-- Payment, quiz, review, realtime, moderation queue.
+- Payment provider/ngân hàng thật, quiz nâng cao, review, realtime, moderation queue. Mock paid-course checkout đã được mở scope trong BA MVP và chỉ dùng làm dev demo/contract sync ở Sprint 0.
 - UI hoàn chỉnh theo design system.
 
 ---
@@ -97,30 +98,30 @@ BA microlearning-app/
 
 ## 6. Definition Of Ready Cho Sprint 0
 
-- [ ] Team đồng ý Sprint 0 chỉ làm nền kỹ thuật.
-- [ ] Chốt package manager: npm/pnpm/yarn.
-- [ ] Chốt TypeScript hay JavaScript.
-- [ ] Chốt GraphQL server library.
-- [ ] Chốt test runner.
-- [ ] Có MongoDB local hoặc container.
-- [ ] Có quy ước branch/PR tối thiểu.
+- [x] Team đồng ý Sprint 0 chỉ làm nền kỹ thuật.
+- [x] Chốt package manager: npm.
+- [x] Chốt TypeScript cho Backend và Frontend.
+- [x] Chốt GraphQL server library: Apollo Server trên Express.
+- [x] Chốt test runner: Vitest.
+- [x] Có MongoDB dev bằng MongoDB Atlas.
+- [x] Có quy ước branch/PR tối thiểu.
 
 ---
 
 ## 7. Definition Of Done Cho Sprint 0
 
-- [ ] Backend boot local.
-- [ ] Frontend boot local.
-- [ ] Backend có `.env.example` và env validation.
-- [ ] Frontend có `.env.example`.
-- [ ] MongoDB connection module chạy được.
-- [ ] `/health`, `/ready`, `/graphql` hoạt động.
-- [ ] Error response có `code` và `requestId`.
-- [ ] Frontend có router/providers/Apollo skeleton.
-- [ ] Lint/test/build script có sẵn.
-- [ ] CI skeleton có sẵn.
-- [ ] README local setup có trong `Backend/` và `Frontend/`.
-- [ ] Không có business feature ngoài scope.
+- [x] Backend boot local.
+- [x] Frontend boot local.
+- [x] Backend có `.env.example` và env validation.
+- [x] Frontend có `.env.example`.
+- [x] MongoDB connection module chạy được.
+- [x] `/health`, `/ready`, `/graphql` hoạt động.
+- [x] Error response có `code` và `requestId`.
+- [x] Frontend có router/providers/Apollo skeleton.
+- [x] Lint/test/build script có sẵn.
+- [x] CI skeleton có sẵn.
+- [x] README local setup có trong `Backend/` và `Frontend/`.
+- [x] Không có business feature thật ngoài scope; mock paid-course checkout chỉ là contract/dev demo theo BA update.
 
 ---
 

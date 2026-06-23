@@ -40,7 +40,7 @@ Không đưa vào MVP code:
 
 | Không code trong MVP | Lý do |
 |---|---|
-| Payment checkout thật | P2, cần provider/legal/refund/payout |
+| Payment provider checkout thật | P2, cần provider/legal/refund/payout |
 | Quiz/certificate đầy đủ | P1/P2, cần data model/API/UI riêng |
 | Realtime WebSocket/Subscription | P2, MVP dùng polling |
 | Review/rating | P1, cần moderation/anti-spam |
@@ -89,7 +89,7 @@ BA microlearning-app/
 | 4 | Courses | Course CRUD, publish/archive, catalog query |
 | 5 | Sections/Lessons | Content tree, lesson type validation, reorder |
 | 6 | Upload | Avatar, thumbnail, video, upload metadata, cleanup shell |
-| 7 | Enrollment/Progress | Enroll free, progress tree, video position, completion |
+| 7 | Enrollment/Payment/Progress | Enroll free, mock paid checkout, progress tree, video position, completion |
 | 8 | Messages/Notifications | Conversation, unread count, notification event |
 | 9 | Tickets/Audit | Support ticket lifecycle, audit query |
 | 10 | Production gates | Rate limit, GraphQL depth/cost, logging, security tests |

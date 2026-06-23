@@ -76,28 +76,54 @@ Pipeline tối thiểu:
 
 Chưa cần deploy thật trong Sprint 0.
 
+CI skeleton đã được triển khai tại:
+
+```text
+../../.github/workflows/ci.yml
+```
+
+Workflow hiện có 2 job:
+
+| Job | Các bước |
+|---|---|
+| Backend | `npm ci`, `format:check`, `lint`, `test`, `build`, `npm audit` |
+| Frontend | `npm ci`, `format:check`, `lint`, `test`, `build`, `npm audit` |
+
 ---
 
 ## 6. Local Setup Checklist
 
 Backend README cần có:
 
-- [ ] Node.js version.
-- [ ] Package manager.
-- [ ] Cách tạo `.env`.
-- [ ] Cách chạy MongoDB local/container.
-- [ ] Cách chạy backend dev.
-- [ ] Cách gọi `/health`, `/ready`, `/graphql`.
-- [ ] Cách chạy test/build/lint.
+- [x] Node.js version.
+- [x] Package manager.
+- [x] Cách tạo `.env`.
+- [x] Cách cấu hình MongoDB Atlas hoặc MongoDB local.
+- [x] Cách chạy backend dev.
+- [x] Cách gọi `/health`, `/ready`, `/graphql`.
+- [x] Cách chạy test/build/lint.
 
 Frontend README cần có:
 
-- [ ] Node.js version.
-- [ ] Package manager.
-- [ ] Cách tạo `.env`.
-- [ ] Cách chạy frontend dev.
-- [ ] Cách đổi GraphQL URL.
-- [ ] Cách chạy test/build/lint.
+- [x] Node.js version.
+- [x] Package manager.
+- [x] Cách tạo `.env`.
+- [x] Cách chạy frontend dev.
+- [x] Cách đổi GraphQL URL.
+- [x] Cách chạy test/build/lint.
+
+---
+
+## 6.1. Git & PR Convention
+
+| Hạng mục | Quy ước Sprint 0 |
+|---|---|
+| Branch feature | `feature/<module>-<short-name>` |
+| Branch fix | `fix/<short-name>` |
+| PR title | `feat(module): short description` hoặc `fix(module): short description` |
+| Required local check | Backend/frontend `format:check`, `lint`, `test`, `build`, `npm audit` |
+| Review focus | Contract, env safety, test coverage, no secret in code |
+| Secret rule | Không commit `.env`, token, password, MongoDB URI thật |
 
 ---
 
@@ -132,17 +158,42 @@ Cuối Sprint 0 demo:
 
 ## 9. Sprint 0 Exit Criteria
 
-- [ ] Backend package chạy local.
-- [ ] Frontend package chạy local.
-- [ ] MongoDB local/dev kết nối được.
-- [ ] `/health`, `/ready`, `/graphql` pass smoke.
-- [ ] `.env.example` backend/frontend đầy đủ.
-- [ ] CI skeleton có install/lint/test/build.
-- [ ] Backend README và Frontend README có local setup.
-- [ ] RequestId và error baseline hoạt động.
-- [ ] Frontend router/providers/Apollo skeleton hoạt động.
-- [ ] Không có business feature ngoài scope.
-- [ ] Sprint 1 blockers được ghi lại.
+- [x] Backend package chạy local.
+- [x] Frontend package chạy local.
+- [x] MongoDB dev Atlas kết nối được.
+- [x] `/health`, `/ready`, `/graphql` pass smoke.
+- [x] `.env.example` backend/frontend đầy đủ.
+- [x] CI skeleton có install/lint/test/build/audit.
+- [x] Backend README và Frontend README có local setup.
+- [x] RequestId và error baseline hoạt động.
+- [x] Frontend router/providers/Apollo skeleton hoạt động.
+- [x] Không có business feature thật ngoài scope; mock paid-course checkout chỉ là contract/dev demo theo BA update.
+- [x] Sprint 1 blockers được ghi lại ở các README/skeleton module liên quan.
+
+---
+
+## 9.1. Implementation Status Checklist
+
+| ID | Công việc | Trạng thái | Evidence |
+|---|---|---|---|
+| QA-00-01 | Start backend local | Done | `npm run dev`, `/ready` connected |
+| QA-00-02 | Start frontend local | Done | Vite app shell ở `http://127.0.0.1:5173/` |
+| QA-00-03 | Call `GET /health` | Done | Backend integration test |
+| QA-00-04 | Call `GET /ready` with DB connected | Done | Atlas smoke check |
+| QA-00-05 | Call `GET /ready` with DB disconnected | Done | Backend integration test |
+| QA-00-06 | Call GraphQL `serverInfo` | Done | Backend integration test |
+| QA-00-07 | Missing required env | Done | Backend unit test `parseEnv` |
+| QA-00-08 | Frontend GraphQL URL config | Done | Frontend unit test `graphqlConfig` |
+| QA-00-09 | Run backend test | Done | `npm run test` |
+| QA-00-10 | Run frontend test | Done | `npm run test` |
+| QA-00-11 | Run build | Done | Backend/frontend `npm run build` |
+| OPS-00-01 | Backend `.env.example` | Done | `Backend/.env.example` |
+| OPS-00-02 | Frontend `.env.example` | Done | `Frontend/.env.example` |
+| OPS-00-03 | CI skeleton | Done | `.github/workflows/ci.yml` |
+| OPS-00-04 | Local run guide | Done | Backend/Frontend README |
+| OPS-00-05 | Logging baseline | Done | Pino logger with redaction |
+| OPS-00-06 | Health/ready conventions | Done | `/health`, `/ready` |
+| OPS-00-07 | Git/PR convention note | Done | Section 6.1 in this file |
 
 ---
 

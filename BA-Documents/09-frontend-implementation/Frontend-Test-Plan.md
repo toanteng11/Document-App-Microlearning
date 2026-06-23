@@ -57,7 +57,8 @@ Do not hit production backend in automated tests.
 | Login | success redirect, invalid credential, locked account |
 | Register | validation, duplicate email |
 | Course Search | filters, empty result, pagination |
-| Course Detail | public preview, paid course banner, enroll success |
+| Course Detail | public preview, paid checkout CTA, free enroll success |
+| Mock Payment Checkout | amount/countdown, expired state, confirm success grants enrollment |
 | Learner Dashboard | empty state, active/completed courses |
 | Video Learning | saved position, complete disabled under 80%, complete success |
 | Course Studio | publish blocked checklist, publish success |

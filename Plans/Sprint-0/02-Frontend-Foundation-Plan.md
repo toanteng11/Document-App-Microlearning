@@ -139,7 +139,7 @@ Sprint 0 chưa cần auth thật, nhưng cần sẵn `AuthProvider` placeholder 
 | `/app` | Authenticated app shell placeholder |
 | `*` | Not found placeholder |
 
-Không cần tạo đủ 37 screens trong Sprint 0.
+Không cần tạo đủ 38 screens trong Sprint 0.
 
 ---
 
@@ -171,15 +171,15 @@ Yêu cầu tối thiểu:
 
 ## 9. Frontend Definition Of Done
 
-- [ ] React/Vite app chạy local.
-- [ ] Router base hoạt động.
-- [ ] Providers skeleton có sẵn.
-- [ ] Apollo Client config hoạt động.
-- [ ] `.env.example` đầy đủ và không chứa secret.
-- [ ] Design token/global style baseline có sẵn.
-- [ ] Shared component folder có cấu trúc rõ.
-- [ ] README frontend đủ để dev mới chạy local.
-- [ ] Build/lint/test script có sẵn.
+- [x] React/Vite app chạy local.
+- [x] Router base hoạt động.
+- [x] Providers skeleton có sẵn.
+- [x] Apollo Client config hoạt động.
+- [x] `.env.example` đầy đủ và không chứa secret.
+- [x] Design token/global style baseline có sẵn.
+- [x] Shared component folder có cấu trúc rõ.
+- [x] README frontend đủ để dev mới chạy local.
+- [x] Build/lint/test script có sẵn.
 
 ---
 

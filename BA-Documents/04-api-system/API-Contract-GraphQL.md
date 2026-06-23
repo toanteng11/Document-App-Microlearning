@@ -12,15 +12,15 @@
 |-----|------------|
 | API chính | GraphQL qua một endpoint duy nhất: `POST /graphql` |
 | REST | Chỉ dùng cho upload file: avatar, thumbnail, video |
-| GraphQL operations | 65 operations = 30 Query + 35 Mutation |
-| Tổng API trong BA | 68 API = 65 GraphQL operations + 3 REST upload endpoints |
+| GraphQL operations | 68 operations = 31 Query + 37 Mutation |
+| Tổng API trong BA | 71 API = 68 GraphQL operations + 3 REST upload endpoints |
 | Realtime | MVP dùng polling cho message/notification; chưa dùng Subscription |
-| Payment | Ngoài MVP. Khóa học `price > 0` được hiển thị nhưng chưa enroll được |
+| Payment | MVP dùng payment session mô phỏng cho course `price > 0`; chưa tích hợp ngân hàng/provider thật |
 | Pagination | Offset pagination cho MVP; tất cả list query bắt buộc có `PaginationInput` |
 | Auth | JWT qua HttpOnly cookie; Bearer token chỉ là fallback cho API test |
 | CSRF | GraphQL Mutation và REST upload dùng cookie auth phải có CSRF protection |
 | Upload | Không upload qua GraphQL trong MVP để tránh payload lớn |
-| Operational endpoints | `GET /health`, `GET /ready` phục vụ vận hành, không tính vào 68 API nghiệp vụ |
+| Operational endpoints | `GET /health`, `GET /ready` phục vụ vận hành, không tính vào 71 API nghiệp vụ |
 
 Nguồn tham chiếu kỹ thuật:
 - GraphQL Specification: https://spec.graphql.org/October2021/
@@ -147,6 +147,7 @@ enum NotificationType { enrollment message ticket_update course_complete system 
 enum MessageModerationStatus { visible hidden flagged }
 enum PriceType { free paid all }
 enum SortDirection { asc desc }
+enum PaymentSessionStatus { pending paid expired cancelled }
 
 type PaginationInfo {
   total: Int!
@@ -273,6 +274,24 @@ type Enrollment {
   completed_at: Date
   enrolled_at: Date!
   last_accessed_at: Date
+}
+
+type PaymentSession {
+  _id: ID!
+  learner: User!
+  course: Course!
+  amount: Float!
+  currency: String!
+  status: PaymentSessionStatus!
+  expires_at: Date!
+  paid_at: Date
+  created_at: Date!
+  updated_at: Date
+}
+
+type PaymentResult {
+  session: PaymentSession!
+  enrollment: Enrollment!
 }
 
 type LessonProgressItem {
@@ -602,7 +621,26 @@ Re-enroll rule:
 - Xóa toàn bộ `lesson_progress` của enrollment đó.
 - Không tạo bản ghi enrollment thứ hai cho cùng `(learner_id, course_id)`.
 
-### 7.4 Messages, Tickets, Notifications, Audit
+### 7.4 Payment Session MVP
+
+Payment trong MVP là flow mô phỏng để cấp quyền học khóa trả phí. Hệ thống **không** gọi ngân hàng, không xử lý thẻ, không có webhook provider thật.
+
+| Operation | Type | Args | Return | Access | Guard/Side effect |
+|-----------|------|------|--------|--------|-------------------|
+| `createPaymentSession` | Mutation | `courseId: ID!` | `PaymentSession!` | Learner | Course published, `price > 0`, not owner, no active/completed enrollment; snapshot amount/currency and countdown |
+| `getPaymentSession` | Query | `id: ID!` | `PaymentSession` | Learner | Owner session only; used for checkout reload/countdown |
+| `confirmPaymentSession` | Mutation | `id: ID!` | `PaymentResult!` | Learner | Pending and not expired; mark paid; create/reactivate enrollment; idempotent |
+
+Rules:
+
+- `amount` is copied from `Course.price` when the session is created.
+- Frontend must not send amount directly.
+- `expires_at` controls the checkout countdown.
+- If session expires, no enrollment is created.
+- If session is paid successfully, Learner gets normal access to the course.
+- Provider checkout, webhook, refund and revenue report stay in future scope.
+
+### 7.5 Messages, Tickets, Notifications, Audit
 
 | Operation | Type | Args | Return | Access | Guard/Side effect |
 |-----------|------|------|--------|--------|-------------------|
@@ -642,7 +680,7 @@ Ticket state rule:
 | `FORBIDDEN` | 403 | Sai role/không phải owner | "Bạn không có quyền thực hiện hành động này" |
 | `NOT_FOUND` | 404 | Không tìm thấy resource | "{Resource} không tồn tại" |
 | `CONFLICT` | 409 | Trùng email, đã enroll, đã publish | Thông điệp theo nghiệp vụ |
-| `PAYMENT_REQUIRED` | 402 | Course paid trong MVP | "Khóa học trả phí chưa hỗ trợ đăng ký trong MVP" |
+| `PAYMENT_SESSION_EXPIRED` | 409 | Payment session hết hạn hoặc không còn hợp lệ | "Phiên thanh toán đã hết hạn. Vui lòng tạo phiên thanh toán mới." |
 | `RATE_LIMITED` | 429 | Vượt giới hạn request | "Quá nhiều yêu cầu. Vui lòng thử lại sau." |
 | `INTERNAL_SERVER_ERROR` | 500 | Lỗi không mong muốn | "Hệ thống đang gặp sự cố. Vui lòng thử lại sau." |
 
@@ -742,7 +780,7 @@ REST upload không trả raw provider error, storage secret, stack trace hoặc 
 
 ## 11. Operational Endpoints
 
-Các endpoint sau phục vụ vận hành, monitoring và deployment gate. Chúng **không tính vào 68 API nghiệp vụ**.
+Các endpoint sau phục vụ vận hành, monitoring và deployment gate. Chúng **không tính vào 71 API nghiệp vụ**.
 
 | Endpoint | Method | Access | Mục đích | Response |
 |---|---|---|---|---|
@@ -755,7 +793,7 @@ Các endpoint sau phục vụ vận hành, monitoring và deployment gate. Chún
 
 ## 12. Future API Backlog
 
-Các nhóm sau đã có BR/FR định hướng nhưng chưa thuộc 68 API MVP. Chỉ triển khai khi có API contract, data model, UI state và test/UAT riêng.
+Các nhóm sau đã có BR/FR định hướng nhưng chưa thuộc 71 API MVP. Chỉ triển khai khi có API contract, data model, UI state và test/UAT riêng.
 
 | Nhóm | Ví dụ API tương lai | Phase |
 |---|---|---|
@@ -764,7 +802,7 @@ Các nhóm sau đã có BR/FR định hướng nhưng chưa thuộc 68 API MVP. 
 | Quiz/certificate | `createQuiz`, `submitQuiz`, `getQuizResult`, `generateCertificate` | P1/P2 |
 | Review/rating | `createReview`, `updateReview`, `getCourseReviews`, `hideReview` | P1 |
 | Privacy data rights | `createPrivacyRequest`, `processPrivacyRequest`, `downloadDataExport` | P1/Production |
-| Payment | `createCheckoutSession`, `paymentWebhook`, `refundPayment`, `getRevenueReport` | P2 |
+| Payment provider thật | `createProviderCheckoutSession`, `paymentWebhook`, `refundPayment`, `getRevenueReport` | P2 |
 | Realtime | GraphQL subscription `messageAdded`, `notificationAdded` | P2 |
 
 ---

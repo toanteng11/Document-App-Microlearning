@@ -211,7 +211,7 @@ sequenceDiagram
 
 ---
 
-## 7. SD-06 - Learner Enroll Course
+## 7. SD-06 - Learner Enroll Course & Mock Paid Checkout
 
 ```mermaid
 sequenceDiagram
@@ -219,34 +219,49 @@ sequenceDiagram
     participant Client
     participant GQL as GQL API
     participant Auth
-    participant Service as EnrollmentService
+    participant Enroll as EnrollmentService
+    participant Payment as PaymentSessionService
     participant DB
     participant Notif
 
     Learner->>Client: Click Enroll on course detail
-    Client->>GQL: mutation enrollCourse(courseId)
-    GQL->>Auth: requireRole(learner)
-    GQL->>Service: enrollCourse(courseId, actor)
-    Service->>DB: Load course and existing enrollment
+    Client->>Client: Check course price from detail state
 
-    alt Course not published
-        Service-->>GQL: Throw BAD_USER_INPUT/NOT_FOUND
-    else Actor owns course
-        Service-->>GQL: Throw FORBIDDEN
-    else Course price > 0
-        Service-->>GQL: Throw PAYMENT_REQUIRED
-        GQL-->>Client: Paid course unavailable banner
-    else Enrollment active/completed exists
-        Service-->>GQL: Throw CONFLICT
-    else Cancelled enrollment exists
-        Service->>DB: Reactivate enrollment, reset progress, delete old lesson_progress
-        Service->>Notif: Notify enrollment success
-        GQL-->>Client: Enrollment(status=active)
-    else First enrollment
-        Service->>DB: Create enrollment(status=active, progress=0)
-        Service->>DB: Increment course enrollment_count
-        Service->>Notif: Notify enrollment success
-        GQL-->>Client: Enrollment(status=active)
+    alt Course price > 0
+        Client->>GQL: mutation createPaymentSession(courseId)
+        GQL->>Auth: requireRole(learner)
+        GQL->>Payment: createPaymentSession(courseId, learner)
+        Payment->>DB: Load course and existing enrollment
+        Payment->>DB: Create payment_sessions(status=pending, amount=course.price, expires_at)
+        GQL-->>Client: PaymentSession
+        Client->>Client: Show amount + countdown
+        Client->>GQL: mutation confirmPaymentSession(sessionId)
+        GQL->>Payment: confirmPaymentSession(sessionId, learner)
+        Payment->>DB: Mark session paid
+        Payment->>DB: Create enrollment(status=active, progress=0)
+        Payment->>Notif: Notify enrollment success
+        GQL-->>Client: PaymentResult(enrollment)
+    else Course free
+        Client->>GQL: mutation enrollCourse(courseId)
+        GQL->>Auth: requireRole(learner)
+        GQL->>Enroll: enrollCourse(courseId, actor)
+        Enroll->>DB: Load course and existing enrollment
+        alt Course not published
+            Enroll-->>GQL: Throw BAD_USER_INPUT/NOT_FOUND
+        else Actor owns course
+            Enroll-->>GQL: Throw FORBIDDEN
+        else Enrollment active/completed exists
+            Enroll-->>GQL: Throw CONFLICT
+        else Cancelled enrollment exists
+            Enroll->>DB: Reactivate enrollment, reset progress, delete old lesson_progress
+            Enroll->>Notif: Notify enrollment success
+            GQL-->>Client: Enrollment(status=active)
+        else First enrollment
+            Enroll->>DB: Create enrollment(status=active, progress=0)
+            Enroll->>DB: Increment course enrollment_count
+            Enroll->>Notif: Notify enrollment success
+            GQL-->>Client: Enrollment(status=active)
+        end
     end
 ```
 

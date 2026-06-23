@@ -10,15 +10,15 @@
 
 | Hạng mục | Giá trị |
 |---|---:|
-| Tổng API nghiệp vụ | 68 |
-| GraphQL operations | 65 = 30 Query + 35 Mutation |
+| Tổng API nghiệp vụ | 71 |
+| GraphQL operations | 68 = 31 Query + 37 Mutation |
 | REST upload endpoints | 3 |
 | GraphQL endpoint | `POST /graphql` |
 | REST upload base | `/api/upload/*` |
 | Realtime | MVP dùng polling; chưa dùng GraphQL Subscription |
-| Payment | Paid course hiển thị được nhưng `enrollCourse` trả `PAYMENT_REQUIRED` trong MVP |
+| Payment | Paid course dùng payment session mô phỏng trong MVP; provider/ngân hàng thật là future |
 
-Operational endpoints như `GET /health` và `GET /ready` được mô tả trong [API-Contract-GraphQL.md](./API-Contract-GraphQL.md), nhưng **không tính vào 68 API nghiệp vụ**.
+Operational endpoints như `GET /health` và `GET /ready` được mô tả trong [API-Contract-GraphQL.md](./API-Contract-GraphQL.md), nhưng **không tính vào 71 API nghiệp vụ**.
 
 ---
 
@@ -161,7 +161,17 @@ Operational endpoints như `GET /health` và `GET /ready` được mô tả tron
 | 45 | `checkEnrollment` | Query | MVP | Learner | Current learner + course | Không |
 | 46 | `getCourseEnrollments` | Query | MVP | Instructor/Admin | `OwnerCourse` hoặc Admin | Không |
 
-`enrollCourse` với course `price > 0` phải trả `PAYMENT_REQUIRED`; không tạo enrollment trong MVP.
+`enrollCourse` chỉ dùng cho course miễn phí. Course `price > 0` phải đi qua payment session mô phỏng ở Nhóm 6.1.
+
+### 8.1 Nhóm 6.1 - Payment Session MVP
+
+> Module M3 - checkout mô phỏng cho khóa trả phí, chưa tích hợp ngân hàng/provider thật.
+
+| # | API | Loại | Phase | Quyền | Guard/Rule chính | Side effect |
+|---:|---|---|---|---|---|---|
+| 47 | `createPaymentSession` | Mutation | MVP | Learner | Course published, `price > 0`, không duplicate active/completed, not owner | Tạo session pending có amount/currency/expires_at |
+| 48 | `getPaymentSession` | Query | MVP | Learner | Owner payment session | Trả checkout state/countdown |
+| 49 | `confirmPaymentSession` | Mutation | MVP | Learner | Session pending, chưa expired, owner | Mark paid, tạo/reactivate enrollment, notify learner |
 
 ---
 
@@ -171,10 +181,10 @@ Operational endpoints như `GET /health` và `GET /ready` được mô tả tron
 
 | # | API | Loại | Phase | Quyền | Guard/Rule chính | Side effect |
 |---:|---|---|---|---|---|---|
-| 47 | `markLessonComplete` | Mutation | MVP | Learner | `OwnerEnrollment`, lesson thuộc course; video >=80% | Upsert progress, tính lại enrollment, notify nếu complete |
-| 48 | `updateVideoPosition` | Mutation | MVP | Learner | `OwnerEnrollment`, video lesson, `positionSec>=0` | Upsert progress, cập nhật `last_position_sec` |
-| 49 | `getLessonProgress` | Query | MVP | Learner | `OwnerEnrollment` | Không |
-| 50 | `getCourseProgress` | Query | MVP | Learner | `OwnerEnrollment` | Không |
+| 50 | `markLessonComplete` | Mutation | MVP | Learner | `OwnerEnrollment`, lesson thuộc course; video >=80% | Upsert progress, tính lại enrollment, notify nếu complete |
+| 51 | `updateVideoPosition` | Mutation | MVP | Learner | `OwnerEnrollment`, video lesson, `positionSec>=0` | Upsert progress, cập nhật `last_position_sec` |
+| 52 | `getLessonProgress` | Query | MVP | Learner | `OwnerEnrollment` | Không |
+| 53 | `getCourseProgress` | Query | MVP | Learner | `OwnerEnrollment` | Không |
 
 ---
 
@@ -184,11 +194,11 @@ Operational endpoints như `GET /health` và `GET /ready` được mô tả tron
 
 | # | API | Loại | Phase | Quyền | Guard/Rule chính | Side effect |
 |---:|---|---|---|---|---|---|
-| 51 | `sendMessage` | Mutation | MVP | Learner/Instructor | `MessageParticipant`, content 1-2000 chars | Tạo message, notify receiver |
-| 52 | `getConversation` | Query | MVP | Learner/Instructor | `MessageParticipant`, pagination | Không |
-| 53 | `getMyConversations` | Query | MVP | Learner/Instructor | Current user | Không |
-| 54 | `markMessageRead` | Mutation | MVP | Learner/Instructor | Receiver only, idempotent | Cập nhật `is_read/read_at` |
-| 55 | `getUnreadMessageCount` | Query | MVP | Learner/Instructor | Current user | Không |
+| 54 | `sendMessage` | Mutation | MVP | Learner/Instructor | `MessageParticipant`, content 1-2000 chars | Tạo message, notify receiver |
+| 55 | `getConversation` | Query | MVP | Learner/Instructor | `MessageParticipant`, pagination | Không |
+| 56 | `getMyConversations` | Query | MVP | Learner/Instructor | Current user | Không |
+| 57 | `markMessageRead` | Mutation | MVP | Learner/Instructor | Receiver only, idempotent | Cập nhật `is_read/read_at` |
+| 58 | `getUnreadMessageCount` | Query | MVP | Learner/Instructor | Current user | Không |
 
 Admin không đọc message tùy tiện. Report/visibility moderation là P1/future API.
 
@@ -200,13 +210,13 @@ Admin không đọc message tùy tiện. Report/visibility moderation là P1/fut
 
 | # | API | Loại | Phase | Quyền | Guard/Rule chính | Side effect |
 |---:|---|---|---|---|---|---|
-| 56 | `createSupportTicket` | Mutation | MVP | Auth | Validate subject/description/category | Tạo ticket `open`, notify admin |
-| 57 | `getMyTickets` | Query | MVP | Auth | Current user, pagination | Không |
-| 58 | `getTicketById` | Query | MVP | Auth/Admin | Owner hoặc Admin | Không |
-| 59 | `getAllTickets` | Query | MVP | Admin | Filter status/priority/category/assignee | Không |
-| 60 | `assignTicket` | Mutation | MVP | Admin | Assignee là admin trong MVP | Status `in_progress`, audit + notify creator |
-| 61 | `resolveTicket` | Mutation | MVP | Admin | Ticket đã assigned/in_progress | Set `resolved_at`, audit + notify creator |
-| 62 | `closeTicket` | Mutation | MVP | Admin | Chỉ từ `resolved`; closed là final | Audit + notify creator |
+| 59 | `createSupportTicket` | Mutation | MVP | Auth | Validate subject/description/category | Tạo ticket `open`, notify admin |
+| 60 | `getMyTickets` | Query | MVP | Auth | Current user, pagination | Không |
+| 61 | `getTicketById` | Query | MVP | Auth/Admin | Owner hoặc Admin | Không |
+| 62 | `getAllTickets` | Query | MVP | Admin | Filter status/priority/category/assignee | Không |
+| 63 | `assignTicket` | Mutation | MVP | Admin | Assignee là admin trong MVP | Status `in_progress`, audit + notify creator |
+| 64 | `resolveTicket` | Mutation | MVP | Admin | Ticket đã assigned/in_progress | Set `resolved_at`, audit + notify creator |
+| 65 | `closeTicket` | Mutation | MVP | Admin | Chỉ từ `resolved`; closed là final | Audit + notify creator |
 
 ---
 
@@ -216,10 +226,10 @@ Admin không đọc message tùy tiện. Report/visibility moderation là P1/fut
 
 | # | API | Loại | Phase | Quyền | Guard/Rule chính | Side effect |
 |---:|---|---|---|---|---|---|
-| 63 | `getMyNotifications` | Query | MVP | Auth | Owner only, pagination | Không |
-| 64 | `getUnreadNotificationCount` | Query | MVP | Auth | Owner only | Không |
-| 65 | `markNotificationRead` | Mutation | MVP | Auth | Owner notification, idempotent | Set `is_read/read_at` |
-| 66 | `markAllNotificationsRead` | Mutation | MVP | Auth | Current user | Bulk mark read |
+| 66 | `getMyNotifications` | Query | MVP | Auth | Owner only, pagination | Không |
+| 67 | `getUnreadNotificationCount` | Query | MVP | Auth | Owner only | Không |
+| 68 | `markNotificationRead` | Mutation | MVP | Auth | Owner notification, idempotent | Set `is_read/read_at` |
+| 69 | `markAllNotificationsRead` | Mutation | MVP | Auth | Current user | Bulk mark read |
 
 Notification cũ được purge bằng job/TTL theo retention, không có user delete trong MVP.
 
@@ -231,8 +241,8 @@ Notification cũ được purge bằng job/TTL theo retention, không có user d
 
 | # | API | Loại | Phase | Quyền | Guard/Rule chính | Side effect |
 |---:|---|---|---|---|---|---|
-| 67 | `getAuditLogs` | Query | MVP | Admin | Read-only, filter actor/action/target/time | Không |
-| 68 | `getAuditLogById` | Query | MVP | Admin | Read-only | Không |
+| 70 | `getAuditLogs` | Query | MVP | Admin | Read-only, filter actor/action/target/time | Không |
+| 71 | `getAuditLogById` | Query | MVP | Admin | Read-only | Không |
 
 Không có API update/delete audit log.
 
@@ -248,12 +258,13 @@ Không có API update/delete audit log.
 | Sections | 5 | 1 | 4 | 0 |
 | Lessons | 8 | 3 | 4 | 1 |
 | Enrollments | 6 | 4 | 2 | 0 |
+| Payment Session MVP | 3 | 1 | 2 | 0 |
 | Lesson Progress | 4 | 2 | 2 | 0 |
 | Messages | 5 | 3 | 2 | 0 |
 | Support Tickets | 7 | 3 | 4 | 0 |
 | Notifications | 4 | 2 | 2 | 0 |
 | Audit Logs | 2 | 2 | 0 | 0 |
-| **Tổng** | **68** | **30** | **35** | **3** |
+| **Tổng** | **71** | **31** | **37** | **3** |
 
 ---
 
@@ -267,6 +278,7 @@ Không có API update/delete audit log.
 | Sections | Read metadata | Read metadata | Read metadata | Owner CRUD | Read via course/admin | Locked content không lộ |
 | Lessons | Free preview | Guarded read | Enrolled read | Owner CRUD | Admin read | Full content theo rule |
 | Enrollments | No | No | Own | Course owner read | Full read | Enroll chỉ Learner |
+| Payment Session MVP | No | No | Own checkout | No | No | Không tích hợp provider/ngân hàng thật |
 | Progress | No | No | Own | No | Read via analytics only | Mutation progress không dành cho Admin |
 | Messages | No | No | Participant | Participant | No | Admin chỉ xem khi có report/future policy |
 | Tickets | No | Create/read own | Own | Own | Full workflow | Auth user đều tạo ticket được |
@@ -275,16 +287,16 @@ Không có API update/delete audit log.
 
 ---
 
-## 16. Future API Backlog Không Thuộc 68 API MVP
+## 16. Future API Backlog Không Thuộc 71 API MVP
 
-| Nhóm | API tương lai cần thiết | Phase | Lý do chưa đưa vào 68 API |
+| Nhóm | API tương lai cần thiết | Phase | Lý do chưa đưa vào 71 API |
 |---|---|---|---|
 | Moderation/report | `reportContent`, `reportMessage`, `getModerationQueue`, `hideContent`, `resolveReport` | P1 | Có BR/FR nhưng chưa có UI/API/test chi tiết |
 | Engagement | `bookmarkCourse`, `bookmarkLesson`, `createNote`, `updateReminder`, `getActivityTimeline` | P1 | Cần thêm collection/API/UI |
 | Quiz/certificate | `createQuiz`, `submitQuiz`, `getQuizResult`, `generateCertificate`, `downloadCertificate` | P1/P2 | Cần data model và completion rule mở rộng |
 | Review/rating | `createReview`, `updateReview`, `getCourseReviews`, `hideReview` | P1 | Cần moderation và anti-spam policy |
 | Privacy data rights | `createPrivacyRequest`, `getMyPrivacyRequests`, `processPrivacyRequest`, `downloadExport` | P1/Production | Cần compliance workflow và secure export |
-| Payment | `createCheckoutSession`, `paymentWebhook`, `getPaymentHistory`, `refundPayment`, `getRevenueReport` | P2 | Không cấp quyền học paid course trước payment success |
+| Payment provider thật | `createProviderCheckoutSession`, `paymentWebhook`, `getPaymentHistory`, `refundPayment`, `getRevenueReport` | P2 | Không cấp quyền học paid course trước provider success |
 | Realtime | `messageAdded`, `notificationAdded` subscription | P2 | MVP dùng polling |
 
 ---

@@ -232,25 +232,77 @@ file=<binary>
 }
 ```
 
-### 5.2 Paid Course Block
+### 5.2 Create Payment Session For Paid Course
 
 ```json
 {
-  "errors": [
-    {
-      "message": "Khóa học trả phí chưa hỗ trợ đăng ký trong MVP",
-      "extensions": {
-        "code": "PAYMENT_REQUIRED",
-        "statusCode": 402,
-        "requestId": "req_01JPAY"
-      }
-    }
-  ],
-  "data": null
+  "operationName": "CreatePaymentSession",
+  "query": "mutation CreatePaymentSession($courseId: ID!) { createPaymentSession(courseId: $courseId) { _id amount currency status expires_at course { _id title price } } }",
+  "variables": {
+    "courseId": "665a00000000000000001002"
+  }
 }
 ```
 
-### 5.3 Update Video Position
+Response:
+
+```json
+{
+  "data": {
+    "createPaymentSession": {
+      "_id": "665a00000000000000009001",
+      "amount": 199000,
+      "currency": "VND",
+      "status": "pending",
+      "expires_at": "2026-06-23T09:15:00.000Z",
+      "course": {
+        "_id": "665a00000000000000001002",
+        "title": "Node.js GraphQL API",
+        "price": 199000
+      }
+    }
+  }
+}
+```
+
+### 5.3 Confirm Mock Payment
+
+```json
+{
+  "operationName": "ConfirmPaymentSession",
+  "query": "mutation ConfirmPaymentSession($id: ID!) { confirmPaymentSession(id: $id) { session { _id status paid_at } enrollment { _id status progress_percent course { _id title } } } }",
+  "variables": {
+    "id": "665a00000000000000009001"
+  }
+}
+```
+
+Response:
+
+```json
+{
+  "data": {
+    "confirmPaymentSession": {
+      "session": {
+        "_id": "665a00000000000000009001",
+        "status": "paid",
+        "paid_at": "2026-06-23T09:03:21.000Z"
+      },
+      "enrollment": {
+        "_id": "665a00000000000000002002",
+        "status": "active",
+        "progress_percent": 0,
+        "course": {
+          "_id": "665a00000000000000001002",
+          "title": "Node.js GraphQL API"
+        }
+      }
+    }
+  }
+}
+```
+
+### 5.4 Update Video Position
 
 ```json
 {

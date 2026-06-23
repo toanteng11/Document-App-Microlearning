@@ -1,6 +1,6 @@
 # Screen Implementation Spec
 
-> **Mục đích:** Bổ sung chi tiết triển khai cho 37 screens: data, actions, states và acceptance criteria.  
+> **Mục đích:** Bổ sung chi tiết triển khai cho 38 screens: data, actions, states và acceptance criteria.  
 > **Nguồn:** `../05-ui-ux/Screen-List.md`, `Route-Map.md`, `GraphQL-Client-Spec.md`.
 
 ---
@@ -37,9 +37,15 @@ Mỗi screen phải xử lý:
 |---|---|---|---|
 | `SCR-CMN-01` Home | `getPublishedCourses` | CourseGrid, CategoryTabs | Loading courses, empty catalog |
 | `SCR-CMN-02` Search | `searchCourses`, filters | SearchInput, FilterBar, CourseGrid, Pagination | Debounced search, empty result, filter chips |
-| `SCR-CMN-03` Course Detail | `getCourseById`, `checkEnrollment`, `enrollCourse` | CourseHero, CourseOutline, EnrollCTA | Locked lesson, paid course banner, re-enroll modal |
+| `SCR-CMN-03` Course Detail | `getCourseById`, `checkEnrollment`, `enrollCourse`, `createPaymentSession` | CourseHero, CourseOutline, EnrollCTA | Locked lesson, free enroll, paid checkout CTA, re-enroll modal |
 | `SCR-CMN-04` Profile | `getMyProfile`, `updateMyProfile`, avatar upload | ProfileForm, AvatarUpload | Dirty form, upload progress, server field error |
 | `SCR-CMN-05` Notifications | `getMyNotifications` | NotificationList, Badge, EmptyState | Read/unread, mark all read, 90-day retention copy optional |
+
+### 3.1 Payment MVP Screen
+
+| Screen | Data/API | Components | States/Rules |
+|---|---|---|---|
+| `SCR-PAY-01` Mock Payment Checkout | `getPaymentSession`, `confirmPaymentSession` | PaymentSummary, CountdownTimer, PayButton, SuccessState | Pending countdown, expired session, processing, success grants enrollment |
 
 ---
 
@@ -96,7 +102,8 @@ Mỗi screen phải xử lý:
 
 | Screen | Must pass |
 |---|---|
-| Course Detail | Public sees preview, learner can enroll free, paid shows MVP banner |
+| Course Detail | Public sees preview, learner can enroll free, paid opens mock checkout |
+| Mock Payment Checkout | Shows amount/countdown, expired blocks confirm, success creates enrollment |
 | Learning Video | Saves position, completion gated by 80%, progress updates |
 | Course Studio | Publish blocked with visible checklist if missing section/lesson |
 | Admin Users | Role/lock actions require confirm and show audit cue |

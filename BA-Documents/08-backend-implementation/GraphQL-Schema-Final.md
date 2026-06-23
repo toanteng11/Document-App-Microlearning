@@ -35,6 +35,7 @@ enum NotificationType { enrollment message ticket_update course_complete system 
 enum MessageModerationStatus { visible hidden flagged }
 enum PriceType { free paid all }
 enum SortDirection { asc desc }
+enum PaymentSessionStatus { pending paid expired cancelled }
 ```
 
 ---
@@ -163,6 +164,24 @@ type Enrollment {
   completed_at: Date
   enrolled_at: Date!
   last_accessed_at: Date
+}
+
+type PaymentSession {
+  _id: ID!
+  learner: User!
+  course: Course!
+  amount: Float!
+  currency: String!
+  status: PaymentSessionStatus!
+  expires_at: Date!
+  paid_at: Date
+  created_at: Date!
+  updated_at: Date
+}
+
+type PaymentResult {
+  session: PaymentSession!
+  enrollment: Enrollment!
 }
 
 type LessonProgressItem {
@@ -457,6 +476,7 @@ type Query {
   getEnrollmentDetail(id: ID!): Enrollment
   checkEnrollment(courseId: ID!): Enrollment
   getCourseEnrollments(courseId: ID!, pagination: PaginationInput): EnrollmentListResult!
+  getPaymentSession(id: ID!): PaymentSession
   getLessonProgress(enrollmentId: ID!, lessonId: ID!): LessonProgressItem
   getCourseProgress(enrollmentId: ID!): CourseProgressResult!
 
@@ -511,6 +531,8 @@ type Mutation {
   deleteLesson(id: ID!): SuccessResponse!
 
   enrollCourse(courseId: ID!): Enrollment!
+  createPaymentSession(courseId: ID!): PaymentSession!
+  confirmPaymentSession(id: ID!): PaymentResult!
   cancelEnrollment(enrollmentId: ID!): Enrollment!
   markLessonComplete(enrollmentId: ID!, lessonId: ID!): LessonProgressResult!
   updateVideoPosition(enrollmentId: ID!, lessonId: ID!, positionSec: Int!): LessonProgressItem!

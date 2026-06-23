@@ -116,7 +116,7 @@ Tất cả wireframe phải có biến thể: loading, empty, error, forbidden n
 ┌────────────────────────────────────────────────────────────┐
 │ Course title                                      [Enroll]  │
 │ Instructor | Level | Price | Students                      │
-│ {Nếu paid MVP}: Khóa trả phí chưa hỗ trợ đăng ký            │
+│ {Nếu paid MVP}: Hiển thị giá và CTA mở thanh toán mô phỏng  │
 ├────────────────────────────────────────────────────────────┤
 │ Mô tả khóa học                                             │
 ├───────────────────────────────┬────────────────────────────┤
@@ -132,7 +132,7 @@ Tất cả wireframe phải có biến thể: loading, empty, error, forbidden n
 |---|---|
 | API | `getCourseById`, `checkEnrollment`, `enrollCourse` |
 | Test | `TC-ENROLL-01..06`, `UAT-LEARNER-02` |
-| Rule | Paid course trả `PAYMENT_REQUIRED`; locked lesson không lộ content |
+| Rule | Paid course mở checkout mô phỏng; locked lesson không lộ content |
 
 ---
 
@@ -158,6 +158,39 @@ Tất cả wireframe phải có biến thể: loading, empty, error, forbidden n
 | API | `getMyProfile`, `updateMyProfile`, `POST /api/upload/avatar` |
 | Test | `TC-PROFILE-01..05`, `TC-UPLOAD-01`, `UAT-PROFILE-01` |
 | State | avatar upload progress, dirty form, server field error |
+
+---
+
+## 6.1 WF-05A Mock Payment Checkout (`SCR-PAY-01`)
+
+```text
+┌────────────────────────────────────────────────────────────┐
+│ Thanh toán khóa học                                        │
+│ Node.js GraphQL API                                        │
+│ Số tiền: 199.000 VND                                       │
+│ Thời gian còn lại: 09:58                                   │
+│                                                            │
+│ Đây là thanh toán mô phỏng trong MVP.                      │
+│ Không nhập thông tin ngân hàng/thẻ.                        │
+│                                                            │
+│ [Thanh toán]        [Quay lại khóa học]                    │
+└────────────────────────────────────────────────────────────┘
+
+Sau khi thành công:
+
+┌────────────────────────────────────────────────────────────┐
+│ Thanh toán thành công                                      │
+│ Bạn đã được cấp quyền học khóa này.                        │
+│ [Vào học ngay]                                             │
+└────────────────────────────────────────────────────────────┘
+```
+
+| Mapping | Nội dung |
+|---|---|
+| API | `createPaymentSession`, `getPaymentSession`, `confirmPaymentSession` |
+| Test | `TC-PAY-01..04`, `UAT-LEARNER-02` |
+| State | pending countdown, expired, processing, success |
+| Rule | Session hết hạn không tạo enrollment; confirm thành công tạo enrollment active |
 
 ---
 
@@ -421,7 +454,7 @@ Tất cả wireframe phải có biến thể: loading, empty, error, forbidden n
 | Quiz builder/player | Question list, scoring, retry, result screen |
 | Certificate viewer | Certificate preview, verification code, download |
 | Review/rating | Rating form, review list, report review |
-| Checkout/payment | Order summary, provider redirect, payment status, refund admin |
+| Checkout/payment provider thật | Provider redirect, webhook status, refund admin |
 
 ---
 

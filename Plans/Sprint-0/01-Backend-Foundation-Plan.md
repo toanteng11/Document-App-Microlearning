@@ -160,7 +160,7 @@ Quy tắc:
 
 | Rule | Nội dung |
 |---|---|
-| GQL-00-01 | `serverInfo` chỉ là bootstrap/ops query, không tính vào 65 GraphQL business operations |
+| GQL-00-01 | `serverInfo` chỉ là bootstrap/ops query, không tính vào 68 GraphQL business operations |
 | GQL-00-02 | Response lỗi phải có `extensions.code` |
 | GQL-00-03 | Production mode không trả stack trace |
 | GQL-00-04 | Context không truy vấn user thật trong Sprint 0 |
@@ -183,15 +183,15 @@ Quy tắc:
 
 ## 7. Backend Definition Of Done
 
-- [ ] Backend chạy local bằng một command rõ.
-- [ ] `.env.example` đầy đủ và không chứa secret thật.
-- [ ] Env validation hoạt động.
-- [ ] MongoDB connection module hoạt động.
-- [ ] `/health`, `/ready`, `/graphql` hoạt động.
-- [ ] RequestId có trong request/response/log.
-- [ ] Error class/error format baseline sẵn sàng.
-- [ ] Folder modules đúng với BA architecture.
-- [ ] README backend đủ để dev mới chạy local.
+- [x] Backend chạy local bằng một command rõ.
+- [x] `.env.example` đầy đủ và không chứa secret thật.
+- [x] Env validation hoạt động.
+- [x] MongoDB connection module hoạt động.
+- [x] `/health`, `/ready`, `/graphql` hoạt động.
+- [x] RequestId có trong request/response/log.
+- [x] Error class/error format baseline sẵn sàng.
+- [x] Folder modules đúng với BA architecture.
+- [x] README backend đủ để dev mới chạy local.
 
 ---
 

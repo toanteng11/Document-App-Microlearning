@@ -42,7 +42,8 @@ Test implementation phải trace được về nhóm `TC-*` trong `../06-testing
 | AuthService | register duplicate, login locked, refresh revoked, reset token one-time |
 | CourseService | publish no section, publish empty section, owner guard, archive |
 | LessonService | content validation by type, reorder duplicate/missing IDs |
-| EnrollmentService | enroll free, paid returns `PAYMENT_REQUIRED`, re-enroll cancelled |
+| EnrollmentService | enroll free, paid course requires payment session, re-enroll cancelled |
+| PaymentSessionService | create session, confirm mock payment, expired session, idempotent confirm |
 | ProgressService | video <80 reject, recalc progress, course complete |
 | MessageService | invalid relationship reject, receiver-only mark read |
 | TicketService | assign/resolve/close state rules |

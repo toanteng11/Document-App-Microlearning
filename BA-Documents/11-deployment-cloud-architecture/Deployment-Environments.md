@@ -105,8 +105,9 @@ flowchart LR
 
 | Flag | Môi trường bật mặc định | Ghi chú |
 |---|---|---|
-| `ENABLE_PAID_COURSE_VIEW` | Dev/Staging/Production | Chỉ hiển thị paid course, không enroll paid trong MVP |
-| `ENABLE_PAYMENT_CHECKOUT` | Tắt | P2, không bật production cho MVP |
+| `ENABLE_PAID_COURSE_VIEW` | Dev/Staging/Production | Hiển thị paid course trong catalog/detail |
+| `ENABLE_PAYMENT_MOCK_CHECKOUT` | Dev/Staging/Production nếu muốn demo | Checkout mô phỏng, countdown, confirm nội bộ, không gọi provider |
+| `ENABLE_PAYMENT_PROVIDER_CHECKOUT` | Tắt | P2, không bật production cho MVP nếu chưa có provider thật |
 | `ENABLE_REALTIME_MESSAGING` | Tắt | P2, polling là baseline |
 | `ENABLE_MODERATION_QUEUE` | Dev/Staging khi triển khai P1 | Không ảnh hưởng MVP core |
 | `ENABLE_DEBUG_LOG` | Local/Dev | Không bật production |

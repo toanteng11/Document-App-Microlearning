@@ -179,7 +179,7 @@ graph LR
     Admin(("Admin"))
 
     Learner --> UC_ENROLL_FREE(["Enroll course miễn phí"])
-    Learner --> UC_PAID_BLOCK(["Xem thông báo paid course chưa hỗ trợ"])
+    Learner --> UC_PAID_CHECKOUT(["Thanh toán mô phỏng paid course"])
     Learner --> UC_CANCEL_ENROLL(["Hủy đăng ký"])
     Learner --> UC_MY_LEARNING(["Xem khóa học của tôi"])
     Learner --> UC_LEARN_VIDEO(["Học video"])
@@ -290,7 +290,7 @@ graph LR
     Instructor --> UC_DEACTIVATE
     Admin --> UC_PRIVACY_QUEUE(["Xử lý privacy request"])
 
-    Learner --> UC_CHECKOUT(["Checkout paid course future"])
+    Learner --> UC_CHECKOUT(["Checkout provider paid course future"])
     Admin --> UC_REFUND(["Refund future"])
     System --> UC_PAYMENT_CALLBACK(["Payment callback future"])
 
@@ -321,7 +321,7 @@ graph LR
 | # | Use Case |
 |---|---|
 | UC-L01 | Enroll course miễn phí |
-| UC-L02 | Nhận thông báo paid course chưa hỗ trợ trong MVP |
+| UC-L02 | Thanh toán mô phỏng paid course trong MVP |
 | UC-L03 | Hủy đăng ký/re-enroll |
 | UC-L04 | Xem khóa học của tôi |
 | UC-L05 | Học video/flashcard/article |
@@ -343,7 +343,7 @@ graph LR
 | UC-L21 | Xem/tải certificate |
 | UC-L22 | Đánh giá course |
 | UC-L23 | Yêu cầu export/deactivate/delete dữ liệu |
-| UC-L24 | Checkout paid course future |
+| UC-L24 | Checkout provider paid course future |
 
 ### 👨‍🏫 Instructor — 20 Use Case
 

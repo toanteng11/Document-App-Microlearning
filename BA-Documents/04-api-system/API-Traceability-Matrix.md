@@ -12,7 +12,7 @@
 |---|---|
 | Covered | Có API, UI/screen hoặc system hook, data model và test/UAT baseline |
 | Evidence Required | API contract đã đủ, nhưng trước production cần test report/scan/dashboard/restore evidence |
-| Future | Có BR/FR định hướng nhưng không thuộc 68 API MVP |
+| Future | Có BR/FR định hướng nhưng không thuộc 71 API MVP |
 | Out of MVP | Không triển khai trong MVP, API chỉ được mô tả ở backlog |
 
 ---
@@ -30,7 +30,7 @@
 | Course archive/delete/admin view | `archiveCourse`, `deleteCourse`, `getAllCoursesAdmin`, `getCourseStats` | `BR-COURSE-07..13`, `FR-021..024` | `SCR-INS-02`, `SCR-ADM-04..05`, `SCR-INS-09` | `courses`, `enrollments`, `lesson_progress`, `audit_logs` | `TC-COURSE-07..08`, `UAT-ADMIN-03` | Covered |
 | Section management | `getSectionsByCourse`, `createSection`, `updateSection`, `reorderSections`, `deleteSection` | `BR-LESSON-01..02`, `FR-025..027` | `SCR-INS-05` | `sections`, `courses` | `TC-LESSON-01..03`, `UAT-INSTRUCTOR-02` | Covered |
 | Lesson management/upload | `getLessonsBySection`, `getLessonById`, `getFreePreviewLesson`, `createLesson`, `updateLesson`, `reorderLessons`, `deleteLesson`, `POST /api/upload/video` | `BR-LESSON-03..12`, `FR-028..033` | `SCR-INS-06..08`, `SCR-LRN-03..05` | `lessons`, `upload_assets`, `lesson_progress` | `TC-LESSON-04..08`, `TC-UPLOAD-03..08`, `UAT-INSTRUCTOR-02..03` | Covered |
-| Enrollment free/paid block | `enrollCourse`, `cancelEnrollment`, `checkEnrollment`, `getMyEnrollments`, `getEnrollmentDetail`, `getCourseEnrollments` | `BR-ENROLL-01..09`, `BR-PAY-01`, `FR-034..037`, `FR-095` | `SCR-CMN-03`, `SCR-LRN-01..02`, `SCR-LRN-06` | `enrollments`, `courses`, `notifications` | `TC-ENROLL-01..06`, `UAT-LEARNER-02` | Covered |
+| Enrollment free/paid checkout mô phỏng | `enrollCourse`, `createPaymentSession`, `getPaymentSession`, `confirmPaymentSession`, `cancelEnrollment`, `checkEnrollment`, `getMyEnrollments`, `getEnrollmentDetail`, `getCourseEnrollments` | `BR-ENROLL-01..09`, `BR-PAY-01..05`, `FR-034..037`, `FR-095..098` | `SCR-CMN-03`, `SCR-PAY-01`, `SCR-LRN-01..02`, `SCR-LRN-06` | `enrollments`, `payment_sessions`, `courses`, `notifications` | `TC-ENROLL-01..06`, `TC-PAY-01..04`, `UAT-LEARNER-02` | Covered |
 | Learning progress | `markLessonComplete`, `updateVideoPosition`, `getLessonProgress`, `getCourseProgress` | `BR-PROGRESS-01..09`, `FR-038..044` | `SCR-LRN-03..06` | `lesson_progress`, `enrollments`, `notifications` | `TC-PROGRESS-01..07`, `UAT-LEARNER-03..05` | Covered |
 | Messaging | `sendMessage`, `getConversation`, `getMyConversations`, `markMessageRead`, `getUnreadMessageCount` | `BR-MSG-01..07`, `FR-045..048` | `SCR-LRN-07`, `SCR-INS-10` | `messages`, `notifications` | `TC-MSG-01..06`, `UAT-LEARNER-06`, `UAT-INSTRUCTOR-06` | Covered |
 | Support ticket | `createSupportTicket`, `getMyTickets`, `getTicketById`, `getAllTickets`, `assignTicket`, `resolveTicket`, `closeTicket` | `BR-TICKET-01..09`, `FR-049..054` | `SCR-LRN-08..09`, `SCR-INS-11`, `SCR-ADM-06..07` | `support_tickets`, `notifications`, `audit_logs` | `TC-TICKET-01..06`, `UAT-LEARNER-07`, `UAT-ADMIN-04` | Covered |
@@ -40,7 +40,7 @@
 | Operational health | `GET /health`, `GET /ready` | `FR-106`, NFR observability/availability | Ops evidence future | Runtime, DB/storage/email checks | `TC-OPS-01..08`, `UAT-OPS-01..03` | Evidence Required |
 | Security and abuse controls | GraphQL depth/cost, rate limit, CSRF, error mask | NFR security | All protected screens | Middleware/logging/security scan | `TC-SEC-01..08`, `UAT-SEC-01` | Evidence Required |
 | Moderation/report | Future report APIs | `BR-MOD-01..08`, `FR-062..067` | Future moderation queue | Future reports/moderation data | `TC-MOD-01..03` | Future |
-| Engagement/quiz/review/privacy/payment | Future APIs | `FR-068..100` | Future screens | Future collections | `TC-ENGAGE-*`, `TC-QUIZ-*`, `TC-PRIV-*`, `TC-PAY-*` | Future/Out of MVP |
+| Engagement/quiz/review/privacy/payment provider thật | Future APIs | `FR-068..100` | Future screens | Future collections | `TC-ENGAGE-*`, `TC-QUIZ-*`, `TC-PRIV-*`, future provider payment tests | Future/Out of MVP |
 
 ---
 
@@ -67,7 +67,7 @@ Một API được xem là ready-to-code khi có đủ:
 |---|---|---|
 | Moderation/report | `reportContent`, `reportMessage`, `getModerationQueue`, `hideContent`, `resolveReport` | Data model report, queue UI, audit policy, spam/rate limit |
 | Privacy data rights | `createPrivacyRequest`, `getMyPrivacyRequests`, `downloadDataExport`, `processPrivacyRequest` | Secure export storage, signed URL, legal review, admin workflow |
-| Payment | `createCheckoutSession`, `getPaymentHistory`, payment webhook, `requestRefund` | Order/payment collection, webhook signature, idempotency key, refund policy |
+| Payment provider thật | `createProviderCheckoutSession`, `getPaymentHistory`, payment webhook, `requestRefund` | Order/payment collection, webhook signature, idempotency key, refund policy |
 | Quiz/certificate | Quiz CRUD, `submitQuizAttempt`, `getCertificate`, `verifyCertificate` | Quiz schema, attempt schema, scoring rules, certificate verification |
 | Engagement | Bookmark/note/reminder/streak/recommendation APIs | Data model, notification policy, privacy implications |
 | Realtime subscriptions | `messageAdded`, `notificationAdded` | Subscription auth per channel, rate limit, fallback polling |

@@ -112,11 +112,14 @@ Security:
 |---|---|---|
 | `enrollCourse` | `courseId` | valid ObjectId |
 | `cancelEnrollment` | `enrollmentId` | valid ObjectId |
+| `createPaymentSession` | `courseId` | valid ObjectId |
+| `confirmPaymentSession` | `id` | valid ObjectId |
 | `markLessonComplete` | `enrollmentId`, `lessonId` | valid ObjectId |
 | `updateVideoPosition` | `positionSec` | integer >= 0 |
 
 Business validation:
-- Course must be published and free for MVP enroll.
+- `enrollCourse` requires course published and `price = 0`.
+- Course paid requires payment session; session must be owner, pending and not expired before confirm.
 - Video completion requires watched percent >= 80.
 - Lesson must belong to enrollment course.
 

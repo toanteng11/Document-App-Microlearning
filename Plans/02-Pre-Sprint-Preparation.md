@@ -71,7 +71,7 @@ Trước khi đi vào sprint chi tiết, cần freeze phạm vi MVP:
 | Notification | Có | Sprint 5 |
 | Admin/audit | Có | Sprint 6 |
 | Security/observability/UAT | Có | Sprint 7/8 |
-| Payment | Không | P2 |
+| Payment provider thật | Không | P2 |
 | Quiz/certificate | Không | P1/P2 |
 | Review/rating | Không | P1 |
 | Realtime subscription | Không | P2 |

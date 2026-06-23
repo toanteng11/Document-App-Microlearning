@@ -279,6 +279,10 @@ Kỹ thuật chia kết quả danh sách thành các trang nhỏ để tránh tr
 **Khóa chính**  
 Trường định danh duy nhất của mỗi document. Trong MongoDB là `_id` (ObjectId).
 
+### Payment Session MVP
+**Phiên thanh toán mô phỏng**  
+Phiên checkout nội bộ cho khóa học trả phí trong MVP. Session có số tiền, countdown, trạng thái `pending/paid/expired/cancelled`; không tích hợp ngân hàng hoặc payment provider thật.
+
 ### Production Evidence Pack
 **Bộ bằng chứng production**  
 Tập hợp artifact bắt buộc trước khi Go production, được quản lý trong `Production-Evidence-Checklist.md`.

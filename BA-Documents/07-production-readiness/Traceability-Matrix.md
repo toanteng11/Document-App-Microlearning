@@ -31,7 +31,7 @@
 | Course authoring | `BR-COURSE-01..05`, `BR-ROLE-06` | `FR-017..020` | `createCourse`, `updateCourse`, `publishCourse` | `SCR-INS-03..05` | `TC-COURSE-04..06`, `UAT-INSTRUCTOR-01..04` | Covered |
 | Archive/delete course | `BR-COURSE-07..09`, `BR-OPS-06` | `FR-021..023` | `archiveCourse`, `deleteCourse`, `getAllCoursesAdmin` | `SCR-INS-02`, `SCR-ADM-04..05` | `TC-COURSE-07..08`, `UAT-ADMIN-03` | Covered |
 | Section và lesson | `BR-LESSON-01..12` | `FR-025..033` | Section/Lesson mutations, upload video | `SCR-INS-05..08`, `SCR-LRN-03..05` | `TC-LESSON-01..08`, `UAT-INSTRUCTOR-02..03` | Covered |
-| Enrollment miễn phí và paid block | `BR-ENROLL-01..09`, `BR-PAY-01` | `FR-034..037`, `FR-095` | `enrollCourse`, `cancelEnrollment`, `checkEnrollment` | `SCR-CMN-03`, `SCR-LRN-01..02` | `TC-ENROLL-01..06`, `UAT-LEARNER-02` | Covered |
+| Enrollment miễn phí và paid checkout mô phỏng | `BR-ENROLL-01..09`, `BR-PAY-01..05` | `FR-034..037`, `FR-095..098` | `enrollCourse`, `createPaymentSession`, `getPaymentSession`, `confirmPaymentSession`, `cancelEnrollment`, `checkEnrollment` | `SCR-CMN-03`, `SCR-PAY-01`, `SCR-LRN-01..02` | `TC-ENROLL-01..06`, `TC-PAY-01..04`, `UAT-LEARNER-02` | Covered |
 | Learning progress | `BR-PROGRESS-01..09` | `FR-038..044` | `markLessonComplete`, `updateVideoPosition`, progress queries | `SCR-LRN-03..06` | `TC-PROGRESS-01..07`, `UAT-LEARNER-03..05` | Covered |
 | Messaging | `BR-MSG-01..07` | `FR-045..048` | `sendMessage`, `markMessageRead`, conversation queries | `SCR-LRN-07`, `SCR-INS-10` | `TC-MSG-01..06`, `UAT-LEARNER-06`, `UAT-INSTRUCTOR-06` | Covered |
 | Support ticket | `BR-TICKET-01..09` | `FR-049..054` | `createSupportTicket`, `assignTicket`, `resolveTicket`, `closeTicket` | `SCR-LRN-08..09`, `SCR-ADM-06..07` | `TC-TICKET-01..06`, `UAT-LEARNER-07`, `UAT-ADMIN-04` | Covered |
@@ -47,7 +47,7 @@
 | Engagement học tập | `BR-ENGAGE-01..07` | `FR-068..075` | Future APIs | Future engagement UI | `TC-ENGAGE-01..02` | Future |
 | Quiz/certificate | `BR-QUIZ-01..08` | `FR-076..083` | Future APIs | Future quiz/certificate UI | `TC-QUIZ-01`, `TC-CERT-01` | Future |
 | Review/feedback | `BR-REVIEW-01..06` | `FR-084..088` | Future APIs | Future review UI | `TC-REVIEW-01` | Future |
-| Payment thương mại | `BR-PAY-02..06` | `FR-096..100` | Future payment APIs | Future checkout/admin payment UI | `TC-PAY-01..02` | Out of MVP |
+| Payment provider thương mại | `BR-PAY-06` | `FR-099..100` | Future provider payment APIs | Future provider checkout/admin payment UI | Future provider payment tests | Out of MVP |
 
 ---
 
@@ -63,7 +63,7 @@ Các gap sau là **gap evidence hoặc scope**, không phải thiếu BA core ch
 | Chưa có dashboard/alert evidence thật | Khó vận hành sự cố | Bật monitoring, test alert, lưu screenshot/log |
 | Privacy self-service chưa thuộc MVP | Nếu public/commercial có thể thiếu compliance tự phục vụ | Dùng manual/support process cho MVP hoặc mở scope privacy APIs |
 | Moderation queue/report chi tiết là P1 | Rủi ro vận hành nội dung khi user/content tăng | MVP dùng admin archive/support category; mở P1 khi cần public rộng |
-| Payment thương mại ngoài MVP | Không thể bán paid course thật | Giữ `PAYMENT_REQUIRED`; mở payment spec trước khi thu tiền |
+| Payment provider thật ngoài MVP | Chưa có đối soát ngân hàng/refund/revenue | MVP chỉ dùng payment session mô phỏng; mở provider spec trước khi thu tiền thật |
 
 ---
 

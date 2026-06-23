@@ -69,6 +69,7 @@ YYYYMMDDHHmm_short_description
 | `202606221010_create_auth_token_collections` | `refresh_tokens`, `password_reset_tokens` indexes/TTL | Token expired tự purge |
 | `202606221020_create_course_indexes` | Course, section, lesson indexes | Course listing không collection scan |
 | `202606221030_create_learning_indexes` | Enrollment/progress indexes | Unique enrollment/progress hoạt động |
+| `202606221035_create_payment_session_indexes` | `payment_sessions` indexes | Checkout mô phỏng và expire session có index |
 | `202606221040_create_ops_indexes` | Message, ticket, notification, audit indexes | Admin/support query có index |
 | `202606221050_create_upload_assets` | `upload_assets` indexes | Orphan cleanup query có index |
 | `202606221100_backfill_course_counters` | Set `total_lessons`, `total_duration_min`, `enrollment_count` | Counter khớp dữ liệu thực |
@@ -161,11 +162,10 @@ Rule:
 ## 9. Acceptance Checklist
 
 - [ ] Có `schema_migrations` collection.
-- [ ] Có migration tạo index cho 13 collection.
+- [ ] Có migration tạo index cho 14 collection.
 - [ ] Có seed admin production-safe.
 - [ ] Có demo seed riêng cho local/test.
 - [ ] Có migration backfill counter/course/notification.
 - [ ] Có rollback plan trước khi chạy production.
 - [ ] Có smoke test sau migration.
 - [ ] Có monitoring slow query sau deploy.
-

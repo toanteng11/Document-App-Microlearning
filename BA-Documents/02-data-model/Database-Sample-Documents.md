@@ -188,7 +188,27 @@ Article lesson:
 
 ---
 
-## 8. `lesson_progress`
+## 8. `payment_sessions`
+
+```json
+{
+  "_id": "665a00000000000000000451",
+  "learner_id": "665a00000000000000000002",
+  "course_id": "665a00000000000000000102",
+  "amount": 199000,
+  "currency": "VND",
+  "status": "pending",
+  "expires_at": "2026-06-22T03:15:00.000Z",
+  "paid_at": null,
+  "enrollment_id": null,
+  "created_at": "2026-06-22T03:00:00.000Z",
+  "updated_at": "2026-06-22T03:00:00.000Z"
+}
+```
+
+---
+
+## 9. `lesson_progress`
 
 ```json
 {
@@ -205,7 +225,7 @@ Article lesson:
 
 ---
 
-## 9. `messages`
+## 10. `messages`
 
 ```json
 {
@@ -223,7 +243,7 @@ Article lesson:
 
 ---
 
-## 10. `support_tickets`
+## 11. `support_tickets`
 
 ```json
 {
@@ -243,7 +263,7 @@ Article lesson:
 
 ---
 
-## 11. `notifications`
+## 12. `notifications`
 
 ```json
 {
@@ -263,7 +283,7 @@ Article lesson:
 
 ---
 
-## 12. `upload_assets`
+## 13. `upload_assets`
 
 ```json
 {
@@ -311,7 +331,7 @@ Orphan upload:
 
 ---
 
-## 13. `audit_logs`
+## 14. `audit_logs`
 
 ```json
 {

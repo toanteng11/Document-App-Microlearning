@@ -44,7 +44,7 @@ Mapping:
 | `FORBIDDEN` | 403 page or hide action |
 | `NOT_FOUND` | Not found/empty state |
 | `CONFLICT` | Inline domain message |
-| `PAYMENT_REQUIRED` | Paid course unavailable banner |
+| `PAYMENT_SESSION_EXPIRED` | Payment checkout expired state with retry/create new session CTA |
 | `RATE_LIMITED` | Toast and disable retry briefly |
 | `INTERNAL_SERVER_ERROR` | Safe fallback message with requestId |
 
@@ -148,7 +148,9 @@ Polling:
 | `updateMyProfile` | Optimistic optional; refetch profile on success |
 | `publishCourse` | No optimistic; show checklist errors |
 | `archiveCourse/deleteCourse` | Confirm modal, no optimistic |
-| `enrollCourse` | No optimistic if paid/free state uncertain; refetch enrollment |
+| `enrollCourse` | Use only for free course; no optimistic if enrollment state uncertain; refetch enrollment |
+| `createPaymentSession` | Navigate to `/payments/:sessionId`; use returned `expires_at` for countdown |
+| `confirmPaymentSession` | On success write enrollment/cache and redirect to learning/progress |
 | `updateVideoPosition` | Debounced/background; no toast on success |
 | `markLessonComplete` | Update progress immediately after success |
 | `sendMessage` | Optimistic append allowed if temp ID handled |

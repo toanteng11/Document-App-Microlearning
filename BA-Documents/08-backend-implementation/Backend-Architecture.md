@@ -193,7 +193,7 @@ Tất cả lỗi nghiệp vụ phải dùng error class chuẩn:
 | `AuthorizationError` | `FORBIDDEN` |
 | `NotFoundError` | `NOT_FOUND` |
 | `ConflictError` | `CONFLICT` |
-| `PaymentRequiredError` | `PAYMENT_REQUIRED` |
+| `PaymentSessionExpiredError` | `PAYMENT_SESSION_EXPIRED` |
 | `RateLimitError` | `RATE_LIMITED` |
 
 Response production không trả stack trace, nhưng log nội bộ phải có `requestId`.

@@ -12,6 +12,7 @@
 |---|---|---|---|
 | Course | `courses.status` | MVP | `draft`, `published`, `archived` |
 | Enrollment | `enrollments.status` | MVP | `active`, `completed`, `cancelled` |
+| Payment Session | `payment_sessions.status` | MVP | `pending`, `paid`, `expired`, `cancelled` |
 | Support Ticket | `support_tickets.status` | MVP | `open`, `in_progress`, `resolved`, `closed` |
 | User Account | `users.is_active` | MVP | Active/inactive |
 | Lesson Progress | `lesson_progress.is_completed` | MVP | Completion một chiều |
@@ -38,7 +39,7 @@ stateDiagram-v2
 | State | Public visible | Learner enroll | Existing learner access | Ghi chú |
 |---|---|---|---|---|
 | `draft` | No | No | No | Chỉ owner/admin xem được |
-| `published` | Yes | Yes nếu `price=0` | Yes | Paid course trả `PAYMENT_REQUIRED` trong MVP |
+| `published` | Yes | Yes nếu `price=0`; nếu `price>0` cần payment session paid | Yes | Paid course dùng checkout mô phỏng trong MVP |
 | `archived` | No | No | Theo policy; mặc định giữ enrollment/progress | Dùng để ẩn nội dung vi phạm/lỗi thời |
 | `deleted` | No | No | No | Chỉ áp dụng draft chưa có enrollment |
 
@@ -51,6 +52,7 @@ Không có API MVP cho `published -> draft`, `archived -> published` hoặc hard
 ```mermaid
 stateDiagram-v2
     [*] --> active : enrollCourse\n[published + free + no active/completed duplicate]
+    [*] --> active : confirmPaymentSession\n[published + paid + session paid]
     active --> completed : System recalculates progress=100
     active --> cancelled : cancelEnrollment
     cancelled --> active : enrollCourse again\n[reactivate + reset progress + delete old lesson_progress]
@@ -70,7 +72,35 @@ Rule chính:
 
 ---
 
-## 4. Support Ticket Lifecycle
+## 4. Payment Session Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> pending : createPaymentSession\n[published + paid course]
+    pending --> paid : confirmPaymentSession\n[not expired]
+    pending --> expired : expires_at reached
+    pending --> cancelled : user/system cancel if needed
+    paid --> [*] : enrollment active
+    expired --> [*] : no enrollment
+    cancelled --> [*]
+```
+
+| State | Có thể cấp quyền học? | Transition hợp lệ |
+|---|---|---|
+| `pending` | No | `paid`, `expired`, `cancelled` |
+| `paid` | Yes | Final for MVP |
+| `expired` | No | Final; Learner tạo session mới |
+| `cancelled` | No | Final |
+
+Rule chính:
+- `amount` lấy từ course tại thời điểm tạo session.
+- Session hết hạn không tạo enrollment.
+- Confirm thành công tạo hoặc reactivate enrollment active.
+- Confirm phải idempotent, không tạo duplicate enrollment.
+
+---
+
+## 5. Support Ticket Lifecycle
 
 ```mermaid
 stateDiagram-v2
@@ -92,7 +122,7 @@ MVP không có reopen closed ticket. Nếu vấn đề tái phát, user tạo ti
 
 ---
 
-## 5. User Account State
+## 6. User Account State
 
 ```mermaid
 stateDiagram-v2
@@ -113,7 +143,7 @@ Rule chính:
 
 ---
 
-## 6. Lesson Progress State
+## 7. Lesson Progress State
 
 ```mermaid
 stateDiagram-v2
@@ -134,7 +164,7 @@ Không có API bỏ hoàn thành lesson trong MVP.
 
 ---
 
-## 7. Upload Asset Lifecycle
+## 8. Upload Asset Lifecycle
 
 ```mermaid
 stateDiagram-v2
@@ -155,7 +185,7 @@ Attach mutation phải kiểm tra owner/role và trusted storage URL hoặc `ass
 
 ---
 
-## 8. Notification Read/Retention State
+## 9. Notification Read/Retention State
 
 ```mermaid
 stateDiagram-v2
@@ -177,9 +207,9 @@ User chỉ được đọc/mark notification của chính mình.
 
 ---
 
-## 9. Token Lifecycle
+## 10. Token Lifecycle
 
-### 9.1 Refresh Token
+### 10.1 Refresh Token
 
 ```mermaid
 stateDiagram-v2
@@ -191,7 +221,7 @@ stateDiagram-v2
     purged --> [*]
 ```
 
-### 9.2 Password Reset Token
+### 10.2 Password Reset Token
 
 ```mermaid
 stateDiagram-v2
@@ -207,7 +237,7 @@ Raw token không được lưu DB/log; chỉ lưu token hash.
 
 ---
 
-## 10. Audit Log Lifecycle
+## 11. Audit Log Lifecycle
 
 ```mermaid
 stateDiagram-v2
@@ -224,7 +254,7 @@ stateDiagram-v2
 
 ---
 
-## 11. Tổng Hợp Transition Qua API
+## 12. Tổng Hợp Transition Qua API
 
 | Entity | Transition | API/Job | Phase |
 |---|---|---|---|
@@ -233,6 +263,9 @@ stateDiagram-v2
 | Course | `draft -> deleted` | `deleteCourse` | MVP |
 | Course | `published -> archived` | `archiveCourse` | MVP |
 | Enrollment | `(new) -> active` | `enrollCourse` | MVP |
+| PaymentSession | `(new) -> pending` | `createPaymentSession` | MVP |
+| PaymentSession | `pending -> paid` | `confirmPaymentSession` | MVP |
+| PaymentSession | `pending -> expired` | `expirePendingPaymentSessions` job | MVP |
 | Enrollment | `active -> completed` | `markLessonComplete` + progress recalculation | MVP |
 | Enrollment | `active -> cancelled` | `cancelEnrollment` | MVP |
 | Enrollment | `cancelled -> active` | `enrollCourse` reactivation | MVP |

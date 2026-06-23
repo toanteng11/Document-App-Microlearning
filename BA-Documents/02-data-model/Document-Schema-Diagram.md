@@ -1,6 +1,6 @@
 # 🗂️ Database Schema Diagram — Microlearning App
 
-> Sơ đồ thể hiện quan hệ giữa **13 collection** trong MongoDB.  
+> Sơ đồ thể hiện quan hệ giữa **14 collection** trong MongoDB.  
 > Phiên bản: 1.1 | Ngày cập nhật: 22/06/2026
 
 ---
@@ -115,6 +115,20 @@ erDiagram
         date last_accessed_at
     }
 
+    PAYMENT_SESSIONS {
+        ObjectId _id PK
+        ObjectId learner_id FK
+        ObjectId course_id FK
+        number amount
+        string currency
+        string status
+        date expires_at
+        date paid_at
+        ObjectId enrollment_id FK
+        date created_at
+        date updated_at
+    }
+
     LESSON_PROGRESS {
         ObjectId _id PK
         ObjectId enrollment_id FK
@@ -204,6 +218,9 @@ erDiagram
     SECTIONS ||--o{ LESSONS : "contains"
     USERS ||--o{ ENROLLMENTS : "learner_id"
     COURSES ||--o{ ENROLLMENTS : "course_id"
+    USERS ||--o{ PAYMENT_SESSIONS : "learner_id"
+    COURSES ||--o{ PAYMENT_SESSIONS : "course_id"
+    PAYMENT_SESSIONS ||--o| ENROLLMENTS : "creates enrollment"
     ENROLLMENTS ||--o{ LESSON_PROGRESS : "tracks"
     USERS ||--o{ LESSON_PROGRESS : "learner_id"
     LESSONS ||--o{ LESSON_PROGRESS : "lesson_id"
@@ -231,6 +248,9 @@ erDiagram
 | `courses` | 1 -> N | `lessons` | `course_id` | Denormalized FK để query lesson theo course |
 | `users` | 1 -> N | `enrollments` | `learner_id` | Learner đăng ký nhiều khóa |
 | `courses` | 1 -> N | `enrollments` | `course_id` | Course có nhiều enrollment |
+| `users` | 1 -> N | `payment_sessions` | `learner_id` | Learner có nhiều phiên thanh toán mô phỏng |
+| `courses` | 1 -> N | `payment_sessions` | `course_id` | Course trả phí có nhiều payment session |
+| `payment_sessions` | 1 -> 0..1 | `enrollments` | `enrollment_id` | Session paid tạo hoặc gắn với enrollment |
 | `enrollments` | 1 -> N | `lesson_progress` | `enrollment_id` | Một enrollment có tiến độ nhiều lesson |
 | `users` | 1 -> N | `lesson_progress` | `learner_id` | Denormalized để query nhanh tiến độ user |
 | `lessons` | 1 -> N | `lesson_progress` | `lesson_id` | Một lesson có nhiều bản ghi tiến độ |
@@ -272,6 +292,7 @@ Business rule:
 | Logout | `refresh_tokens`, `audit_logs` | Set `revoked_at` |
 | Forgot password | `users`, `password_reset_tokens`, `audit_logs` | Response an toàn, reset token hash TTL 15 phút |
 | Reset password | `users`, `password_reset_tokens`, `refresh_tokens`, `audit_logs` | Set `used_at`, đổi password hash, revoke sessions |
+| Confirm payment session | `payment_sessions`, `enrollments`, `courses`, `notifications`, `audit_logs` | Session paid mới cấp quyền học paid course |
 | Upload | `upload_assets`, target entity, `audit_logs` | Upload trước, attach sau, cleanup orphan |
 | Admin action | Target collection, `audit_logs` | Ghi audit append-only với `request_id` |
 

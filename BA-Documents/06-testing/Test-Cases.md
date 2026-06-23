@@ -93,7 +93,7 @@ Một test case được xem là đủ khi có:
 | `TC-ENROLL-03` | MVP | Negative | `FR-034`, `BR-ENROLL-03` | Instructor enroll course của chính mình | API trả `FORBIDDEN`, UI ẩn CTA enroll |
 | `TC-ENROLL-04` | MVP | Negative | `FR-034`, `BR-ENROLL-04` | Enroll course archived | API trả `CONFLICT` hoặc `NOT_FOUND` theo contract |
 | `TC-ENROLL-05` | MVP | Positive | `FR-036`, `BR-ENROLL-07` | Learner cancel rồi re-enroll | Enrollment active lại, progress reset theo rule |
-| `TC-ENROLL-06` | MVP | Negative | `FR-095`, `BR-PAY-01` | Enroll course `price > 0` trong MVP | API trả `PAYMENT_REQUIRED`, UI hiển thị banner không hỗ trợ |
+| `TC-ENROLL-06` | MVP | Positive | `FR-095`, `BR-PAY-01` | Learner đăng ký course `price > 0` | Hệ thống tạo payment session, chuyển sang màn hình checkout mô phỏng |
 
 ### 2.6 Learning Progress
 
@@ -221,8 +221,11 @@ Các test sau không bắt buộc cho MVP, nhưng phải được kích hoạt k
 | `TC-REVIEW-01` | Future | Positive | `FR-084..088` | Learner review course và admin hide review vi phạm | Rating/review/audit cập nhật đúng |
 | `TC-PRIV-01` | Future/Production | Positive | `FR-089..094` | User tạo privacy export request | Request có status, audit, file export link hết hạn |
 | `TC-PRIV-02` | Future/Production | Security | `FR-092..094` | Admin xử lý anonymize/delete request | Dữ liệu được anonymize theo retention, audit đầy đủ |
-| `TC-PAY-01` | Future | Positive | `FR-096..100` | Checkout paid course thành công | Payment verified, enrollment active, idempotency pass |
-| `TC-PAY-02` | Future | Security | `FR-097` | Webhook sai signature hoặc replay | Webhook bị từ chối, không cấp quyền học |
+| `TC-PAY-01` | MVP | Positive | `FR-095..097`, `BR-PAY-01..05` | Checkout mô phỏng paid course thành công | Session `paid`, enrollment active, learner vào học được |
+| `TC-PAY-02` | MVP | Negative | `FR-098`, `BR-PAY-03` | Payment session hết hạn | Không tạo enrollment, UI hiển thị hết hạn và CTA tạo session mới |
+| `TC-PAY-03` | MVP | Negative | `BR-PAY-04` | Client cố gửi/sửa số tiền | Backend bỏ qua/từ chối amount từ client, amount lấy từ course |
+| `TC-PAY-04` | MVP | Idempotency | `BR-PAY-05` | Bấm thanh toán nhiều lần | Chỉ có một enrollment active, confirm trả kết quả hiện tại |
+| `TC-PAY-05` | Future | Security | `FR-099` | Webhook provider sai signature hoặc replay | Webhook bị từ chối, không cấp quyền học |
 
 ---
 
@@ -235,6 +238,7 @@ Các test sau không bắt buộc cho MVP, nhưng phải được kích hoạt k
 | Catalog & Course Authoring | 8 | MVP |
 | Section & Lesson | 8 | MVP |
 | Enrollment | 6 | MVP |
+| Payment Session MVP | 4 | MVP |
 | Learning Progress | 7 | MVP |
 | Messaging | 6 | MVP |
 | Support Ticket | 6 | MVP |
@@ -244,8 +248,8 @@ Các test sau không bắt buộc cho MVP, nhưng phải được kích hoạt k
 | Security & API Abuse | 8 | Production |
 | System Jobs & Operations | 8 | Production |
 | UI, Accessibility & Responsive | 7 | MVP/Production |
-| Future Scope Backlog | 12 | Future |
-| **Tổng** | **112** | |
+| Future Scope Backlog | 11 | Future |
+| **Tổng** | **115** | |
 
 ---
 

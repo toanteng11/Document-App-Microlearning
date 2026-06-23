@@ -23,7 +23,7 @@
 | Nguyên tắc | Cách áp dụng |
 |---|---|
 | BA là nguồn sự thật | Mọi sprint/task phải trỏ về tài liệu trong `BA-Documents/` |
-| MVP trước | Không đưa P1/P2 như payment, realtime, quiz, review vào sprint MVP nếu chưa mở scope |
+| MVP trước | Mock paid-course checkout thuộc MVP khi BA đã mở scope; payment provider/ngân hàng thật, realtime, advanced quiz, review vẫn là future/P1-P2 nếu chưa chốt |
 | Vertical slice | Ưu tiên task tạo ra luồng chạy được từ UI -> API -> Service -> DB -> Test |
 | Contract-first | GraphQL schema, validation, error code, screen state phải rõ trước khi code sâu |
 | Production-aware | Security, env, CI/CD, logging, backup không để tới cuối |

@@ -15,8 +15,8 @@
 
 Phạm vi MVP:
 - MVP tập trung vào khóa học ngắn dạng `video`, `flashcard`, `article`, enrollment miễn phí, progress, messaging, ticket, notification, admin/audit.
-- Khóa học `price > 0` được phép hiển thị để chuẩn bị thương mại, nhưng **chưa cho enroll trong MVP** nếu chưa có payment.
-- Quiz, certificate, review, reminder, privacy self-service và payment đầy đủ là các nhóm P1/P2 được mô tả để tránh thiếu định hướng sản phẩm.
+- Khóa học `price > 0` có checkout mô phỏng trong MVP: Learner thấy số tiền, thời gian thanh toán còn lại, bấm thanh toán và được cấp quyền học sau khi session thành công.
+- Tích hợp ngân hàng/payment provider thật, webhook, refund, revenue report, quiz, certificate, review, reminder và privacy self-service là các nhóm P1/P2 được mô tả để tránh thiếu định hướng sản phẩm.
 
 ---
 
@@ -216,12 +216,12 @@ Phạm vi MVP:
 
 | Mã | Tên Chức Năng | Mô Tả Chi Tiết | Actor | Ưu Tiên |
 |---|---|---|---|---|
-| **FR-095** | Chặn enroll khóa trả phí trong MVP | Nếu `price > 0`, hệ thống hiển thị course nhưng không tạo enrollment; trả thông báo/chỉ dẫn rõ ràng. | Learner, System | `[MUST]` |
-| **FR-096** | Checkout khóa trả phí | Tạo phiên thanh toán qua provider khi bật thương mại. | Learner | `[COULD]` |
-| **FR-097** | Xử lý payment callback | Nhận webhook từ provider, xác thực chữ ký, cập nhật payment/order. | System | `[COULD]` |
-| **FR-098** | Lịch sử giao dịch | Learner xem order/payment history và trạng thái thanh toán. | Learner | `[COULD]` |
-| **FR-099** | Báo cáo doanh thu Instructor | Instructor xem doanh thu course, enrollment trả phí và payout status. | Instructor | `[COULD]` |
-| **FR-100** | Refund flow | Admin xử lý refund theo policy, ghi audit và cập nhật quyền truy cập. | Admin | `[COULD]` |
+| **FR-095** | Tạo phiên thanh toán mô phỏng cho khóa trả phí | Khi Learner bấm đăng ký khóa `price > 0`, hệ thống tạo payment session có số tiền, course, learner và thời hạn thanh toán. | Learner, System | `[MUST]` |
+| **FR-096** | Màn hình thanh toán mô phỏng | Hiển thị tên khóa học, số tiền, thời gian đếm ngược, nút thanh toán và trạng thái hết hạn. Không tích hợp ngân hàng trong MVP. | Learner | `[MUST]` |
+| **FR-097** | Xác nhận thanh toán mô phỏng | Khi Learner bấm nút thanh toán trong thời hạn, session chuyển `paid`, hệ thống tạo enrollment active và cấp quyền học course. | Learner, System | `[MUST]` |
+| **FR-098** | Hết hạn phiên thanh toán | Nếu countdown hết hạn trước khi thanh toán, session chuyển `expired`, không tạo enrollment và Learner phải tạo session mới. | System | `[MUST]` |
+| **FR-099** | Thanh toán thật qua provider | Tạo checkout thật, webhook, xác thực chữ ký và idempotency khi mở scope thương mại. | Learner, System | `[COULD]` |
+| **FR-100** | Lịch sử giao dịch, refund và doanh thu | Learner xem payment history; Admin xử lý refund; Instructor xem revenue/payout khi có payment provider thật. | Learner, Admin, Instructor | `[COULD]` |
 
 ---
 

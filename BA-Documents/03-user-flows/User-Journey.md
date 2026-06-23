@@ -55,7 +55,7 @@ journey
 | Không biết course có phù hợp không | Course detail rõ mục tiêu, level, outline, preview |
 | Bị bắt đăng nhập quá sớm | Cho browse/search/preview trước khi auth |
 | Đăng nhập xong mất ngữ cảnh | Dùng `next` redirect để quay lại course |
-| Course trả phí chưa hỗ trợ | Hiển thị banner rõ thay vì cho checkout giả |
+| Course trả phí trong MVP | Hiển thị checkout mô phỏng rõ ràng, có số tiền và countdown |
 
 ### 2.4. Mapping
 
@@ -90,7 +90,7 @@ journey
     section Enrollment
       Xem course detail: 5: Learner
       Enroll khóa miễn phí: 5: Learner
-      Gặp paid course bị chặn rõ ràng: 3: Learner
+      Thanh toán mô phỏng course trả phí: 4: Learner
     section Learning
       Mở dashboard học tập: 5: Learner
       Tiếp tục lesson đang học dở: 5: Learner
@@ -115,7 +115,7 @@ journey
 | Mất vị trí video | Auto save video position mỗi 10 giây |
 | Không hiểu bài nhưng không biết hỏi ai | Inbox theo course với Instructor |
 | Không biết ticket xử lý tới đâu | Ticket history + notification theo lifecycle |
-| Paid course xuất hiện nhưng chưa mua được | Banner `PAYMENT_REQUIRED` giải thích đây là giới hạn MVP |
+| Paid course chưa tích hợp ngân hàng thật | Checkout mô phỏng ghi rõ trạng thái MVP, không yêu cầu nhập thông tin thẻ/ngân hàng |
 
 ### 3.4. Mapping
 

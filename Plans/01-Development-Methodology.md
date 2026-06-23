@@ -62,7 +62,7 @@ Ví dụ slice tốt: `Learner enroll free course`.
 | DB | `enrollments`, `courses`, indexes |
 | Backend | Guard course published/free, prevent duplicate, audit/notification |
 | Frontend | Course detail CTA, dashboard enrollment state |
-| Test | Enroll success, paid course rejected, duplicate enroll, unauthenticated rejected |
+| Test | Free enroll success, paid checkout session success, expired payment session, duplicate enroll, unauthenticated rejected |
 
 ---
 

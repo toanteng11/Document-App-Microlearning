@@ -13,7 +13,7 @@
 | EPIC-02 | Course Catalog | Catalog public, search/filter, course detail | Sprint 2 |
 | EPIC-03 | Course Authoring | Instructor tạo course, section, lesson, publish | Sprint 2-3 |
 | EPIC-04 | Upload & Media | Avatar, thumbnail, video upload, asset tracking | Sprint 1/3/7 |
-| EPIC-05 | Enrollment & Learning | Enroll free course, học lesson, lưu progress | Sprint 4 |
+| EPIC-05 | Enrollment, Payment Session & Learning | Enroll free course, mock paid checkout, học lesson, lưu progress | Sprint 4 |
 | EPIC-06 | Messaging & Notification | Learner-Instructor message, unread, notification | Sprint 5 |
 | EPIC-07 | Support Ticket | Learner tạo ticket, Admin xử lý ticket | Sprint 5 |
 | EPIC-08 | Admin & Audit | User/course/ticket management, audit log | Sprint 6 |
@@ -94,11 +94,12 @@
 | Upload asset tracking | `upload_assets` lifecycle |
 | Orphan cleanup | Cleanup job baseline |
 
-### EPIC-05 - Enrollment & Learning
+### EPIC-05 - Enrollment, Payment Session & Learning
 
 | Feature | Output |
 |---|---|
 | Enroll free course | Enrollment mutation |
+| Mock paid checkout | Payment session, countdown, confirm paid, enrollment active |
 | Learning dashboard | My courses/progress |
 | Learning player | Lesson view by type |
 | Video position | Resume playback |

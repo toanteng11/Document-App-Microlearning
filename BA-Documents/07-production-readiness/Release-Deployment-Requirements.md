@@ -79,7 +79,8 @@ Staging phải dùng config gần production: cookie secure, rate limit, upload 
 
 | Feature | Flag đề xuất | Lý do |
 |---|---|---|
-| Paid course enrollment | `paid_course_enrollment_enabled` | Hiện ngoài MVP |
+| Paid course mock checkout | `paid_course_mock_checkout_enabled` | Bật trong MVP nếu cần demo luồng paid course |
+| Payment provider thật | `payment_provider_enabled` | Ngoài MVP |
 | Course moderation workflow | `course_moderation_enabled` | Có thể bật theo giai đoạn |
 | Realtime messaging | `realtime_messaging_enabled` | MVP dùng polling |
 | Self-service data export | `privacy_export_enabled` | Bật sau legal review |

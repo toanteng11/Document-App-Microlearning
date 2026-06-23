@@ -11,7 +11,7 @@
 | Mã | Quyết định | Lý do |
 |---|---|---|
 | `DB-ADR-001` | Dùng MongoDB document database | Phù hợp course/lesson content linh hoạt và tốc độ phát triển MVP |
-| `DB-ADR-002` | Dùng 13 collection chính | Bao phủ nội dung, auth token, upload, tiến độ, tương tác, vận hành |
+| `DB-ADR-002` | Dùng 14 collection chính | Bao phủ nội dung, auth token, payment session mô phỏng, upload, tiến độ, tương tác, vận hành |
 | `DB-ADR-003` | Không tạo collection `roles` trong MVP | Role enum đủ cho `admin/instructor/learner`, giảm độ phức tạp RBAC |
 | `DB-ADR-004` | Token chỉ lưu dạng hash | Giảm rủi ro nếu database/log bị lộ |
 | `DB-ADR-005` | Upload có metadata collection riêng | Cần cleanup orphan, ownership, audit file storage |
@@ -31,6 +31,7 @@
 | `sections` | Có | Course structure |
 | `lessons` | Có | Lesson content |
 | `enrollments` | Có | Learner-course relation |
+| `payment_sessions` | Có | Checkout mô phỏng cho khóa trả phí |
 | `lesson_progress` | Có | Progress per lesson |
 | `messages` | Có | Learner-Instructor communication |
 | `support_tickets` | Có | Support workflow |
@@ -43,7 +44,7 @@ Không triển khai trong MVP:
 | Collection | Khi nào cần |
 |---|---|
 | `roles`, `permissions` | Khi cần RBAC động, permission theo module/action |
-| `payments`, `orders` | Khi bật course trả phí |
+| `payments`, `orders` | Khi bật thanh toán thật qua provider/ngân hàng |
 | `certificates` | Khi phát chứng chỉ hoàn thành |
 | `course_reviews` | Khi có rating/review public |
 | `privacy_requests` | Khi sản phẩm có user thật và cần export/delete self-service |
@@ -62,6 +63,7 @@ Các field sau không được frontend gửi trực tiếp hoặc ghi tùy ti�
 | `courses` | `enrollment_count` | Enrollment service sau enroll/cancel |
 | `enrollments` | `progress_percent` | Progress service |
 | `enrollments` | `status`, `completed_at` | Enrollment/progress service |
+| `payment_sessions` | `amount`, `currency`, `status`, `expires_at`, `paid_at`, `enrollment_id` | Payment session service |
 | `lesson_progress` | `is_completed`, `completed_at` | Progress service |
 | `refresh_tokens` | `revoked_at`, `replaced_by` | Auth service |
 | `password_reset_tokens` | `used_at` | Auth service |
@@ -84,10 +86,11 @@ Acceptance:
 | `DIR-004` | `lessons.order` unique trong section | Unique compound index `section_id + order` |
 | `DIR-005` | Mỗi learner chỉ enroll course một lần | Unique compound index `learner_id + course_id` |
 | `DIR-006` | Mỗi enrollment chỉ có một progress per lesson | Unique compound index `enrollment_id + lesson_id` |
-| `DIR-007` | Token hash không trùng | Unique index `token_hash` |
-| `DIR-008` | Upload public_id không trùng | Unique index `public_id` |
-| `DIR-009` | Audit log không sửa/xóa | Không expose mutation update/delete |
-| `DIR-010` | Notification target phải hợp lệ nếu có `ref_type/ref_id` | Validate ở service trước khi insert |
+| `DIR-007` | Payment session paid không tạo nhiều enrollment | Confirm payment idempotent, check `enrollment_id` và unique enrollment |
+| `DIR-008` | Token hash không trùng | Unique index `token_hash` |
+| `DIR-009` | Upload public_id không trùng | Unique index `public_id` |
+| `DIR-010` | Audit log không sửa/xóa | Không expose mutation update/delete |
+| `DIR-011` | Notification target phải hợp lệ nếu có `ref_type/ref_id` | Validate ở service trước khi insert |
 
 ---
 
@@ -118,6 +121,7 @@ MongoDB transaction nên dùng cho các thao tác ghi nhiều collection có r�
 | Login | `refresh_tokens`, `audit_logs` | Optional |
 | Reset password | `users`, `password_reset_tokens`, `refresh_tokens`, `audit_logs` | Có |
 | Enroll course | `enrollments`, `courses`, `notifications`, `audit_logs` | Có |
+| Confirm paid course mock payment | `payment_sessions`, `enrollments`, `courses`, `notifications`, `audit_logs` | Có |
 | Re-enroll cancelled | `enrollments`, `lesson_progress`, `courses`, `audit_logs` | Có |
 | Mark lesson complete | `lesson_progress`, `enrollments`, `notifications`, `audit_logs` | Có |
 | Publish course | `courses`, `audit_logs`, optional `notifications` | Có |
@@ -135,7 +139,7 @@ Rule:
 | Loại validation | Nơi kiểm tra chính | Ví dụ |
 |---|---|---|
 | Syntax input | GraphQL/REST validation layer | email format, ObjectId format, max length |
-| Business rule | Service layer | Course owner, published course, paid course MVP |
+| Business rule | Service layer | Course owner, published course, payment session status/expiry |
 | Enum/default | Mongoose schema | `status`, `role`, `lesson.type` |
 | Unique constraint | Database index | email, token hash, enrollment |
 | Cross-collection existence | Service layer | course exists, section belongs to course |
@@ -151,6 +155,7 @@ Không dựa vào frontend để bảo vệ rule. Frontend chỉ hỗ trợ UX.
 |---|---|---|
 | `purgeExpiredRefreshTokens` | Hằng ngày | Xóa token hết hạn nếu TTL chưa xử lý |
 | `purgeExpiredPasswordResetTokens` | Hằng giờ | Xóa reset token hết hạn/đã dùng lâu |
+| `expirePendingPaymentSessions` | Mỗi 5-15 phút | Chuyển pending session quá hạn sang `expired` |
 | `purgeOldNotifications` | Hằng ngày | Xóa notification quá 90 ngày |
 | `cleanupOrphanUploads` | Hằng giờ | Xóa file và set asset `deleted` nếu orphan quá 24 giờ |
 | `archiveOldTickets` | Hằng tháng | Archive/anonymize ticket quá retention nếu policy yêu cầu |
@@ -190,4 +195,3 @@ Database được xem là đủ để bắt đầu code khi:
 - [x] Có retention và cleanup jobs.
 - [x] Có transaction boundary cho mutation quan trọng.
 - [x] Có checklist production trước deploy.
-

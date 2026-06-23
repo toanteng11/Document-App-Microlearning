@@ -153,11 +153,12 @@ Quy tắc đặt tài liệu mới:
 
 | # | Tài liệu | Nội dung |
 |---|---|---|
-| 6 | [Collection-Schema-Design.md](./02-data-model/Collection-Schema-Design.md) | 13 MongoDB collections, field, enum, lifecycle và ràng buộc dữ liệu |
+| 6 | [Collection-Schema-Design.md](./02-data-model/Collection-Schema-Design.md) | 14 MongoDB collections, field, enum, lifecycle và ràng buộc dữ liệu |
 | 7 | [Database-Implementation-Spec.md](./02-data-model/Database-Implementation-Spec.md) | Quyết định triển khai database, service-owned fields, transaction, cascade/archive rules |
 | 8 | [Database-Indexes-And-Queries.md](./02-data-model/Database-Indexes-And-Queries.md) | Index catalogue và mapping API/screen sang query pattern |
 | 9 | [Database-Migration-Seed-Strategy.md](./02-data-model/Database-Migration-Seed-Strategy.md) | Migration versioning, seed admin/demo data, rollback và deployment flow |
-| 10 | [Database-Sample-Documents.md](./02-data-model/Database-Sample-Documents.md) | JSON sample document cho 13 collection |
+| 10 | [Database-Sample-Documents.md](./02-data-model/Database-Sample-Documents.md) | JSON sample document cho 14 collection |
+| 10.1 | [Payment-Session-MVP.md](./02-data-model/Payment-Session-MVP.md) | Đặc tả payment session mô phỏng cho paid course MVP |
 | 11 | [Document-Schema-Diagram.md](./02-data-model/Document-Schema-Diagram.md) | ER diagram, quan hệ collection và quan hệ polymorphic |
 
 ### 03 - User Flows
@@ -171,7 +172,7 @@ Quy tắc đặt tài liệu mới:
 
 | # | Tài liệu | Nội dung |
 |---|---|---|
-| 14 | [Api-Groups.md](./04-api-system/Api-Groups.md) | 68 API theo 11 nhóm module, có phase, guard, side effect và future backlog |
+| 14 | [Api-Groups.md](./04-api-system/Api-Groups.md) | 71 API theo 11 nhóm module, có phase, guard, side effect và future backlog |
 | 15 | [API-Contract-GraphQL.md](./04-api-system/API-Contract-GraphQL.md) | GraphQL contract, input/output, error code, security, CSRF, upload REST, operational endpoints |
 | 16 | [API-Examples.md](./04-api-system/API-Examples.md) | Ví dụ request/response/error cho auth, course, upload, enrollment, progress, message, ticket, admin |
 | 17 | [API-Traceability-Matrix.md](./04-api-system/API-Traceability-Matrix.md) | Ma trận nối API với BR/FR/UI/collection/test/coverage |
@@ -182,7 +183,7 @@ Quy tắc đặt tài liệu mới:
 
 | # | Tài liệu | Nội dung |
 |---|---|---|
-| 20 | [Screen-List.md](./05-ui-ux/Screen-List.md) | 37 màn hình theo actor |
+| 20 | [Screen-List.md](./05-ui-ux/Screen-List.md) | 38 màn hình theo actor |
 | 21 | [Wireframe-Notes.md](./05-ui-ux/Wireframe-Notes.md) | Wireframe ASCII của các màn hình chính |
 | 22 | [UI-Design-Report.md](./05-ui-ux/uiuix-design/UI-Design-Report.md) | Báo cáo UI/UX Profile 2, actor matrix, color, typography, component states |
 | 23 | [index.html](./05-ui-ux/uiuix-design/index.html) | Prototype HTML tĩnh có thể mở trực tiếp trên trình duyệt |
@@ -191,7 +192,7 @@ Quy tắc đặt tài liệu mới:
 
 | # | Tài liệu | Nội dung |
 |---|---|---|
-| 24 | [Test-Cases.md](./06-testing/Test-Cases.md) | 112 test cases bao phủ MVP, production gate và future backlog |
+| 24 | [Test-Cases.md](./06-testing/Test-Cases.md) | 115 test cases bao phủ MVP, production gate và future backlog |
 
 ### 07 - Production Readiness
 
@@ -233,7 +234,7 @@ Quy tắc đặt tài liệu mới:
 | 48 | [Component-Spec.md](./09-frontend-implementation/Component-Spec.md) | API component, state, behavior cho button, form, modal, table, sidebar, upload |
 | 49 | [Design-Tokens-Implementation.md](./09-frontend-implementation/Design-Tokens-Implementation.md) | CSS variables, typography, spacing, status token và QA checklist |
 | 50 | [GraphQL-Client-Spec.md](./09-frontend-implementation/GraphQL-Client-Spec.md) | Apollo Client, fragments, cache policy, error mapping và upload REST client |
-| 51 | [Screen-Implementation-Spec.md](./09-frontend-implementation/Screen-Implementation-Spec.md) | Data/API/components/states cho 37 màn hình |
+| 51 | [Screen-Implementation-Spec.md](./09-frontend-implementation/Screen-Implementation-Spec.md) | Data/API/components/states cho 38 màn hình |
 | 52 | [Form-Validation-Spec.md](./09-frontend-implementation/Form-Validation-Spec.md) | Validation rule frontend và mapping server field errors |
 | 53 | [Auth-Frontend-Flow.md](./09-frontend-implementation/Auth-Frontend-Flow.md) | Auth state, route guard, refresh, logout, forgot/reset, CSRF handling |
 | 54 | [Upload-UX-Spec.md](./09-frontend-implementation/Upload-UX-Spec.md) | Upload UX, progress, retry, attach URL và accessibility |
@@ -392,16 +393,16 @@ Quy tắc đặt tài liệu mới:
 
 | Hạng mục | Số lượng |
 |---|---:|
-| Tài liệu/artifact chuyên môn | 65 |
+| Tài liệu/artifact chuyên môn | 66 |
 | MongoDB collections | 13 |
 | Business rules | 143 |
 | Functional requirements | 106 |
 | Non-functional requirements | 63 |
 | Use cases | 80 theo actor |
-| Màn hình | 37 |
-| API endpoints | 68 business APIs = 65 GraphQL + 3 REST upload; thêm 2 operational endpoints |
+| Màn hình | 38 |
+| API endpoints | 71 business APIs = 68 GraphQL + 3 REST upload; thêm 2 operational endpoints |
 | Sequence diagrams | 10 |
-| Test cases | 112 |
+| Test cases | 115 |
 | Production readiness docs | 11 |
 | Backend implementation docs | 10 |
 | Frontend implementation docs | 10 |

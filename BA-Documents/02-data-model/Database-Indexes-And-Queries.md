@@ -81,7 +81,15 @@ Lưu ý MongoDB:
 | `{ learner_id: 1, status: 1, last_accessed_at: -1 }` | Không | My learning |
 | `{ course_id: 1, status: 1, enrolled_at: -1 }` | Không | Course enrollments/stats |
 
-### 2.8 `lesson_progress`
+### 2.8 `payment_sessions`
+
+| Index | Unique | Query dùng |
+|---|---:|---|
+| `{ learner_id: 1, course_id: 1, status: 1, created_at: -1 }` | Không | Find active pending/paid session |
+| `{ expires_at: 1 }` | Không, TTL hoặc job | Expire/purge old sessions |
+| `{ enrollment_id: 1 }` | Không | Trace payment session to enrollment |
+
+### 2.9 `lesson_progress`
 
 | Index | Unique | Query dùng |
 |---|---:|---|
@@ -89,7 +97,7 @@ Lưu ý MongoDB:
 | `{ enrollment_id: 1, is_completed: 1 }` | Không | Recalculate progress |
 | `{ learner_id: 1, lesson_id: 1 }` | Không | Fast ownership check |
 
-### 2.9 `messages`
+### 2.10 `messages`
 
 | Index | Unique | Query dùng |
 |---|---:|---|
@@ -97,7 +105,7 @@ Lưu ý MongoDB:
 | `{ receiver_id: 1, is_read: 1, sent_at: -1 }` | Không | Unread message count/list |
 | `{ course_id: 1, sent_at: -1 }` | Không | Course message moderation/support lookup |
 
-### 2.10 `support_tickets`
+### 2.11 `support_tickets`
 
 | Index | Unique | Query dùng |
 |---|---:|---|
@@ -105,7 +113,7 @@ Lưu ý MongoDB:
 | `{ status: 1, priority: 1, created_at: -1 }` | Không | Admin ticket queue |
 | `{ assigned_to: 1, status: 1, updated_at: -1 }` | Không | Assigned tickets |
 
-### 2.11 `notifications`
+### 2.12 `notifications`
 
 | Index | Unique | Query dùng |
 |---|---:|---|
@@ -113,7 +121,7 @@ Lưu ý MongoDB:
 | `{ user_id: 1, created_at: -1 }` | Không | My notifications |
 | `{ expires_at: 1 }` | Không, TTL hoặc job | Purge old notifications |
 
-### 2.12 `upload_assets`
+### 2.13 `upload_assets`
 
 | Index | Unique | Query dùng |
 |---|---:|---|
@@ -122,7 +130,7 @@ Lưu ý MongoDB:
 | `{ status: 1, expires_at: 1 }` | Không | Orphan cleanup |
 | `{ "attached_to.entity_type": 1, "attached_to.entity_id": 1 }` | Không | Find files attached to entity |
 
-### 2.13 `audit_logs`
+### 2.14 `audit_logs`
 
 | Index | Unique | Query dùng |
 |---|---:|---|
@@ -150,6 +158,8 @@ Lưu ý MongoDB:
 | Enroll course | check unique learner/course | `enrollments.learner_id+course_id` |
 | My learning | enrollments by learner/status | `enrollments.learner_id+status+last_accessed_at` |
 | Course stats | enrollments by course/status | `enrollments.course_id+status+enrolled_at` |
+| Payment checkout | find pending/paid session by learner/course | `payment_sessions.learner_id+course_id+status+created_at` |
+| Payment session expiry | expire/purge old pending session | `payment_sessions.expires_at` |
 | Mark lesson complete | progress by enrollment/lesson | `lesson_progress.enrollment_id+lesson_id` |
 | Recalculate progress | count completed by enrollment | `lesson_progress.enrollment_id+is_completed` |
 | Conversation | messages by course + pair | `messages.course_id+sender_id+receiver_id+sent_at` |
@@ -192,4 +202,3 @@ Acceptance:
 - [ ] Production index build có rollback plan.
 - [ ] Có monitoring slow query sau deploy.
 - [ ] Không bật `autoIndex` trong production nếu dùng migration riêng.
-

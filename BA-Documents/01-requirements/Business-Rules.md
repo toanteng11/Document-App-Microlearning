@@ -79,7 +79,7 @@
 | **BR-COURSE-10** | Giá course không âm | `price >= 0`; `0` là miễn phí. |
 | **BR-COURSE-11** | Đổi giá không ảnh hưởng enrollment cũ | Learner đã enroll vẫn giữ quyền học. |
 | **BR-COURSE-12** | MVP cho Instructor publish trực tiếp | Nếu bật production review, thêm trạng thái/flow submit-review riêng. |
-| **BR-COURSE-13** | Paid course chưa được enroll trong MVP | Course `price > 0` hiển thị nhưng enroll trả `PAYMENT_REQUIRED` cho đến khi có payment. |
+| **BR-COURSE-13** | Paid course dùng checkout mô phỏng trong MVP | Course `price > 0` được enroll sau khi payment session mô phỏng thành công. |
 
 ---
 
@@ -110,7 +110,7 @@
 | **BR-ENROLL-02** | Mỗi learner enroll course một lần | Unique `(learner_id, course_id)`. |
 | **BR-ENROLL-03** | Không enroll course của chính mình | Instructor owner không được enroll course do mình tạo. |
 | **BR-ENROLL-04** | Chỉ enroll course published | Draft/archived không enroll được. |
-| **BR-ENROLL-05** | Course free enroll ngay | `price = 0` không cần payment. |
+| **BR-ENROLL-05** | Course free enroll ngay | `price = 0` không cần payment session. |
 | **BR-ENROLL-06** | Enrollment không hard delete | Chỉ đổi `status`, giữ lịch sử. |
 | **BR-ENROLL-07** | Cancelled có thể re-enroll | Reactivate enrollment cũ, reset progress và xóa progress attempt cũ. |
 | **BR-ENROLL-08** | Enrollment quyết định quyền học | Ngoại trừ free preview. |
@@ -270,12 +270,12 @@
 
 | Mã | Ràng Buộc | Mô Tả |
 |---|---|---|
-| **BR-PAY-01** | MVP không enroll paid course | Course `price > 0` trả `PAYMENT_REQUIRED`. |
-| **BR-PAY-02** | Payment provider là nguồn trạng thái thanh toán | Không tin trạng thái payment từ client. |
-| **BR-PAY-03** | Payment callback phải xác thực chữ ký | Chống giả mạo webhook. |
-| **BR-PAY-04** | Enrollment paid chỉ tạo sau payment success | Không cấp quyền học trước khi thanh toán thành công. |
-| **BR-PAY-05** | Refund phải audit | Lưu actor, order, amount, reason. |
-| **BR-PAY-06** | Instructor revenue là dữ liệu tổng hợp | Không cho Instructor xem payment data nhạy cảm của learner. |
+| **BR-PAY-01** | MVP dùng payment session mô phỏng | Chưa tích hợp ngân hàng/provider thật; trạng thái thanh toán do hệ thống nội bộ kiểm soát. |
+| **BR-PAY-02** | Paid enrollment chỉ tạo sau session paid | Không cấp quyền học khóa trả phí khi payment session chưa thành công. |
+| **BR-PAY-03** | Payment session có thời hạn | Session mặc định hết hạn sau một khoảng thời gian cấu hình; hết hạn thì không tạo enrollment. |
+| **BR-PAY-04** | Số tiền lấy từ course tại thời điểm tạo session | UI không được tự gửi số tiền; backend snapshot `amount` từ `courses.price`. |
+| **BR-PAY-05** | Confirm payment phải idempotent | Bấm thanh toán nhiều lần không tạo nhiều enrollment hoặc nhiều session paid. |
+| **BR-PAY-06** | Payment thật là future scope | Khi tích hợp provider thật phải có webhook signature, idempotency key, refund policy và audit. |
 
 ---
 
@@ -303,7 +303,7 @@
 | Xem lesson free preview | ✅ | ✅ | ✅ | ✅ |
 | Đăng ký tài khoản | ✅ | ❌ | ❌ | ❌ |
 | Enroll free course | ❌ | ✅ | ⚠️ nếu không phải owner | ❌ |
-| Enroll paid course MVP | ❌ | ❌ | ❌ | ❌ |
+| Enroll paid course MVP | ❌ | ⚠️ sau payment session paid | ❌ | ❌ |
 | Tạo course | ❌ | ❌ | ✅ | ❌ |
 | Sửa course | ❌ | ❌ | ⚠️ owner | ✅ |
 | Publish course MVP | ❌ | ❌ | ⚠️ owner + đủ nội dung | ✅ |
@@ -330,7 +330,7 @@
 | BR-AUTH-10 | `password_reset_tokens` | `token_hash`, `used_at` |
 | BR-ROLE-07 | `users` | `roles` |
 | BR-COURSE-03 | `courses` | `status = draft` |
-| BR-COURSE-13 | `courses`, future `payments` | `price`, payment status |
+| BR-COURSE-13 | `courses`, `payment_sessions`, `enrollments` | `price`, `payment_sessions.status`, enrollment status |
 | BR-LESSON-02 | `lessons` | `type` enum |
 | BR-LESSON-12 | `upload_assets` | `status`, `attached_to` |
 | BR-ENROLL-02 | `enrollments` | unique `(learner_id, course_id)` |

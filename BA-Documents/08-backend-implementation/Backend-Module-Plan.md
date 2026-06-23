@@ -17,7 +17,7 @@
 | 4 | Courses | course CRUD, publish/archive/delete, stats shell | Auth, Users |
 | 5 | Sections/Lessons | content tree, reorder, lesson validation | Courses |
 | 6 | Upload | avatar/thumbnail/video upload + attach URL flow | Auth, Courses/Lessons |
-| 7 | Enrollment/Progress | enroll/cancel/re-enroll, learning progress | Courses/Lessons |
+| 7 | Enrollment/Payment Session/Progress | enroll/cancel/re-enroll, mock paid checkout, learning progress | Courses/Lessons |
 | 8 | Messages/Notifications | messaging, unread count, notification events | Enrollment, Courses |
 | 9 | Tickets/Audit | support workflow, audit query | Auth, Users |
 | 10 | Production gates | rate limit, depth/cost, logging, backup hooks, tests | All |
@@ -96,11 +96,13 @@
 | Orphan cleanup | Job removes unattached uploaded files after grace period |
 | Upload metadata | Creates/updates `upload_assets` for uploaded, attached, orphaned, deleted states |
 
-### Phase 7 - Enrollment/Progress
+### Phase 7 - Enrollment/Payment Session/Progress
 
 | API | Done when |
 |---|---|
 | `enrollCourse` | Free published course only, reactivates cancelled enrollment |
+| `createPaymentSession` | Paid published course creates pending mock checkout session with amount/countdown |
+| `confirmPaymentSession` | Pending session becomes paid and creates/reactivates enrollment idempotently |
 | `cancelEnrollment` | Owner only, status -> cancelled |
 | `markLessonComplete` | Owner only, video >=80%, recalculates progress |
 | `updateVideoPosition` | Owner only, clamps position to valid duration |

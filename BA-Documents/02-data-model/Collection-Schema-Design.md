@@ -9,13 +9,13 @@
 
 ## 📌 Tổng Quan Kiến Trúc Dữ Liệu
 
-Hệ thống gồm **13 collection production-ready**. So với bản MVP ban đầu, tài liệu này bổ sung rõ nơi lưu refresh token, reset password token và metadata upload để tránh backend phải tự suy diễn.
+Hệ thống gồm **14 collection production-ready**. So với bản MVP ban đầu, tài liệu này bổ sung rõ nơi lưu refresh token, reset password token, payment session mô phỏng và metadata upload để tránh backend phải tự suy diễn.
 
 | Nhóm | Collection | Vai trò |
 |---|---|---|
 | M1 - Nội dung học tập | `courses`, `sections`, `lessons`, `upload_assets` | Tạo, tổ chức, lưu tham chiếu media bài học |
 | M2 - Người dùng & xác thực | `users`, `refresh_tokens`, `password_reset_tokens` | Tài khoản, phiên đăng nhập, reset mật khẩu |
-| M3 - Học tập & tiến độ | `enrollments`, `lesson_progress` | Đăng ký khóa học, tiến độ từng bài |
+| M3 - Học tập, thanh toán mô phỏng & tiến độ | `enrollments`, `payment_sessions`, `lesson_progress` | Đăng ký khóa học, checkout mô phỏng, tiến độ từng bài |
 | M6 - Tương tác | `messages` | Tin nhắn Learner - Instructor |
 | M8 - Vận hành | `support_tickets`, `notifications`, `audit_logs` | Ticket, thông báo, log kiểm toán |
 
@@ -33,6 +33,7 @@ users
  │    │    └── lessons
  │    └── enrollments
  │         └── lesson_progress
+ ├── payment_sessions
  ├── messages
  ├── support_tickets
  ├── notifications
@@ -114,7 +115,7 @@ users
 
 ## 4. Collection: `courses`
 
-> **Mô tả:** Lưu thông tin khóa học do Instructor tạo. Mỗi khóa học có nhiều section và lesson, hỗ trợ course miễn phí và course trả phí hiển thị nhưng chưa enroll trong MVP.
+> **Mô tả:** Lưu thông tin khóa học do Instructor tạo. Mỗi khóa học có nhiều section và lesson, hỗ trợ course miễn phí và course trả phí qua checkout mô phỏng trong MVP.
 
 | Thuộc Tính | Kiểu Dữ Liệu | Bắt Buộc | Mô Tả |
 |---|---|---:|---|
@@ -244,7 +245,34 @@ Article:
 
 ---
 
-## 8. Collection: `lesson_progress`
+## 8. Collection: `payment_sessions`
+
+> **Mô tả:** Lưu phiên thanh toán mô phỏng trong MVP cho khóa học trả phí. Collection này không đại diện cho giao dịch ngân hàng thật.
+
+| Thuộc Tính | Kiểu Dữ Liệu | Bắt Buộc | Mô Tả |
+|---|---|---:|---|
+| `_id` | ObjectId | ✅ | Khóa chính |
+| `learner_id` | ObjectId | ✅ | Tham chiếu `users._id` |
+| `course_id` | ObjectId | ✅ | Tham chiếu `courses._id` |
+| `amount` | Number | ✅ | Snapshot từ `courses.price` tại thời điểm tạo session |
+| `currency` | String | ✅ | Mặc định `VND` |
+| `status` | String | ✅ | Enum: `pending`, `paid`, `expired`, `cancelled` |
+| `expires_at` | Date | ✅ | Thời điểm countdown kết thúc |
+| `paid_at` | Date | ❌ | Thời điểm Learner xác nhận thanh toán mô phỏng |
+| `enrollment_id` | ObjectId | ❌ | Enrollment được tạo sau khi paid |
+| `created_at` | Date | ✅ | Thời điểm tạo |
+| `updated_at` | Date | ✅ | Thời điểm cập nhật |
+
+**Business Rules:**
+- Chỉ tạo session cho course `published` và `price > 0`.
+- Frontend không gửi `amount`; backend lấy từ course.
+- Session `expired/cancelled` không được confirm.
+- Confirm session phải idempotent, không tạo nhiều enrollment.
+- Không lưu thông tin thẻ, tài khoản ngân hàng hoặc giao dịch ngân hàng thật trong MVP.
+
+---
+
+## 9. Collection: `lesson_progress`
 
 > **Mô tả:** Theo dõi tiến độ từng lesson của Learner trong một enrollment.
 
@@ -401,6 +429,7 @@ Article:
 | `courses.status` | `draft`, `published`, `archived` |
 | `lessons.type` | `video`, `flashcard`, `article` |
 | `enrollments.status` | `active`, `completed`, `cancelled` |
+| `payment_sessions.status` | `pending`, `paid`, `expired`, `cancelled` |
 | `messages.moderation_status` | `visible`, `hidden`, `flagged` |
 | `support_tickets.category` | `technical`, `billing`, `content`, `account`, `other` |
 | `support_tickets.status` | `open`, `in_progress`, `resolved`, `closed` |
@@ -424,6 +453,7 @@ Article:
 | `sections` | `course_id + order` unique | Thứ tự section |
 | `lessons` | `section_id + order` unique, `course_id` | Lấy lesson theo section/course |
 | `enrollments` | `learner_id + course_id` unique, `learner_id + status`, `course_id + status` | My learning và course stats |
+| `payment_sessions` | `learner_id + course_id + status`, `expires_at`, `enrollment_id` | Checkout mô phỏng, expire session |
 | `lesson_progress` | `enrollment_id + lesson_id` unique, `learner_id + lesson_id` | Tiến độ từng bài |
 | `messages` | `course_id + sender_id + receiver_id + sent_at`, `receiver_id + is_read` | Conversation và unread count |
 | `support_tickets` | `created_by + created_at`, `status + priority + created_at`, `assigned_to + status` | Ticket list/admin queue |
@@ -445,6 +475,7 @@ Chi tiết query/index nằm tại [Database-Indexes-And-Queries.md](./Database-
 | `courses` | Draft có thể xóa nếu chưa có enrollment; published/enrolled thì archive |
 | `sections`, `lessons` | Xóa/cascade chỉ cho draft hoặc nội dung chưa phát sinh học tập |
 | `enrollments`, `lesson_progress` | Giữ theo vòng đời user/course; reset progress khi re-enroll từ cancelled |
+| `payment_sessions` | Pending session hết hạn thì chuyển `expired`; có thể purge sau retention ngắn nếu không cần audit |
 | `messages` | Soft delete/hide nếu cần; retention 1-2 năm theo policy |
 | `support_tickets` | Retention 1-2 năm, archive/anonymize nếu cần |
 | `notifications` | Purge sau 90 ngày |
@@ -464,12 +495,13 @@ Chi tiết query/index nằm tại [Database-Indexes-And-Queries.md](./Database-
 | 5 | `sections` | Chương/chủ đề trong khóa học | M1 |
 | 6 | `lessons` | Bài học video/flashcard/article | M1 |
 | 7 | `enrollments` | Đăng ký khóa học, tiến độ tổng thể | M3 |
-| 8 | `lesson_progress` | Tiến độ từng bài học | M3 |
-| 9 | `messages` | Tin nhắn Learner - Instructor | M6 |
-| 10 | `support_tickets` | Yêu cầu hỗ trợ | M8 |
-| 11 | `notifications` | Thông báo hệ thống | M8 |
-| 12 | `upload_assets` | Metadata upload và cleanup orphan | M1/M8 |
-| 13 | `audit_logs` | Lịch sử hành động hệ thống | M8 |
+| 8 | `payment_sessions` | Phiên thanh toán mô phỏng cho khóa trả phí | M3 |
+| 9 | `lesson_progress` | Tiến độ từng bài học | M3 |
+| 10 | `messages` | Tin nhắn Learner - Instructor | M6 |
+| 11 | `support_tickets` | Yêu cầu hỗ trợ | M8 |
+| 12 | `notifications` | Thông báo hệ thống | M8 |
+| 13 | `upload_assets` | Metadata upload và cleanup orphan | M1/M8 |
+| 14 | `audit_logs` | Lịch sử hành động hệ thống | M8 |
 
 ---
 

@@ -77,6 +77,9 @@
 | Operation | Guard | Ownership/Rule | Audit |
 |---|---|---|---|
 | `enrollCourse` | Learner | Published, free, not owner, no active duplicate | No |
+| `createPaymentSession` | Learner | Published, paid, not owner, no active duplicate | No |
+| `getPaymentSession` | Learner | Owner payment session | No |
+| `confirmPaymentSession` | Learner | Owner payment session, pending, not expired | No |
 | `cancelEnrollment` | Learner | Owner enrollment | No |
 | `getMyEnrollments` | Learner | Current learner | No |
 | `getEnrollmentDetail` | Learner | Owner enrollment | No |

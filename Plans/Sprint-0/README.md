@@ -16,12 +16,13 @@
 | `03-Database-GraphQL-API-Plan.md` | Phân tích database, GraphQL bootstrap, health/ready endpoints và API contract nền |
 | `04-QA-DevOps-Execution-Checklist.md` | Kế hoạch QA, CI/CD, env, local setup, demo script và exit criteria |
 | `05-Sprint-0-Task-Board.md` | Bảng task tổng hợp cho Backend, Frontend, DB/API, QA và DevOps |
+| `Sprint Report.md` | Báo cáo kết quả Sprint 0, phần đã xong, phần chưa làm vì thuộc Sprint 1, lý do và biện pháp |
 
 ---
 
 ## 2. Sprint 0 Dùng Để Làm Gì
 
-Sprint 0 không tạo business feature. Sprint này tạo nền kỹ thuật để các sprint sau code nhanh và ít phải sửa lại:
+Sprint 0 không tạo business feature thật. Sau BA update, mock paid-course checkout được thêm ở mức contract/dev demo để frontend-backend không lệch tài liệu; Sprint này vẫn chủ yếu tạo nền kỹ thuật để các sprint sau code nhanh và ít phải sửa lại:
 
 - `Backend/` chạy được local.
 - `Frontend/` chạy được local.
