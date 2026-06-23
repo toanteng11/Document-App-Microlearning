@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microlearning App - UI/UX Design Preview</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f9fbff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #d9e1ec;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --teal: #0f9f8f;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --violet: #7c3aed;
+      --green: #16a34a;
+      --radius: 8px;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: #111827;
+      color: #eef2ff;
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2563eb, #0f9f8f);
+      font-weight: 800;
+      color: white;
+    }
+
+    .brand small {
+      display: block;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .nav-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav-title {
+      color: #9ca3af;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 8px 0;
+    }
+
+    .nav-item {
+      border: 0;
+      background: transparent;
+      color: #d1d5db;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .nav-item[aria-current="page"],
+    .nav-item:hover {
+      background: #1f2937;
+      color: #ffffff;
+    }
+
+    .nav-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.08);
+      font-size: 13px;
+      flex: 0 0 auto;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: var(--space-2);
+      color: #d1d5db;
+      font-size: 14px;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .topbar {
+      min-height: 72px;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 0 var(--space-3);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .search {
+      flex: 1;
+      max-width: 520px;
+      position: relative;
+    }
+
+    .search input {
+      width: 100%;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 14px 0 42px;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .search input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search span {
+      position: absolute;
+      left: 14px;
+      top: 11px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      color: var(--text);
+      position: relative;
+    }
+
+    .dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f9f8f, #2563eb);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 700;
+    }
+
+    .content {
+      padding: var(--space-3);
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .page-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-2);
+      align-items: end;
+    }
+
+    .page-heading h1 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .page-heading p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .role-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .role-tab {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .role-tab.active {
+      color: var(--primary-dark);
+      border-color: rgba(37, 99, 235, 0.35);
+      background: #eff6ff;
+    }
+
+    .grid {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card.pad {
+      padding: var(--space-2);
+    }
+
+    .stat {
+      display: grid;
+      gap: 8px;
+    }
+
+    .stat .label {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stat strong {
+      font-size: 28px;
+      line-height: 1.15;
+    }
+
+    .stat small {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .hero-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: var(--space-2);
+    }
+
+    .learning-card {
+      overflow: hidden;
+    }
+
+    .course-visual {
+      aspect-ratio: 16 / 7;
+      background:
+        linear-gradient(135deg, rgba(37,99,235,0.92), rgba(15,159,143,0.78)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.18) 0 2px, transparent 2px 14px);
+      color: white;
+      padding: var(--space-3);
+      display: flex;
+      align-items: end;
+    }
+
+    .course-visual h2 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.15;
+      max-width: 560px;
+    }
+
+    .lesson-body {
+      padding: var(--space-2);
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .progress {
+      width: 100%;
+      height: 10px;
+      background: #e8eef7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      border-radius: inherit;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      min-height: 40px;
+      padding: 0 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn.secondary {
+      background: #e7f6f3;
+      color: #0f766e;
+    }
+
+    .btn.ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .lesson-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .lesson-row {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      border: 1px solid #eef2f7;
+    }
+
+    .lesson-row.active {
+      background: #eff6ff;
+      border-color: rgba(37, 99, 235, 0.28);
+    }
+
+    .lesson-row strong,
+    .course-card strong {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #eef2ff;
+      color: var(--primary-dark);
+    }
+
+    .badge.green {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge.amber {
+      background: #fff7ed;
+      color: #9a3412;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .course-card {
+      overflow: hidden;
+    }
+
+    .thumb {
+      height: 132px;
+      background:
+        linear-gradient(135deg, rgba(124,58,237,0.82), rgba(217,119,6,0.74)),
+        linear-gradient(90deg, #f4f7fb, #e6edf7);
+    }
+
+    .thumb.blue {
+      background:
+        linear-gradient(135deg, rgba(37,99,235,0.84), rgba(15,159,143,0.74)),
+        linear-gradient(90deg, #f4f7fb, #e6edf7);
+    }
+
+    .thumb.rose {
+      background:
+        linear-gradient(135deg, rgba(225,29,72,0.78), rgba(217,119,6,0.76)),
+        linear-gradient(90deg, #f4f7fb, #e6edf7);
+    }
+
+    .course-card .meta {
+      padding: var(--space-2);
+      display: grid;
+      gap: 10px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .admin-table th {
+      color: var(--muted);
+      font-size: 13px;
+      background: #f8fafc;
+    }
+
+    .table-wrap {
+      overflow: auto;
+    }
+
+    .component-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-2);
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .field input,
+    .field select {
+      height: 42px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 0 12px;
+      outline: none;
+      background: white;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .color-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .swatch {
+      min-height: 72px;
+      border-radius: var(--radius);
+      color: white;
+      padding: 10px;
+      display: flex;
+      align-items: end;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .swatch.s1 { background: var(--primary); }
+    .swatch.s2 { background: var(--teal); }
+    .swatch.s3 { background: var(--amber); }
+    .swatch.s4 { background: var(--rose); }
+    .swatch.s5 { background: var(--violet); }
+    .swatch.s6 { background: #475569; }
+
+    .screen-panel {
+      display: none;
+    }
+
+    .screen-panel.active {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    @media (max-width: 1120px) {
+      .grid-4,
+      .grid-3,
+      .course-grid,
+      .hero-workspace,
+      .component-lab {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .topbar {
+        position: static;
+        padding: var(--space-2);
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .search {
+        max-width: none;
+        width: 100%;
+      }
+
+      .content {
+        padding: var(--space-2);
+      }
+
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .course-grid,
+      .hero-workspace,
+      .component-lab,
+      .color-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .page-heading {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <strong>Microlearning</strong>
+          <small>Profile 2 UI Kit</small>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Không gian làm việc</div>
+        <button class="nav-item" aria-current="page" data-target="learner"><span class="nav-icon">LD</span> Learner Dashboard</button>
+        <button class="nav-item" data-target="learning"><span class="nav-icon">LV</span> Learning View</button>
+        <button class="nav-item" data-target="instructor"><span class="nav-icon">IC</span> Instructor Studio</button>
+        <button class="nav-item" data-target="admin"><span class="nav-icon">AD</span> Admin Console</button>
+        <button class="nav-item" data-target="system"><span class="nav-icon">DS</span> Design System</button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">7 Actors</div>
+        <div class="nav-item"><span class="nav-icon">GU</span> Guest</div>
+        <div class="nav-item"><span class="nav-icon">LR</span> Learner</div>
+        <div class="nav-item"><span class="nav-icon">IN</span> Instructor</div>
+        <div class="nav-item"><span class="nav-icon">CM</span> Content Moderator</div>
+        <div class="nav-item"><span class="nav-icon">SS</span> Support Staff</div>
+        <div class="nav-item"><span class="nav-icon">AM</span> Admin</div>
+        <div class="nav-item"><span class="nav-icon">SY</span> System</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <strong>API Connected</strong>
+        <div>65 GraphQL operations + 3 REST upload endpoints</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span aria-hidden="true">/</span>
+          <input aria-label="Tìm kiếm khóa học" placeholder="Tìm khóa học, học viên, ticket hoặc bài học">
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="Thông báo">N<span class="dot"></span></button>
+          <button class="icon-button" aria-label="Tin nhắn">M</button>
+          <div class="avatar" aria-label="Người dùng hiện tại">BA</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="page-heading">
+          <div>
+            <h1>Microlearning App UI Preview</h1>
+            <p>Mẫu giao diện quản trị và học tập theo phong cách SaaS rõ ràng, dùng 8px grid, màu theo module và component state nhất quán.</p>
+          </div>
+          <div class="role-tabs" aria-label="Bộ lọc vai trò">
+            <button class="role-tab active">Learner</button>
+            <button class="role-tab">Instructor</button>
+            <button class="role-tab">Admin</button>
+            <button class="role-tab">Support</button>
+          </div>
+        </div>
+
+        <div id="learner" class="screen-panel active">
+          <div class="grid grid-4">
+            <div class="card pad stat">
+              <span class="label">Đang học</span>
+              <strong>03</strong>
+              <small>+1 khóa tuần này</small>
+            </div>
+            <div class="card pad stat">
+              <span class="label">Hoàn thành</span>
+              <strong>12</strong>
+              <small>85% lesson done</small>
+            </div>
+            <div class="card pad stat">
+              <span class="label">Streak</span>
+              <strong>08 ngày</strong>
+              <small>giữ nhịp tốt</small>
+            </div>
+            <div class="card pad stat">
+              <span class="label">Tin chưa đọc</span>
+              <strong>05</strong>
+              <small>2 từ Instructor</small>
+            </div>
+          </div>
+
+          <div class="hero-workspace">
+            <article class="card learning-card">
+              <div class="course-visual">
+                <h2>React Micro Course - tiếp tục bài Hooks trong 8 phút</h2>
+              </div>
+              <div class="lesson-body">
+                <div>
+                  <span class="badge green">Active enrollment</span>
+                  <span class="badge">65% hoàn thành</span>
+                </div>
+                <div class="progress" aria-label="Tiến độ 65 phần trăm"><span style="width:65%"></span></div>
+                <div class="button-row">
+                  <button class="btn primary">Tiếp tục học</button>
+                  <button class="btn ghost">Xem tiến độ</button>
+                  <button class="btn secondary">Nhắn Instructor</button>
+                </div>
+              </div>
+            </article>
+
+            <aside class="card pad">
+              <h2 style="margin-top:0">Bài học kế tiếp</h2>
+              <div class="lesson-list">
+                <div class="lesson-row"><span>OK</span><strong>JSX cơ bản</strong><span class="muted">3p</span></div>
+                <div class="lesson-row active"><span>PLAY</span><strong>useEffect trong dự án thật</strong><span class="muted">8p</span></div>
+                <div class="lesson-row"><span>FC</span><strong>Ôn tập Hooks</strong><span class="muted">5p</span></div>
+                <div class="lesson-row"><span>AR</span><strong>Checklist tối ưu component</strong><span class="muted">6p</span></div>
+              </div>
+            </aside>
+          </div>
+
+          <section>
+            <h2>Khóa học gợi ý</h2>
+            <div class="course-grid">
+              <article class="card course-card">
+                <div class="thumb blue"></div>
+                <div class="meta">
+                  <strong>Node.js GraphQL API</strong>
+                  <span class="muted">Intermediate - 18 lessons</span>
+                  <div><span class="badge green">Free</span></div>
+                </div>
+              </article>
+              <article class="card course-card">
+                <div class="thumb"></div>
+                <div class="meta">
+                  <strong>Business Analysis Sprint</strong>
+                  <span class="muted">Beginner - 12 lessons</span>
+                  <div><span class="badge amber">Preview</span></div>
+                </div>
+              </article>
+              <article class="card course-card">
+                <div class="thumb rose"></div>
+                <div class="meta">
+                  <strong>UX Writing cho EdTech</strong>
+                  <span class="muted">Beginner - 9 lessons</span>
+                  <div><span class="badge">New</span></div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <div id="learning" class="screen-panel">
+          <div class="hero-workspace">
+            <article class="card">
+              <div class="course-visual" style="aspect-ratio:16/9">
+                <h2>Video Player - Bài 5: useEffect Hook</h2>
+              </div>
+              <div class="lesson-body">
+                <div class="progress"><span style="width:82%"></span></div>
+                <div class="button-row">
+                  <button class="btn ghost">Lùi 10s</button>
+                  <button class="btn primary">Đánh dấu hoàn thành</button>
+                  <button class="btn ghost">Toàn màn hình</button>
+                </div>
+              </div>
+            </article>
+            <aside class="card pad">
+              <h2 style="margin-top:0">Mục lục khóa học</h2>
+              <div class="lesson-list">
+                <div class="lesson-row"><span>OK</span><strong>Course setup</strong><span>5p</span></div>
+                <div class="lesson-row"><span>OK</span><strong>State management</strong><span>7p</span></div>
+                <div class="lesson-row active"><span>NOW</span><strong>useEffect Hook</strong><span>8p</span></div>
+                <div class="lesson-row"><span>LOCK</span><strong>Custom hooks</strong><span>9p</span></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div id="instructor" class="screen-panel">
+          <div class="grid grid-3">
+            <div class="card pad stat"><span class="label">Published</span><strong>05</strong><small>2 draft đang chờ</small></div>
+            <div class="card pad stat"><span class="label">Learners</span><strong>1,234</strong><small>+12 hôm nay</small></div>
+            <div class="card pad stat"><span class="label">Avg completion</span><strong>78%</strong><small>ổn định</small></div>
+          </div>
+          <div class="card pad">
+            <div class="page-heading">
+              <div>
+                <h2 style="margin:0">Course Content Manager</h2>
+                <p>Kéo thả Section/Lesson, publish khi mỗi section có ít nhất 1 lesson.</p>
+              </div>
+              <button class="btn primary">Publish course</button>
+            </div>
+            <div class="lesson-list" style="margin-top:16px">
+              <div class="lesson-row active"><span>SEC</span><strong>Chương 1: Nền tảng React</strong><span class="badge green">3 lessons</span></div>
+              <div class="lesson-row"><span>VD</span><strong>React là gì?</strong><span>Free</span></div>
+              <div class="lesson-row"><span>FC</span><strong>JSX flashcard</strong><span>3p</span></div>
+              <div class="lesson-row"><span>AR</span><strong>Component thinking</strong><span>6p</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin" class="screen-panel">
+          <div class="grid grid-4">
+            <div class="card pad stat"><span class="label">Users</span><strong>10,234</strong><small>active</small></div>
+            <div class="card pad stat"><span class="label">Courses</span><strong>89</strong><small>published</small></div>
+            <div class="card pad stat"><span class="label">Open tickets</span><strong>15</strong><small>3 high priority</small></div>
+            <div class="card pad stat"><span class="label">Audit events</span><strong>45</strong><small>7 ngày gần nhất</small></div>
+          </div>
+          <div class="card table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Đối tượng</th>
+                  <th>Loại</th>
+                  <th>Trạng thái</th>
+                  <th>Actor</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Node.js GraphQL API</td>
+                  <td>Course</td>
+                  <td><span class="badge green">published</span></td>
+                  <td>Instructor</td>
+                  <td><button class="btn ghost">Xem</button></td>
+                </tr>
+                <tr>
+                  <td>Không xem được video bài 4</td>
+                  <td>Ticket</td>
+                  <td><span class="badge amber">in_progress</span></td>
+                  <td>Support Staff</td>
+                  <td><button class="btn ghost">Xử lý</button></td>
+                </tr>
+                <tr>
+                  <td>learner01@gmail.com</td>
+                  <td>User</td>
+                  <td><span class="badge">active</span></td>
+                  <td>Admin</td>
+                  <td><button class="btn ghost">Chi tiết</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="system" class="screen-panel">
+          <div class="component-lab">
+            <section class="card pad">
+              <h2 style="margin-top:0">Component States</h2>
+              <div class="grid">
+                <div class="field">
+                  <label for="course-title">Tên khóa học</label>
+                  <input id="course-title" value="Node.js GraphQL API">
+                </div>
+                <div class="field">
+                  <label for="lesson-type">Loại bài học</label>
+                  <select id="lesson-type">
+                    <option>Video</option>
+                    <option>Flashcard</option>
+                    <option>Article</option>
+                  </select>
+                </div>
+                <div class="button-row">
+                  <button class="btn primary">Primary</button>
+                  <button class="btn secondary">Secondary</button>
+                  <button class="btn ghost">Ghost</button>
+                </div>
+              </div>
+            </section>
+            <section class="card pad">
+              <h2 style="margin-top:0">Module Colors</h2>
+              <div class="color-strip">
+                <div class="swatch s1">Auth</div>
+                <div class="swatch s2">Learning</div>
+                <div class="swatch s3">Content</div>
+                <div class="swatch s4">Support</div>
+                <div class="swatch s5">Admin</div>
+                <div class="swatch s6">System</div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const navItems = document.querySelectorAll('.nav-item[data-target]');
+    const panels = document.querySelectorAll('.screen-panel');
+
+    navItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        navItems.forEach((nav) => nav.removeAttribute('aria-current'));
+        item.setAttribute('aria-current', 'page');
+        panels.forEach((panel) => panel.classList.remove('active'));
+        document.getElementById(item.dataset.target).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.role-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.role-tab').forEach((item) => item.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
