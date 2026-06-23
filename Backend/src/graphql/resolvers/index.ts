@@ -1,10 +1,21 @@
 import { GraphQLScalarType, Kind } from "graphql";
 import { env } from "../../config/env";
 import {
+  changePassword,
+  forgotPassword,
+  login,
+  logout,
+  refreshToken,
+  register,
+  resetPassword
+} from "../../modules/auth/auth.service";
+import { requireAuth } from "../../modules/auth/auth.guards";
+import {
   confirmPaymentSession as confirmPaymentSessionService,
   createPaymentSession as createPaymentSessionService,
   getPaymentSession as getPaymentSessionService
 } from "../../modules/payments/payment-session.service";
+import { getMyProfile, updateMyProfile } from "../../modules/users/profile.service";
 import type { GraphQLContext } from "../context";
 
 const dateScalar = new GraphQLScalarType({
@@ -48,11 +59,13 @@ export const resolvers = {
         time: context.now
       };
     },
-    getPaymentSession(
-      _parent: unknown,
-      args: { id: string },
-      context: GraphQLContext
-    ) {
+    async me(_parent: unknown, _args: unknown, context: GraphQLContext) {
+      return getMyProfile(context);
+    },
+    async getMyProfile(_parent: unknown, _args: unknown, context: GraphQLContext) {
+      return getMyProfile(context);
+    },
+    getPaymentSession(_parent: unknown, args: { id: string }, context: GraphQLContext) {
       return getPaymentSessionService({
         id: args.id,
         now: context.now
@@ -60,22 +73,59 @@ export const resolvers = {
     }
   },
   Mutation: {
-    createPaymentSession(
+    async register(
       _parent: unknown,
-      args: { courseId: string },
+      args: { input: { full_name: string; email: string; password: string } },
       context: GraphQLContext
     ) {
+      return register(args.input, context);
+    },
+    async login(
+      _parent: unknown,
+      args: { email: string; password: string },
+      context: GraphQLContext
+    ) {
+      return login(args, context);
+    },
+    async logout(_parent: unknown, _args: unknown, context: GraphQLContext) {
+      requireAuth(context);
+      return logout(context);
+    },
+    async refreshToken(_parent: unknown, _args: unknown, context: GraphQLContext) {
+      return refreshToken(context);
+    },
+    async forgotPassword(_parent: unknown, args: { email: string }, context: GraphQLContext) {
+      return forgotPassword(args.email, context);
+    },
+    async resetPassword(
+      _parent: unknown,
+      args: { token: string; newPassword: string },
+      context: GraphQLContext
+    ) {
+      return resetPassword(args, context);
+    },
+    async changePassword(
+      _parent: unknown,
+      args: { currentPassword: string; newPassword: string },
+      context: GraphQLContext
+    ) {
+      return changePassword(args, context);
+    },
+    async updateMyProfile(
+      _parent: unknown,
+      args: { input: { full_name?: string; bio?: string; avatar_url?: string } },
+      context: GraphQLContext
+    ) {
+      return updateMyProfile(args.input, context);
+    },
+    createPaymentSession(_parent: unknown, args: { courseId: string }, context: GraphQLContext) {
       return createPaymentSessionService({
         courseId: args.courseId,
         learnerId: context.user?._id,
         now: context.now
       });
     },
-    confirmPaymentSession(
-      _parent: unknown,
-      args: { id: string },
-      context: GraphQLContext
-    ) {
+    confirmPaymentSession(_parent: unknown, args: { id: string }, context: GraphQLContext) {
       return confirmPaymentSessionService({
         id: args.id,
         learnerId: context.user?._id,

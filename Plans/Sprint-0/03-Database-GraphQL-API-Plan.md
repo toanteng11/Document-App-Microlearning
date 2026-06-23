@@ -53,7 +53,7 @@ Sprint 0 cần GraphQL server chạy được để frontend/backend có contrac
 - Context có `requestId`.
 - Error format baseline hoạt động.
 - Có query bootstrap để smoke test.
-- Chưa cần business query/mutation.
+- Chưa cần full business query/mutation. Ngoại lệ sau BA update: mock payment session contract/dev demo được thêm để frontend-backend không lệch luồng paid-course MVP.
 
 ---
 
@@ -76,12 +76,20 @@ type Query {
 }
 ```
 
+Sau BA update về paid-course mock checkout, Sprint 0 được phép có thêm contract/dev demo cho:
+
+- `createPaymentSession(courseId)`
+- `getPaymentSession(id)`
+- `confirmPaymentSession(id)`
+
+Ngoại lệ này chỉ dùng để validate contract/UI flow; chưa thay thế implementation thật với MongoDB `payment_sessions` và `enrollments` transaction ở Sprint 4.
+
 Quy định:
 
 | Rule | Nội dung |
 |---|---|
 | GQL-00-01 | `serverInfo` là bootstrap query, không tính vào API nghiệp vụ |
-| GQL-00-02 | Không thêm business field nửa vời trong Sprint 0 |
+| GQL-00-02 | Không thêm business field nửa vời trong Sprint 0, trừ mock payment session contract/dev demo đã được BA update |
 | GQL-00-03 | Error trả theo GraphQL error envelope |
 | GQL-00-04 | Production mode không trả stack trace |
 | GQL-00-05 | Context chuẩn bị cho auth Sprint 1 nhưng `user` hiện là `null` |
@@ -126,6 +134,7 @@ Sprint 0 cần tạo class/mapper, chưa cần dùng hết trong business flow.
 | API-00-04 | Tạo error envelope | Error mapper | Có `extensions.code`, `requestId` |
 | API-00-05 | Tạo CORS/credentials baseline | Backend config | Frontend local gọi được |
 | API-00-06 | Tạo requestId convention | Header/log/response | Trace được request |
+| API-00-07 | BA sync mock payment session contract | GraphQL type/query/mutation dev demo | Tạo/get/confirm session mô phỏng chạy được bằng integration test |
 
 ---
 
@@ -139,6 +148,7 @@ Sprint 0 cần tạo class/mapper, chưa cần dùng hết trong business flow.
 | APIT-00-02 | `/ready` DB connected | 200 |
 | APIT-00-03 | `/ready` DB disconnected | 503 hoặc not-ready |
 | GQLT-00-01 | GraphQL `serverInfo` | Có `name`, `environment`, `requestId`, `time` |
+| GQLT-00-02 | GraphQL mock payment session | Create pending session, get session, confirm paid và trả enrollment active |
 | ERRT-00-01 | Throw controlled error | Có code/requestId |
 
 ---

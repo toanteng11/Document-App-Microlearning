@@ -69,6 +69,18 @@
   border-color: rgb(180 35 66 / 35%);
 }
 
+.auth-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: var(--space-5);
+  margin: 0 auto;
+  max-width: 560px;
+  padding: var(--space-6);
+}
+
 .eyebrow {
   color: var(--color-primary);
   font-size: 0.78rem;
@@ -119,6 +131,114 @@
 .button:disabled {
   cursor: not-allowed;
   opacity: 0.58;
+}
+
+.stack-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form-field {
+  color: var(--color-text);
+  display: grid;
+  gap: var(--space-2);
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field textarea {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font: inherit;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  width: 100%;
+}
+
+.form-field textarea {
+  min-height: 120px;
+  padding: var(--space-3);
+  resize: vertical;
+}
+
+.form-field input[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.form-field input[readonly] {
+  background: var(--color-surface-muted);
+  color: var(--color-muted);
+}
+
+.field-error {
+  color: var(--color-danger);
+  font-size: 0.86rem;
+  min-height: 1.2em;
+}
+
+.form-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.form-footer {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.sidebar-account {
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+}
+
+.sidebar-account small {
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.profile-summary {
+  align-items: center;
+  display: flex;
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+}
+
+.profile-summary div:last-child {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.profile-summary span {
+  color: var(--color-muted);
+}
+
+.avatar-preview {
+  align-items: center;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-primary);
+  display: inline-flex;
+  font-size: 1.4rem;
+  font-weight: 800;
+  height: 64px;
+  justify-content: center;
+  overflow: hidden;
+  width: 64px;
+}
+
+.avatar-preview img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
 }
 
 .checkout-panel {

@@ -148,10 +148,7 @@ export function createPaymentSession(input: {
   return session;
 }
 
-export function getPaymentSession(input: {
-  id: string;
-  now?: Date;
-}): PaymentSessionRecord | null {
+export function getPaymentSession(input: { id: string; now?: Date }): PaymentSessionRecord | null {
   const session = sessions.get(input.id);
 
   if (!session) {

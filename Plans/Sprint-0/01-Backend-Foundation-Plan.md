@@ -139,7 +139,7 @@ Không commit `.env` thật.
 
 ## 5. GraphQL Bootstrap Requirement
 
-Sprint 0 chỉ cần GraphQL chạy được. Không code business operations.
+Sprint 0 chỉ cần GraphQL chạy được. Không code full business operations; ngoại lệ là BA-sync mock payment session contract/dev demo để giữ frontend-backend khớp luồng paid-course MVP.
 
 Query bootstrap gợi ý:
 

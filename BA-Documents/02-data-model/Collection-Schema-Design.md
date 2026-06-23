@@ -294,7 +294,7 @@ Article:
 
 ---
 
-## 9. Collection: `messages`
+## 10. Collection: `messages`
 
 > **Mô tả:** Lưu tin nhắn trực tiếp giữa Learner và Instructor trong phạm vi một khóa học.
 
@@ -317,7 +317,7 @@ Article:
 
 ---
 
-## 10. Collection: `support_tickets`
+## 11. Collection: `support_tickets`
 
 > **Mô tả:** Quản lý yêu cầu hỗ trợ từ Learner hoặc Instructor gửi đến Admin.
 
@@ -342,7 +342,7 @@ Article:
 
 ---
 
-## 11. Collection: `notifications`
+## 12. Collection: `notifications`
 
 > **Mô tả:** Lưu thông báo gửi đến từng người dùng.
 
@@ -366,7 +366,7 @@ Article:
 
 ---
 
-## 12. Collection: `upload_assets`
+## 13. Collection: `upload_assets`
 
 > **Mô tả:** Lưu metadata file upload để kiểm soát ownership, attach flow, cleanup orphan và audit file storage.
 
@@ -395,7 +395,7 @@ Article:
 
 ---
 
-## 13. Collection: `audit_logs`
+## 14. Collection: `audit_logs`
 
 > **Mô tả:** Ghi lại hành động quan trọng phục vụ kiểm tra, bảo mật, debug và truy vết incident.
 

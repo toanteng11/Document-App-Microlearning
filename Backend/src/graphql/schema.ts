@@ -48,7 +48,9 @@ export function createApolloServer(): ApolloServer<GraphQLContext> {
         extensions: {
           ...formattedError.extensions,
           code: appError.code,
-          statusCode: appError.statusCode
+          statusCode: appError.statusCode,
+          ...(appError.details?.field ? { field: appError.details.field } : {}),
+          ...(appError.details?.domainCode ? { domainCode: appError.details.domainCode } : {})
         }
       };
     }

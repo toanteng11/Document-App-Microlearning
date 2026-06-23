@@ -8,6 +8,50 @@ export const typeDefs = /* GraphQL */ `
     time: Date!
   }
 
+  enum Role {
+    admin
+    instructor
+    learner
+  }
+
+  type User {
+    _id: ID!
+    full_name: String!
+    email: String!
+    avatar_url: String
+    roles: [Role!]!
+    bio: String
+    is_active: Boolean!
+    created_at: Date!
+    updated_at: Date
+  }
+
+  type AuthPayload {
+    user: User!
+    accessToken: String!
+  }
+
+  type RefreshTokenPayload {
+    accessToken: String!
+  }
+
+  type SuccessResponse {
+    success: Boolean!
+    message: String
+  }
+
+  input RegisterInput {
+    full_name: String!
+    email: String!
+    password: String!
+  }
+
+  input UpdateMyProfileInput {
+    full_name: String
+    bio: String
+    avatar_url: String
+  }
+
   enum PaymentSessionStatus {
     pending
     paid
@@ -52,10 +96,20 @@ export const typeDefs = /* GraphQL */ `
 
   type Query {
     serverInfo: ServerInfo!
+    me: User!
+    getMyProfile: User!
     getPaymentSession(id: ID!): PaymentSession
   }
 
   type Mutation {
+    register(input: RegisterInput!): AuthPayload!
+    login(email: String!, password: String!): AuthPayload!
+    logout: SuccessResponse!
+    refreshToken: RefreshTokenPayload!
+    forgotPassword(email: String!): SuccessResponse!
+    resetPassword(token: String!, newPassword: String!): SuccessResponse!
+    changePassword(currentPassword: String!, newPassword: String!): SuccessResponse!
+    updateMyProfile(input: UpdateMyProfileInput!): User!
     createPaymentSession(courseId: ID!): PaymentSession!
     confirmPaymentSession(id: ID!): PaymentResult!
   }

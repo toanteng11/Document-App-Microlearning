@@ -243,9 +243,9 @@ Phạm vi MVP:
 | Nhóm | Số FR | MUST | SHOULD | COULD |
 |---|---:|---:|---:|---:|
 | Xác thực | 7 | 7 | 0 | 0 |
-| Hồ sơ | 6 | 4 | 2 | 0 |
+| Hồ sơ | 6 | 5 | 1 | 0 |
 | Khóa học | 11 | 8 | 3 | 0 |
-| Section & Lesson | 9 | 7 | 2 | 0 |
+| Section & Lesson | 9 | 8 | 1 | 0 |
 | Đăng ký & Học tập | 11 | 10 | 1 | 0 |
 | Tin nhắn | 4 | 3 | 1 | 0 |
 | Support Ticket | 6 | 5 | 1 | 0 |
@@ -256,9 +256,9 @@ Phạm vi MVP:
 | Quiz & Hoàn thành | 8 | 0 | 5 | 3 |
 | Đánh giá khóa học | 5 | 0 | 4 | 1 |
 | Privacy & Data Rights | 6 | 1 | 5 | 0 |
-| Thanh toán | 6 | 1 | 0 | 5 |
+| Thanh toán | 6 | 4 | 0 | 2 |
 | System Jobs | 6 | 3 | 3 | 0 |
-| **Tổng** | **106** | **56** | **37** | **13** |
+| **Tổng** | **106** | **61** | **35** | **10** |
 
 ---
 

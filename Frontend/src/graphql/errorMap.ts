@@ -9,14 +9,14 @@ export type ApiErrorCode =
   | "INTERNAL_SERVER_ERROR";
 
 const errorMessages: Record<ApiErrorCode, string> = {
-  BAD_USER_INPUT: "The submitted data is not valid.",
-  UNAUTHENTICATED: "Please sign in to continue.",
-  FORBIDDEN: "You do not have permission to perform this action.",
-  NOT_FOUND: "The requested data could not be found.",
-  CONFLICT: "The data is in a conflicting state.",
-  PAYMENT_SESSION_EXPIRED: "The payment session has expired. Please create a new session.",
-  RATE_LIMITED: "You are doing that too quickly. Please try again later.",
-  INTERNAL_SERVER_ERROR: "The system is having trouble. Please try again later."
+  BAD_USER_INPUT: "Dữ liệu gửi lên chưa hợp lệ.",
+  UNAUTHENTICATED: "Bạn cần đăng nhập để tiếp tục.",
+  FORBIDDEN: "Bạn không có quyền thực hiện hành động này.",
+  NOT_FOUND: "Không tìm thấy dữ liệu cần truy cập.",
+  CONFLICT: "Dữ liệu đang bị trùng hoặc xung đột.",
+  PAYMENT_SESSION_EXPIRED: "Phiên thanh toán đã hết hạn. Vui lòng tạo phiên mới.",
+  RATE_LIMITED: "Bạn thao tác quá nhanh. Vui lòng thử lại sau.",
+  INTERNAL_SERVER_ERROR: "Hệ thống đang gặp sự cố. Vui lòng thử lại sau."
 };
 
 export function getApiErrorMessage(code?: string): string {

@@ -111,7 +111,7 @@ Các mục dưới đây là chức năng của Sprint 1 theo roadmap Auth/Sessi
 | ID | Thành phần/chức năng | Status | Lý do chưa làm | Biện pháp Sprint 1 |
 |---|---|---|---|---|
 | S1-BE-01 | `User`, `RefreshToken`, `PasswordResetToken` Mongoose models | Deferred to Sprint 1 | Sprint 0 chỉ tạo model convention | Tạo model, index, soft status, token expiry |
-| S1-BE-02 | Auth GraphQL schema/resolvers: `register`, `login`, `logout`, `refreshToken`, `requestPasswordReset`, `resetPassword`, `changePassword`, `me` | Deferred to Sprint 1 | Sprint 0 chỉ có `serverInfo` bootstrap | Implement contract-first từ `GraphQL-Schema-Final.md` |
+| S1-BE-02 | Auth GraphQL schema/resolvers: `register`, `login`, `logout`, `refreshToken`, `forgotPassword`, `resetPassword`, `changePassword`, `me` | Deferred to Sprint 1 | Sprint 0 chỉ có `serverInfo` bootstrap | Implement contract-first từ `GraphQL-Schema-Final.md` |
 | S1-BE-03 | Auth service thật: hash password, issue token, revoke refresh token | Deferred to Sprint 1 | Sprint 0 chưa có business service | Tạo `AuthService`, `TokenService`, test duplicate/wrong password/locked user |
 | S1-BE-04 | Cookie/CSRF/session handling thật | Deferred to Sprint 1 | Sprint 0 chỉ cấu hình cookie baseline | Bật HttpOnly cookie, refresh cookie, CSRF cho mutation nhạy cảm |
 | S1-BE-05 | Profile API: `getMyProfile`, `updateMyProfile` | Deferred to Sprint 1 | Cần User model/auth context thật | Implement profile resolver/service/validation |

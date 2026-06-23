@@ -19,6 +19,18 @@ function validEnv(): NodeJS.ProcessEnv {
     GRAPHQL_COMPLEXITY_LIMIT: "1000",
     RATE_LIMIT_PUBLIC: "100",
     RATE_LIMIT_AUTH: "10",
+    JWT_ACCESS_TTL_MINUTES: "15",
+    JWT_REFRESH_TTL_DAYS: "30",
+    REFRESH_TOKEN_ROTATION_ENABLED: "true",
+    BCRYPT_COST: "10",
+    PASSWORD_RESET_TTL_MINUTES: "15",
+    ACCESS_TOKEN_COOKIE_NAME: "accessToken",
+    REFRESH_TOKEN_COOKIE_NAME: "refreshToken",
+    CSRF_COOKIE_NAME: "csrfToken",
+    CSRF_ENABLED: "false",
+    ADMIN_EMAIL: "admin@example.test",
+    ADMIN_PASSWORD: "AdminPassword123",
+    ADMIN_FULL_NAME: "System Admin",
     PAYMENT_SESSION_TTL_MINUTES: "10",
     PAYMENT_MOCK_CHECKOUT_ENABLED: "true",
     PAYMENT_PROVIDER_ENABLED: "false",
@@ -37,6 +49,10 @@ describe("parseEnv", () => {
 
     expect(parsed.PORT).toBe(4000);
     expect(parsed.COOKIE_SECURE).toBe(false);
+    expect(parsed.JWT_ACCESS_TTL_MINUTES).toBe(15);
+    expect(parsed.JWT_REFRESH_TTL_DAYS).toBe(30);
+    expect(parsed.BCRYPT_COST).toBe(10);
+    expect(parsed.ADMIN_EMAIL).toBe("admin@example.test");
     expect(parsed.PAYMENT_SESSION_TTL_MINUTES).toBe(10);
     expect(parsed.PAYMENT_MOCK_CHECKOUT_ENABLED).toBe(true);
     expect(parsed.PAYMENT_PROVIDER_ENABLED).toBe(false);

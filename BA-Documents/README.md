@@ -24,6 +24,7 @@ docs/
 │   ├── Database-Indexes-And-Queries.md
 │   ├── Database-Migration-Seed-Strategy.md
 │   ├── Database-Sample-Documents.md
+│   ├── Payment-Session-MVP.md
 │   └── Document-Schema-Diagram.md
 ├── 03-user-flows/
 │   ├── User-Journey.md
@@ -394,7 +395,7 @@ Quy tắc đặt tài liệu mới:
 | Hạng mục | Số lượng |
 |---|---:|
 | Tài liệu/artifact chuyên môn | 66 |
-| MongoDB collections | 13 |
+| MongoDB collections | 14 |
 | Business rules | 143 |
 | Functional requirements | 106 |
 | Non-functional requirements | 63 |

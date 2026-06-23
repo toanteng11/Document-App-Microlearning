@@ -52,9 +52,7 @@ export function MockPaymentDemoPage() {
         point will be the Course Detail enroll CTA.
       </p>
 
-      {createState.error ? (
-        <p className="inline-alert">{getApiErrorMessage()}</p>
-      ) : null}
+      {createState.error ? <p className="inline-alert">{getApiErrorMessage()}</p> : null}
 
       <div className="action-row">
         <Button disabled={createState.loading} onClick={() => void handleCreateSession()}>

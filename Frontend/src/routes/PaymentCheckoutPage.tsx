@@ -144,7 +144,8 @@ export function PaymentCheckoutPage() {
   }
 
   const remainingMs = new Date(session.expires_at).getTime() - now;
-  const isExpired = session.status === "expired" || (session.status === "pending" && remainingMs <= 0);
+  const isExpired =
+    session.status === "expired" || (session.status === "pending" && remainingMs <= 0);
   const isPaid = session.status === "paid";
 
   async function handleConfirmPayment() {
@@ -186,7 +187,9 @@ export function PaymentCheckoutPage() {
       </dl>
 
       {confirmState.error ? (
-        <p className="inline-alert">{getApiErrorMessage(extractApiErrorCode(confirmState.error))}</p>
+        <p className="inline-alert">
+          {getApiErrorMessage(extractApiErrorCode(confirmState.error))}
+        </p>
       ) : null}
 
       {isPaid && enrollment ? (

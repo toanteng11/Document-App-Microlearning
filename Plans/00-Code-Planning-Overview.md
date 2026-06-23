@@ -31,7 +31,7 @@ MVP cần tạo ra một web app chạy được end-to-end với các luồng c
 | Luồng | Kết quả mong muốn |
 |---|---|
 | Guest | Xem catalog, search/filter course, xem course detail |
-| Learner | Register/login, enroll khóa miễn phí, học lesson, lưu progress, nhắn instructor, tạo ticket |
+| Learner | Register/login, enroll khóa miễn phí, mock paid checkout, học lesson, lưu progress, nhắn instructor, tạo ticket |
 | Instructor | Tạo course, section, lesson; upload thumbnail/video; publish course; xem learner/progress |
 | Admin | Quản lý user, course, ticket, audit log |
 | System | Tạo notification, ghi audit, cleanup token/upload, health/ready |
@@ -106,7 +106,7 @@ Nguồn: `../BA-Documents/08-backend-implementation/Backend-Module-Plan.md`.
 | 1 | Auth/Profile | Login/register/reset/profile/avatar, route guard |
 | 2 | Public catalog | Home/search/course detail/public preview |
 | 3 | Instructor authoring | Course studio, section/lesson editor, publish |
-| 4 | Learning | Learner dashboard, learning player, progress |
+| 4 | Learning | Learner dashboard, mock payment checkout, learning player, progress |
 | 5 | Messaging/Notification | Inbox, conversation, notification center/badge |
 | 6 | Ticket | Create ticket, my tickets, admin ticket workflow |
 | 7 | Admin | Users, courses, tickets, audit dashboard |
@@ -123,7 +123,7 @@ Nguồn: `../BA-Documents/09-frontend-implementation/Frontend-Architecture.md`, 
 | M0 | Sprint 0 | Project boot, env, CI skeleton, GraphQL base, DB connection |
 | M1 | Sprint 1 | Auth/profile/admin seed chạy được |
 | M2 | Sprint 2-3 | Instructor tạo course/section/lesson và publish; Guest xem catalog |
-| M3 | Sprint 4 | Learner enroll, học lesson, lưu progress, hoàn thành course |
+| M3 | Sprint 4 | Learner enroll free/mock paid checkout, học lesson, lưu progress, hoàn thành course |
 | M4 | Sprint 5-6 | Messaging, ticket, notification, admin, audit |
 | M5 | Sprint 7-8 | Upload/security hardening, UAT, production readiness evidence |
 

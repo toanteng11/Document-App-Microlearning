@@ -8,13 +8,19 @@ export type AppErrorCode =
   | "RATE_LIMITED"
   | "INTERNAL_SERVER_ERROR";
 
+export type AppErrorDetails = {
+  field?: string;
+  domainCode?: string;
+  [key: string]: unknown;
+};
+
 export class AppError extends Error {
   public readonly code: AppErrorCode;
   public readonly statusCode: number;
-  public readonly details?: unknown;
+  public readonly details?: AppErrorDetails;
   public readonly isOperational = true;
 
-  constructor(message: string, code: AppErrorCode, statusCode: number, details?: unknown) {
+  constructor(message: string, code: AppErrorCode, statusCode: number, details?: AppErrorDetails) {
     super(message);
     this.name = this.constructor.name;
     this.code = code;
@@ -24,7 +30,7 @@ export class AppError extends Error {
 }
 
 export class ValidationError extends AppError {
-  constructor(message = "Invalid input", details?: unknown) {
+  constructor(message = "Invalid input", details?: AppErrorDetails) {
     super(message, "BAD_USER_INPUT", 400, details);
   }
 }
@@ -36,8 +42,11 @@ export class AuthenticationError extends AppError {
 }
 
 export class AuthorizationError extends AppError {
-  constructor(message = "You do not have permission to perform this action") {
-    super(message, "FORBIDDEN", 403);
+  constructor(
+    message = "You do not have permission to perform this action",
+    details?: AppErrorDetails
+  ) {
+    super(message, "FORBIDDEN", 403, details);
   }
 }
 
@@ -48,8 +57,8 @@ export class NotFoundError extends AppError {
 }
 
 export class ConflictError extends AppError {
-  constructor(message = "Resource conflict") {
-    super(message, "CONFLICT", 409);
+  constructor(message = "Resource conflict", details?: AppErrorDetails) {
+    super(message, "CONFLICT", 409, details);
   }
 }
 
