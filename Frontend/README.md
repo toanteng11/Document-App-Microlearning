@@ -1,6 +1,7 @@
 # Microlearning Frontend
 
-Frontend foundation for the Microlearning App.
+Frontend for the Microlearning App. Sprint 0 provides the foundation, Sprint 1 adds
+Auth/Profile, and Sprint 2 adds Course Catalog plus instructor Course core screens.
 
 ## Stack
 
@@ -62,14 +63,26 @@ VITE_ENABLE_MOCKS=false
 VITE_SENTRY_DSN=
 ```
 
-## Routes In Sprint 0
+## Implemented Routes
 
-| Route         | Purpose                             |
-| ------------- | ----------------------------------- |
-| `/`           | Public app shell                    |
-| `/dev/health` | GraphQL connectivity smoke page     |
-| `/app`        | Authenticated workspace placeholder |
-| `*`           | Not found state                     |
+| Route                                   | Purpose                                  |
+| --------------------------------------- | ---------------------------------------- |
+| `/`                                     | Public entry page                        |
+| `/courses`                              | Public course catalog                    |
+| `/courses/:courseId`                    | Public/owner course detail               |
+| `/login`, `/register`                   | Auth screens                             |
+| `/forgot-password`, `/reset-password`   | Password reset flow                      |
+| `/profile`                              | Authenticated profile                    |
+| `/instructor`                           | Instructor dashboard baseline            |
+| `/instructor/courses`                   | Instructor course list                   |
+| `/instructor/courses/new`               | Instructor create course draft           |
+| `/instructor/courses/:courseId/edit`    | Instructor edit course metadata          |
+| `/instructor/courses/:courseId/content` | Sprint 2 publish checklist/content shell |
+| `/payments/:sessionId`                  | Mock payment checkout demo               |
+| `/dev/health`                           | GraphQL connectivity smoke page          |
+| `/dev/payment-demo`                     | Mock payment session demo                |
+| `/app`                                  | Authenticated workspace placeholder      |
+| `*`                                     | Not found state                          |
 
 ## Scripts
 
@@ -82,7 +95,7 @@ VITE_SENTRY_DSN=
 | `npm run lint`         | Run ESLint                            |
 | `npm run format:check` | Check formatting                      |
 
-## Sprint 0 Scope
+## Implemented Scope
 
 Implemented:
 
@@ -94,11 +107,21 @@ Implemented:
 - Shared Button, LoadingState and ErrorState components.
 - Dev GraphQL health page.
 - Smoke tests.
+- Sprint 1 Auth/Profile:
+  - Login, register, forgot/reset password and profile pages.
+  - AuthProvider bootstraps `me`.
+  - Public/auth/role route guard baseline.
+- Sprint 2 Course Catalog/Course core:
+  - Course GraphQL fragments, queries and mutations.
+  - Public catalog and course detail pages.
+  - Instructor dashboard, my courses, create/edit course pages.
+  - Publish checklist shell that maps backend section/lesson errors.
+  - Component tests for catalog/detail/create/checklist flows.
 
 Not implemented yet:
 
-- Auth/session/profile.
-- Course catalog screens.
+- Full Section/Lesson authoring.
+- Course-specific enrollment/payment/progress flow.
 - Learning view.
 - Admin dashboards.
 - Upload UI.

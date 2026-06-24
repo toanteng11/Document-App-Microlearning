@@ -1,7 +1,7 @@
 # Microlearning Backend
 
 Backend for the Microlearning App. Sprint 0 provides the foundation; Sprint 1 adds Auth,
-Session and Profile APIs.
+Session and Profile APIs; Sprint 2 adds Course Catalog and Course core APIs.
 
 ## Stack
 
@@ -67,7 +67,23 @@ ADMIN_FULL_NAME=System Admin
 npm run seed:admin
 ```
 
-6. Start backend:
+6. Optional: seed Sprint 2 course smoke data:
+
+```bash
+npm run seed:sprint2
+```
+
+Default Sprint 2 smoke instructor:
+
+```text
+Email: instructor.sprint2@example.test
+Password: Sprint2Pass123
+```
+
+Override with `SPRINT2_SMOKE_INSTRUCTOR_EMAIL`, `SPRINT2_SMOKE_INSTRUCTOR_PASSWORD`
+and `SPRINT2_SMOKE_INSTRUCTOR_NAME` when needed.
+
+7. Start backend:
 
 ```bash
 npm run dev
@@ -227,17 +243,79 @@ curl -X POST http://localhost:4000/graphql \
 Browser clients should use HttpOnly cookies. Do not store JWTs in `localStorage` or
 `sessionStorage`.
 
+## Course GraphQL Smoke
+
+Public catalog:
+
+```graphql
+query PublishedCourses($filter: CourseFilterInput, $pagination: PaginationInput) {
+  getPublishedCourses(filter: $filter, pagination: $pagination) {
+    courses {
+      _id
+      title
+      price
+      level
+      category
+      status
+      instructor {
+        full_name
+      }
+    }
+    pagination {
+      total
+      page
+      limit
+      totalPages
+    }
+  }
+}
+```
+
+Instructor creates a draft course after login:
+
+```graphql
+mutation CreateCourse($input: CreateCourseInput!) {
+  createCourse(input: $input) {
+    _id
+    title
+    status
+    instructor {
+      email
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "input": {
+    "title": "React Microlearning Basics",
+    "description": "A short course for learning React with focused lessons.",
+    "level": "beginner",
+    "category": "technology",
+    "price": 0,
+    "tags": ["react", "frontend"]
+  }
+}
+```
+
+`publishCourse` intentionally blocks courses without sections/lessons in Sprint 2. Full
+section and lesson authoring is planned for Sprint 3.
+
 ## Scripts
 
-| Command                | Purpose                             |
-| ---------------------- | ----------------------------------- |
-| `npm run dev`          | Start backend in watch mode         |
-| `npm run build`        | Compile TypeScript to `dist/`       |
-| `npm run start`        | Run compiled backend                |
-| `npm run test`         | Run tests                           |
-| `npm run lint`         | Run ESLint                          |
-| `npm run format:check` | Check formatting                    |
-| `npm run seed:admin`   | Create/confirm the first admin user |
+| Command                | Purpose                                            |
+| ---------------------- | -------------------------------------------------- |
+| `npm run dev`          | Start backend in watch mode                        |
+| `npm run build`        | Compile TypeScript to `dist/`                      |
+| `npm run start`        | Run compiled backend                               |
+| `npm run test`         | Run tests                                          |
+| `npm run lint`         | Run ESLint                                         |
+| `npm run format:check` | Check formatting                                   |
+| `npm run seed:admin`   | Create/confirm the first admin user                |
+| `npm run seed:sprint2` | Seed instructor and Course smoke data for Sprint 2 |
 
 ## Implemented Scope
 
@@ -259,10 +337,17 @@ Implemented:
   - `forgotPassword`, `resetPassword`, `changePassword`.
   - `me`, `getMyProfile`, `updateMyProfile`.
   - Admin seed.
+- Sprint 2 Course Catalog/Course core:
+  - `Course` model and MongoDB indexes.
+  - `getPublishedCourses`, `searchCourses`, `getCourseById`.
+  - `getMyCourses`, `createCourse`, `updateCourse`.
+  - `publishCourse` guard for missing section/lesson content.
+  - `archiveCourse` baseline.
 
 Not implemented yet:
 
-- Course/Lesson/Enrollment business models and operations.
+- Full Section/Lesson authoring and publish success path.
+- Enrollment, learning progress and course-specific payment flow.
 - REST upload routes.
 - Production deployment.
 

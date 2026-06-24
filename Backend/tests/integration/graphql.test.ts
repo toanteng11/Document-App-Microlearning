@@ -112,6 +112,174 @@ describe("GraphQL bootstrap", () => {
     expect(mutationFields).not.toContain("requestPasswordReset");
   });
 
+  it("exposes the Sprint 2 Course database/API contract from the BA", async () => {
+    const app = await createApp();
+
+    const response = await request(app)
+      .post("/graphql")
+      .send({
+        query: `
+          query SprintTwoCourseContract {
+            courseType: __type(name: "Course") {
+              fields {
+                name
+              }
+            }
+            courseListResultType: __type(name: "CourseListResult") {
+              fields {
+                name
+              }
+            }
+            createCourseInput: __type(name: "CreateCourseInput") {
+              inputFields {
+                name
+              }
+            }
+            updateCourseInput: __type(name: "UpdateCourseInput") {
+              inputFields {
+                name
+              }
+            }
+            courseFilterInput: __type(name: "CourseFilterInput") {
+              inputFields {
+                name
+              }
+            }
+            courseLevelEnum: __type(name: "CourseLevel") {
+              enumValues {
+                name
+              }
+            }
+            courseStatusEnum: __type(name: "CourseStatus") {
+              enumValues {
+                name
+              }
+            }
+            courseCategoryEnum: __type(name: "CourseCategory") {
+              enumValues {
+                name
+              }
+            }
+            priceTypeEnum: __type(name: "PriceType") {
+              enumValues {
+                name
+              }
+            }
+            schema: __schema {
+              queryType {
+                fields {
+                  name
+                }
+              }
+              mutationType {
+                fields {
+                  name
+                  args {
+                    name
+                  }
+                }
+              }
+            }
+          }
+        `
+      })
+      .expect(200);
+
+    expect(response.body.errors).toBeUndefined();
+
+    const fieldNames = (items: Array<{ name: string }>) => items.map((item) => item.name);
+    const courseFields = fieldNames(response.body.data.courseType.fields);
+    const courseListFields = fieldNames(response.body.data.courseListResultType.fields);
+    const createInputFields = fieldNames(response.body.data.createCourseInput.inputFields);
+    const updateInputFields = fieldNames(response.body.data.updateCourseInput.inputFields);
+    const filterInputFields = fieldNames(response.body.data.courseFilterInput.inputFields);
+    const queryFields = fieldNames(response.body.data.schema.queryType.fields);
+    const mutationFields = fieldNames(response.body.data.schema.mutationType.fields);
+    const mutationArgsByName = Object.fromEntries(
+      response.body.data.schema.mutationType.fields.map(
+        (field: { name: string; args: Array<{ name: string }> }) => [
+          field.name,
+          fieldNames(field.args)
+        ]
+      )
+    );
+    const enumValueNames = (name: string) => fieldNames(response.body.data[name].enumValues);
+
+    expect(courseFields).toEqual(
+      expect.arrayContaining([
+        "_id",
+        "title",
+        "description",
+        "thumbnail_url",
+        "instructor",
+        "price",
+        "level",
+        "category",
+        "tags",
+        "status",
+        "is_free_preview",
+        "total_lessons",
+        "total_duration_min",
+        "enrollment_count",
+        "sections",
+        "created_at",
+        "updated_at"
+      ])
+    );
+    expect(courseListFields).toEqual(expect.arrayContaining(["courses", "pagination"]));
+    expect(createInputFields).toEqual(
+      expect.arrayContaining(["title", "description", "level", "category", "price", "tags"])
+    );
+    expect(updateInputFields).toEqual(
+      expect.arrayContaining([
+        "title",
+        "description",
+        "level",
+        "category",
+        "price",
+        "tags",
+        "thumbnail_url",
+        "is_free_preview"
+      ])
+    );
+    expect(filterInputFields).toEqual(
+      expect.arrayContaining(["search", "category", "level", "priceType"])
+    );
+    expect(enumValueNames("courseLevelEnum")).toEqual(
+      expect.arrayContaining(["beginner", "intermediate", "advanced"])
+    );
+    expect(enumValueNames("courseStatusEnum")).toEqual(
+      expect.arrayContaining(["draft", "published", "archived"])
+    );
+    expect(enumValueNames("courseCategoryEnum")).toEqual(
+      expect.arrayContaining([
+        "technology",
+        "business",
+        "design",
+        "marketing",
+        "data_science",
+        "language",
+        "personal_development",
+        "other"
+      ])
+    );
+    expect(enumValueNames("priceTypeEnum")).toEqual(
+      expect.arrayContaining(["free", "paid", "all"])
+    );
+    expect(queryFields).toEqual(
+      expect.arrayContaining([
+        "getPublishedCourses",
+        "searchCourses",
+        "getCourseById",
+        "getMyCourses"
+      ])
+    );
+    expect(mutationFields).toEqual(
+      expect.arrayContaining(["createCourse", "updateCourse", "publishCourse", "archiveCourse"])
+    );
+    expect(mutationArgsByName.archiveCourse).toEqual(expect.arrayContaining(["id", "reason"]));
+  });
+
   it.each(["https://studio.apollographql.com", "https://sandbox.embed.apollographql.com"])(
     "allows Apollo Sandbox origin %s in local/test environments",
     async (origin) => {

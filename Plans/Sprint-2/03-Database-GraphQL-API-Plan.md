@@ -34,12 +34,13 @@
 | `{ status: 1, category: 1, level: 1, created_at: -1 }` | No     | Public listing/filter |
 | `{ instructor_id: 1, status: 1, updated_at: -1 }`      | No     | Instructor my courses |
 | `{ title: "text", description: "text", tags: "text" }` | No     | Search course         |
+| `{ status: 1, price: 1, created_at: -1 }`              | No     | Free/paid filter      |
 | `{ created_at: -1 }`                                   | No     | Default sort/fallback |
 
 Index rule:
 
 - Chi tao mot text index tren `courses`.
-- Khong tao index cho field chua co query pattern trong Sprint 2.
+- Chi tao index cho field co query pattern trong Sprint 2 hoac da duoc BA database contract yeu cau.
 
 ---
 
@@ -338,11 +339,34 @@ Seed/test data must not contain real secrets or real paid provider data.
 
 ## 9. API Done Checklist
 
-- [ ] GraphQL schema compiles.
-- [ ] API names match BA exactly.
-- [ ] Shared enum names/values match BA.
-- [ ] Pagination wrapper is used for list responses.
-- [ ] Public listing never returns draft/archived.
-- [ ] Owner-only APIs have negative tests.
-- [ ] Field validation returns stable error code/field.
-- [ ] API examples in docs work in Apollo Sandbox with correct auth headers/cookies.
+- [x] GraphQL schema compiles.
+- [x] API names match BA exactly for Sprint 2 required operations.
+- [x] Shared enum names/values match BA.
+- [x] Pagination wrapper is used for list responses.
+- [x] Public listing never returns draft/archived.
+- [x] Owner-only APIs have negative tests.
+- [x] Field validation returns stable error code/field.
+- [x] API examples in docs are available for Apollo Sandbox/manual test.
+
+---
+
+## 10. Execution Evidence
+
+| Area                                    | Status | Evidence                                                                                                                                                                |
+| --------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Course collection schema                | Done   | `Backend/src/models/Course.model.ts`                                                                                                                                    |
+| Course indexes                          | Done   | `Backend/tests/integration/courses.test.ts` asserts public listing, instructor, text search, free/paid and fallback indexes                                             |
+| Course GraphQL type/input/enum contract | Done   | `Backend/tests/integration/graphql.test.ts` introspection test locks `Course`, `CourseListResult`, `CreateCourseInput`, `UpdateCourseInput`, `CourseFilterInput`, enums |
+| Public Course queries                   | Done   | `getPublishedCourses`, `searchCourses`, `getCourseById` integration tests pass                                                                                          |
+| Instructor Course operations            | Done   | `getMyCourses`, `createCourse`, `updateCourse`, `publishCourse`, `archiveCourse` schema exists; create/update/publish/archive behavior covered by integration tests     |
+| Error contract                          | Done   | `BAD_USER_INPUT`, `FORBIDDEN`, `NOT_FOUND` paths covered in Course integration tests; error envelope regression covered in GraphQL bootstrap tests                      |
+| Frontend GraphQL docs                   | Done   | `Frontend/src/graphql/queries/courses.ts`, `Frontend/src/graphql/mutations/courses.ts`, `Frontend/src/graphql/fragments/course.ts`                                      |
+| Apollo manual examples                  | Done   | `Backend/README.md` contains Course query/mutation examples                                                                                                             |
+| Local smoke seed                        | Done   | `npm run seed:sprint2` creates one instructor and Course smoke data                                                                                                     |
+| Local DB/GraphQL/API smoke              | Done   | Public catalog/detail, instructor login/my courses/create/update/publish guard passed against `http://localhost:4000/graphql`                                           |
+
+Deferred outside Sprint 2:
+
+- Full `sections`/`lessons` CRUD, reorder and real content tree move to Sprint 3.
+- `deleteCourse`, `getCourseStats`, `getAllCoursesAdmin` move to later course/admin sprints.
+- Enrollment/payment execution for real learner access moves to learner/payment sprint.

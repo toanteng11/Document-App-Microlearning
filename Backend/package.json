@@ -16,7 +16,8 @@
     "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "seed:admin": "tsx src/db/seeds/seed-admin.ts"
+    "seed:admin": "tsx src/db/seeds/seed-admin.ts",
+    "seed:sprint2": "tsx src/db/seeds/seed-sprint2-course-smoke.ts"
   },
   "dependencies": {
     "@apollo/server": "^5.5.1",

@@ -8,6 +8,7 @@ export function PublicLayout() {
           Microlearning
         </Link>
         <nav className="topbar-nav" aria-label="Public navigation">
+          <Link to="/courses">Courses</Link>
           <Link to="/login">Login</Link>
           <Link to="/register">Register</Link>
           <Link to="/dev/health">Dev health</Link>
