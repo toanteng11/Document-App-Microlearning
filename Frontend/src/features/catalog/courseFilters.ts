@@ -58,7 +58,7 @@ export function parseTagsInput(value: string): string[] {
         .map((tag) => tag.trim().toLowerCase())
         .filter(Boolean)
     )
-  ].slice(0, 10);
+  ];
 }
 
 export function formatDuration(totalMinutes: number): string {

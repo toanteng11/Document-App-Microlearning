@@ -4,7 +4,7 @@
 > **Milestone:** `M2 - Course/Catalog/Authoring baseline`  
 > **Dua tren:** Sprint 0 foundation va Sprint 1 Auth/Profile da hoan thanh.  
 > **Thoi luong de xuat:** 1-2 tuan tuy nang luc team.  
-> **Trang thai:** Ready for Sprint 2 planning.
+> **Trang thai:** Completed - backend/frontend/database/API/QA evidence recorded.
 
 ---
 
@@ -166,14 +166,14 @@ Khong lam trong Sprint 2:
 
 ## 7. Definition Of Ready
 
-- [ ] Sprint 0 backend/frontend foundation van chay duoc.
-- [ ] Sprint 1 Auth/Profile tests van pass.
-- [ ] MongoDB Atlas/dev connection san sang.
-- [ ] BA API contract co Course operations.
-- [ ] BA route map co `/courses`, `/courses/:courseId`, `/instructor/courses`.
-- [ ] Team chot Sprint 2 chi lam Course core, chua full lesson editor/enrollment.
-- [ ] Course fixture strategy da chot de demo catalog.
-- [ ] Error code va pagination convention da dung voi Sprint 0/1.
+- [x] Sprint 0 backend/frontend foundation van chay duoc.
+- [x] Sprint 1 Auth/Profile tests van pass.
+- [x] MongoDB Atlas/dev connection san sang.
+- [x] BA API contract co Course operations.
+- [x] BA route map co `/courses`, `/courses/:courseId`, `/instructor/courses`.
+- [x] Team chot Sprint 2 chi lam Course core, chua full lesson editor/enrollment.
+- [x] Course fixture strategy da chot de demo catalog.
+- [x] Error code va pagination convention da dung voi Sprint 0/1.
 
 ---
 
@@ -181,20 +181,20 @@ Khong lam trong Sprint 2:
 
 Sprint 2 chi duoc xem la hoan tat khi:
 
-- [ ] Backend co `Course` model va indexes dung BA.
-- [ ] GraphQL schema co Course enum/type/input/list result can cho Sprint 2.
-- [ ] `getPublishedCourses`, `searchCourses`, `getCourseById` hoat dong voi visibility rule.
-- [ ] `getMyCourses`, `createCourse`, `updateCourse`, `publishCourse` guard baseline hoat dong.
-- [ ] Instructor khong sua course cua instructor khac.
-- [ ] Guest/learner khong tao/sua/publish course.
-- [ ] Public khong thay draft/archived course.
-- [ ] Frontend co catalog/search/detail routes.
-- [ ] Frontend co instructor course list/create/edit routes.
-- [ ] UI hien loading/empty/error/forbidden state chinh chu.
-- [ ] Backend tests pass.
-- [ ] Frontend tests pass.
-- [ ] Lint/build pass ca Backend va Frontend.
-- [ ] Sprint Report ghi ro done/deferred/evidence.
+- [x] Backend co `Course` model va indexes dung BA.
+- [x] GraphQL schema co Course enum/type/input/list result can cho Sprint 2.
+- [x] `getPublishedCourses`, `searchCourses`, `getCourseById` hoat dong voi visibility rule.
+- [x] `getMyCourses`, `createCourse`, `updateCourse`, `publishCourse` guard baseline hoat dong.
+- [x] Instructor khong sua course cua instructor khac.
+- [x] Guest/learner khong tao/sua/publish course.
+- [x] Public khong thay draft/archived course.
+- [x] Frontend co catalog/search/detail routes.
+- [x] Frontend co instructor course list/create/edit routes.
+- [x] UI hien loading/empty/error/forbidden state chinh chu.
+- [x] Backend tests pass.
+- [x] Frontend tests pass.
+- [x] Lint/build pass ca Backend va Frontend.
+- [x] Sprint Report ghi ro done/deferred/evidence.
 
 ---
 

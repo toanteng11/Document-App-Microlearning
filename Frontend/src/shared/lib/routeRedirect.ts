@@ -13,7 +13,7 @@ export function getDashboardPath(user: AuthUser): string {
     return "/instructor";
   }
 
-  return "/profile";
+  return "/learn";
 }
 
 export function getPostAuthRedirect(user: AuthUser, next?: string | null): string {

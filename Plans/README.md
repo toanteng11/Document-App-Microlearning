@@ -17,6 +17,12 @@
 | `Sprint-0/`                      | Thư mục chi tiết Sprint 0: overview, backend, frontend, database/API, QA/DevOps và task board                                 |
 | `Sprint-1/`                      | Thư mục chi tiết Sprint 1: Auth, Session, Profile, database/API contract, QA/DevOps và task board                             |
 | `Sprint-2/`                      | Thư mục chi tiết Sprint 2: Course Catalog, Course Core, instructor draft/edit, database/API contract, QA/DevOps và task board |
+| `Sprint-3/`                      | Thu muc chi tiet Sprint 3: Section/Lesson content tree, publish success, QA/DevOps va handoff Sprint 4                        |
+| `Sprint-4/`                      | Thu muc chi tiet Sprint 4: Learner enrollment, payment demo, learning player, progress, database/API va task board            |
+| `Sprint-5/`                      | Thu muc chi tiet Sprint 5: Messaging, support tickets, notifications, database/API, QA/DevOps va task board                  |
+| `Sprint-6/`                      | Thu muc chi tiet Sprint 6: Admin dashboard, users, courses, audit logs, database/API, QA/DevOps va task board                |
+| `Sprint-7/`                      | Thu muc chi tiet Sprint 7: Upload security, GraphQL/rate-limit/CSRF hardening, observability, cleanup jobs va task board    |
+| `Sprint-8/`                      | Thu muc chi tiet Sprint 8: UAT, performance, production evidence, release smoke, rollback va Go/No-Go readiness             |
 
 ---
 
@@ -72,14 +78,58 @@ Plans/
 │   ├── 05-Sprint-2-Task-Board.md
 │   └── Sprint Report.md
 ├── Sprint-3/
+│   ├── README.md
+│   ├── 00-Sprint-3-Overview.md
+│   ├── 01-Backend-Section-Lesson-Content-Plan.md
+│   ├── 02-Frontend-Course-Studio-Content-Plan.md
+│   ├── 03-Database-GraphQL-API-Plan.md
+│   ├── 04-QA-DevOps-Execution-Checklist.md
+│   ├── 05-Sprint-3-Task-Board.md
+│   ├── Sprint Report.md
+│   └── Sprint-4-Handoff.md
 ├── Sprint-4/
+│   ├── README.md
+│   ├── 00-Sprint-4-Overview.md
+│   ├── 01-Backend-Enrollment-Payment-Progress-Plan.md
+│   ├── 02-Frontend-Learner-Learning-Payment-Plan.md
+│   ├── 03-Database-GraphQL-API-Plan.md
+│   ├── 04-QA-DevOps-Execution-Checklist.md
+│   ├── 05-Sprint-4-Task-Board.md
+│   └── Sprint Report.md
 ├── Sprint-5/
+│   ├── README.md
+│   ├── 00-Sprint-5-Overview.md
+│   ├── 01-Backend-Messaging-Support-Notifications-Plan.md
+│   ├── 02-Frontend-Messaging-Support-Notifications-Plan.md
+│   ├── 03-Database-GraphQL-API-Plan.md
+│   ├── 04-QA-DevOps-Execution-Checklist.md
+│   ├── 05-Sprint-5-Task-Board.md
+│   ├── 06-Sprint-5-Manual-Smoke-Guide.md
+│   └── Sprint Report.md
 ├── Sprint-6/
+│   ├── README.md
+│   ├── 00-Sprint-6-Overview.md
+│   ├── 01-Backend-Admin-Audit-Plan.md
+│   ├── 02-Frontend-Admin-Audit-Plan.md
+│   ├── 03-Database-GraphQL-API-Plan.md
+│   ├── 04-QA-DevOps-Execution-Checklist.md
+│   ├── 05-Sprint-6-Task-Board.md
+│   ├── 06-Sprint-6-Manual-Smoke-Guide.md
+│   └── Sprint Report.md
 ├── Sprint-7/
+│   ├── README.md
+│   ├── 00-Sprint-7-Overview.md
+│   ├── 01-Backend-Upload-Security-Observability-Plan.md
+│   ├── 02-Frontend-Upload-UX-Security-Plan.md
+│   ├── 03-Database-GraphQL-REST-API-Plan.md
+│   ├── 04-QA-DevOps-Execution-Checklist.md
+│   ├── 05-Sprint-7-Task-Board.md
+│   ├── 06-Sprint-7-Manual-Smoke-Guide.md
+│   └── Sprint Report.md
 └── Sprint-8/
 ```
 
-Các thư mục Sprint 3-8 sẽ được tạo khi bắt đầu phân tích từng sprint, để tránh đi quá nhanh và giữ kế hoạch luôn bám sát scope đã chốt. Sprint 2 đã được tách thành kế hoạch chi tiết cho Course Catalog và Course Core.
+Sprint 8 da duoc tach thanh ke hoach chi tiet theo BA hien tai, tap trung vao UAT, evidence pack, release smoke, rollback va Go/No-Go readiness.
 
 ---
 

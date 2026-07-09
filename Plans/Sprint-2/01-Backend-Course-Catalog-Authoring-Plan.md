@@ -288,7 +288,7 @@ Neu `Section` type chua co model/resolver day du trong Sprint 2, backend co the 
 | `price`                   | Number `>= 0`                       | `BAD_USER_INPUT`, field `price`         |
 | `level`                   | Valid enum                          | GraphQL validation                      |
 | `category`                | Valid enum                          | GraphQL validation                      |
-| `tags`                    | Max recommended 10, each 1-32 chars | `BAD_USER_INPUT`, field `tags`          |
+| `tags`                    | Max recommended 10, each 1-30 chars | `BAD_USER_INPUT`, field `tags`          |
 | `thumbnail_url`           | Valid URL if provided               | `BAD_USER_INPUT`, field `thumbnail_url` |
 | `pagination.page`         | `>= 1`                              | `BAD_USER_INPUT`, field `page`          |
 | `pagination.limit`        | `1..100`, default 20                | `BAD_USER_INPUT`, field `limit`         |
@@ -328,11 +328,11 @@ Neu `Section` type chua co model/resolver day du trong Sprint 2, backend co the 
 
 ## 11. Backend Done Checklist
 
-- [ ] `Course.model.ts` exists and indexes are defined.
-- [ ] Course validation blocks invalid payload.
-- [ ] Resolvers call services, no heavy business logic in resolver.
-- [ ] Public query never leaks draft/archived courses.
-- [ ] Owner check is covered by tests.
-- [ ] Pagination response matches shared `PaginationInfo`.
-- [ ] Error format keeps `requestId` and GraphQL `extensions.code`.
-- [ ] Backend `npm run lint`, `npm test`, `npm run build` pass.
+- [x] `Course.model.ts` exists and indexes are defined.
+- [x] Course validation blocks invalid payload.
+- [x] Resolvers call services, no heavy business logic in resolver.
+- [x] Public query never leaks draft/archived courses.
+- [x] Owner check is covered by tests.
+- [x] Pagination response matches shared `PaginationInfo`.
+- [x] Error format keeps `requestId` and GraphQL `extensions.code`.
+- [x] Backend `npm run lint`, `npm test`, `npm run build` pass.

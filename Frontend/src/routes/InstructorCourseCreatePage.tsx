@@ -35,7 +35,12 @@ export function InstructorCourseCreatePage() {
             level: values.level,
             category: values.category,
             price: Number(values.price),
-            tags: parseTagsInput(values.tags)
+            tags: parseTagsInput(values.tags),
+            ...(values.thumbnail_url.trim()
+              ? {
+                  thumbnail_url: values.thumbnail_url.trim()
+                }
+              : {})
           }
         }
       });

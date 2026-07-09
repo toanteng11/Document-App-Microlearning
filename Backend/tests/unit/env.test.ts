@@ -34,11 +34,20 @@ function validEnv(): NodeJS.ProcessEnv {
     PAYMENT_SESSION_TTL_MINUTES: "10",
     PAYMENT_MOCK_CHECKOUT_ENABLED: "true",
     PAYMENT_PROVIDER_ENABLED: "false",
+    VIDEO_COMPLETION_THRESHOLD_PERCENT: "80",
     UPLOAD_PROVIDER: "local",
+    UPLOAD_MAX_AVATAR_MB: "2",
+    UPLOAD_MAX_IMAGE_MB: "5",
+    UPLOAD_MAX_VIDEO_MB: "500",
+    UPLOAD_RATE_LIMIT: "20",
+    UPLOAD_ORPHAN_GRACE_HOURS: "24",
+    LOCAL_UPLOAD_DIR: "storage/test-uploads",
+    CLOUDINARY_SECURE_URL_ONLY: "true",
     EMAIL_PROVIDER: "mock",
     EMAIL_FROM: "no-reply@example.test",
     LOG_LEVEL: "fatal",
     JOB_SCHEDULER_ENABLED: "false",
+    AUDIT_RETENTION_DAYS: "365",
     BACKUP_ENABLED: "false"
   };
 }
@@ -56,6 +65,11 @@ describe("parseEnv", () => {
     expect(parsed.PAYMENT_SESSION_TTL_MINUTES).toBe(10);
     expect(parsed.PAYMENT_MOCK_CHECKOUT_ENABLED).toBe(true);
     expect(parsed.PAYMENT_PROVIDER_ENABLED).toBe(false);
+    expect(parsed.VIDEO_COMPLETION_THRESHOLD_PERCENT).toBe(80);
+    expect(parsed.UPLOAD_PROVIDER).toBe("local");
+    expect(parsed.UPLOAD_MAX_AVATAR_MB).toBe(2);
+    expect(parsed.CLOUDINARY_SECURE_URL_ONLY).toBe(true);
+    expect(parsed.AUDIT_RETENTION_DAYS).toBe(365);
     expect(parsed.CORS_ALLOWED_ORIGINS_LIST).toEqual([
       "http://localhost:5173",
       "http://localhost:4173"
@@ -67,5 +81,12 @@ describe("parseEnv", () => {
     delete input.MONGODB_URI;
 
     expect(() => parseEnv(input)).toThrow(/MONGODB_URI/);
+  });
+
+  it("requires Cloudinary credentials when Cloudinary provider is selected", () => {
+    const input = validEnv();
+    input.UPLOAD_PROVIDER = "cloudinary";
+
+    expect(() => parseEnv(input)).toThrow(/CLOUDINARY_CLOUD_NAME/);
   });
 });

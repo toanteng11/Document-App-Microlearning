@@ -1,4 +1,4 @@
-import type { FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { CourseCategory, CourseLevel, PriceType } from "../course.types";
 import { courseCategories, courseLevels, priceTypes } from "../courseFilters";
 import { Button } from "../../../shared/components/Button";
@@ -13,14 +13,41 @@ export type CourseFilterValues = {
 type CourseFilterBarProps = {
   value: CourseFilterValues;
   onChange: (value: CourseFilterValues) => void;
-  onSubmit: () => void;
+  onSubmit: (value: CourseFilterValues) => void;
   onClear: () => void;
 };
 
 export function CourseFilterBar({ value, onChange, onSubmit, onClear }: CourseFilterBarProps) {
+  const [draftSearch, setDraftSearch] = useState(value.search);
+
+  useEffect(() => {
+    const timerId = window.setTimeout(() => {
+      if (draftSearch !== value.search) {
+        onChange({
+          ...value,
+          search: draftSearch
+        });
+      }
+    }, 400);
+
+    return () => window.clearTimeout(timerId);
+  }, [draftSearch, onChange, value]);
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    onSubmit();
+    onSubmit({
+      ...value,
+      search: draftSearch
+    });
+  }
+
+  function commitFilter(nextValue: CourseFilterValues) {
+    onChange(nextValue);
+  }
+
+  function handleClear() {
+    setDraftSearch("");
+    onClear();
   }
 
   return (
@@ -28,8 +55,9 @@ export function CourseFilterBar({ value, onChange, onSubmit, onClear }: CourseFi
       <label>
         <span>Search</span>
         <input
-          value={value.search}
-          onChange={(event) => onChange({ ...value, search: event.target.value })}
+          value={draftSearch}
+          maxLength={100}
+          onChange={(event) => setDraftSearch(event.target.value)}
           placeholder="Search courses"
         />
       </label>
@@ -38,7 +66,11 @@ export function CourseFilterBar({ value, onChange, onSubmit, onClear }: CourseFi
         <select
           value={value.category}
           onChange={(event) =>
-            onChange({ ...value, category: event.target.value as CourseCategory | "" })
+            commitFilter({
+              ...value,
+              search: draftSearch,
+              category: event.target.value as CourseCategory | ""
+            })
           }
         >
           <option value="">All categories</option>
@@ -54,7 +86,11 @@ export function CourseFilterBar({ value, onChange, onSubmit, onClear }: CourseFi
         <select
           value={value.level}
           onChange={(event) =>
-            onChange({ ...value, level: event.target.value as CourseLevel | "" })
+            commitFilter({
+              ...value,
+              search: draftSearch,
+              level: event.target.value as CourseLevel | ""
+            })
           }
         >
           <option value="">All levels</option>
@@ -69,7 +105,13 @@ export function CourseFilterBar({ value, onChange, onSubmit, onClear }: CourseFi
         <span>Price</span>
         <select
           value={value.priceType}
-          onChange={(event) => onChange({ ...value, priceType: event.target.value as PriceType })}
+          onChange={(event) =>
+            commitFilter({
+              ...value,
+              search: draftSearch,
+              priceType: event.target.value as PriceType
+            })
+          }
         >
           {priceTypes.map((priceType) => (
             <option key={priceType.value} value={priceType.value}>
@@ -80,7 +122,7 @@ export function CourseFilterBar({ value, onChange, onSubmit, onClear }: CourseFi
       </label>
       <div className="filter-bar__actions">
         <Button type="submit">Apply</Button>
-        <Button type="button" variant="secondary" onClick={onClear}>
+        <Button type="button" variant="secondary" onClick={handleClear}>
           Clear
         </Button>
       </div>

@@ -1,4 +1,5 @@
 import { gql } from "@apollo/client";
+import { SECTION_FIELDS } from "./section";
 
 export const COURSE_CARD_FIELDS = gql`
   fragment CourseCardFields on Course {
@@ -28,15 +29,12 @@ export const COURSE_CARD_FIELDS = gql`
 
 export const COURSE_DETAIL_FIELDS = gql`
   ${COURSE_CARD_FIELDS}
+  ${SECTION_FIELDS}
 
   fragment CourseDetailFields on Course {
     ...CourseCardFields
     sections {
-      _id
-      title
-      description
-      order
-      lesson_count
+      ...SectionFields
     }
   }
 `;

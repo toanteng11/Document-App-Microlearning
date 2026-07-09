@@ -1,0 +1,563 @@
+{
+  "generatedAt": "2026-07-02T06:57:01.838Z",
+  "modelCount": 14,
+  "models": [
+    {
+      "modelName": "User",
+      "collectionName": "users",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "email": 1
+          },
+          "options": {
+            "unique": true,
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "roles": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "is_active": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "RefreshToken",
+      "collectionName": "refresh_tokens",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "user_id": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "token_hash": 1
+          },
+          "options": {
+            "unique": true,
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "user_id": 1,
+            "revoked_at": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "expires_at": 1
+          },
+          "options": {
+            "expireAfterSeconds": 0,
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "PasswordResetToken",
+      "collectionName": "password_reset_tokens",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "user_id": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "token_hash": 1
+          },
+          "options": {
+            "unique": true,
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "user_id": 1,
+            "used_at": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "expires_at": 1
+          },
+          "options": {
+            "expireAfterSeconds": 0,
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "Course",
+      "collectionName": "courses",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "status": 1,
+            "category": 1,
+            "level": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "instructor_id": 1,
+            "status": 1,
+            "updated_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "title": "text",
+            "description": "text",
+            "tags": "text"
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "status": 1,
+            "price": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "Section",
+      "collectionName": "sections",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "course_id": 1,
+            "order": 1
+          },
+          "options": {
+            "unique": true,
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "course_id": 1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "Lesson",
+      "collectionName": "lessons",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "section_id": 1,
+            "order": 1
+          },
+          "options": {
+            "unique": true,
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "course_id": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "section_id": 1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "Enrollment",
+      "collectionName": "enrollments",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "learner_id": 1,
+            "course_id": 1
+          },
+          "options": {
+            "unique": true,
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "learner_id": 1,
+            "status": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "course_id": 1,
+            "status": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "learner_id": 1,
+            "last_accessed_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "PaymentSession",
+      "collectionName": "payment_sessions",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "learner_id": 1,
+            "course_id": 1,
+            "status": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "expires_at": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "enrollment_id": 1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "LessonProgress",
+      "collectionName": "lesson_progress",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "enrollment_id": 1,
+            "lesson_id": 1
+          },
+          "options": {
+            "unique": true,
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "learner_id": 1,
+            "lesson_id": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "enrollment_id": 1,
+            "is_completed": 1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "Message",
+      "collectionName": "messages",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "course_id": 1,
+            "sender_id": 1,
+            "receiver_id": 1,
+            "sent_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "receiver_id": 1,
+            "is_read": 1,
+            "sent_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "course_id": 1,
+            "sent_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "SupportTicket",
+      "collectionName": "support_tickets",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "created_by": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "status": 1,
+            "priority": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "assigned_to": 1,
+            "status": 1,
+            "updated_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "Notification",
+      "collectionName": "notifications",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "user_id": 1,
+            "is_read": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "user_id": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "expires_at": 1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "AuditLog",
+      "collectionName": "audit_logs",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "actor_id": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "target_type": 1,
+            "target_id": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "action": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "request_id": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    },
+    {
+      "modelName": "UploadAsset",
+      "collectionName": "upload_assets",
+      "expectedIndexes": [
+        {
+          "keys": {
+            "storage_key": 1
+          },
+          "options": {
+            "unique": true,
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "owner_id": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "usage_type": 1,
+            "status": 1,
+            "created_at": -1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "linked_to_type": 1,
+            "linked_to_id": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "status": 1,
+            "created_at": 1
+          },
+          "options": {
+            "background": true
+          }
+        },
+        {
+          "keys": {
+            "checksum_sha256": 1
+          },
+          "options": {
+            "background": true
+          }
+        }
+      ]
+    }
+  ]
+}

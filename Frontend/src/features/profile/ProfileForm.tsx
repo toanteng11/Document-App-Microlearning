@@ -3,6 +3,7 @@ import type { AuthUser } from "../auth/auth.types";
 import { hasErrors, type FieldErrors } from "../auth/auth.validation";
 import { Button } from "../../shared/components/Button";
 import { FormField } from "../../shared/components/FormField";
+import { FileUploadField } from "../upload/components/FileUploadField";
 import { validateProfileForm } from "./profile.validation";
 
 type ProfileFields = "full_name" | "bio" | "avatar_url";
@@ -69,6 +70,19 @@ export function ProfileForm({ user, isSubmitting, fieldErrors = {}, onSubmit }: 
         value={values.bio}
         error={errors.bio}
         onChange={(event) => setValues((current) => ({ ...current, bio: event.target.value }))}
+      />
+      <FileUploadField
+        label="Avatar upload"
+        endpoint="avatar"
+        accept="image/jpeg,image/png,image/webp"
+        currentUrl={values.avatar_url}
+        helpText="JPG, PNG or WebP. Max 2MB."
+        onUploaded={(publicUrl) =>
+          setValues((current) => ({
+            ...current,
+            avatar_url: publicUrl
+          }))
+        }
       />
       <FormField
         label="Avatar URL"

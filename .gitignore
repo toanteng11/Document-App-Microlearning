@@ -11,6 +11,7 @@ node_modules/
 # Ignore build artifacts
 dist/
 build/
+Backend/storage/
 
 # Ignore logs
 npm-debug.log*

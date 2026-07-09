@@ -26,6 +26,14 @@ export type CourseFilterInput = {
   priceType?: PriceType | null;
 };
 
+export type AdminCourseFilterInput = {
+  search?: string | null;
+  status?: CourseStatus | null;
+  category?: CourseCategory | null;
+  level?: CourseLevel | null;
+  instructorId?: string | null;
+};
+
 export type CreateCourseInput = {
   title: string;
   description: string;
@@ -33,6 +41,7 @@ export type CreateCourseInput = {
   category: CourseCategory;
   price?: number | null;
   tags?: string[] | null;
+  thumbnail_url?: string | null;
 };
 
 export type UpdateCourseInput = {
@@ -49,4 +58,14 @@ export type UpdateCourseInput = {
 export type MyCoursesArgs = {
   status?: CourseStatus | null;
   pagination?: PaginationInput | null;
+};
+
+export type CourseStats = {
+  course_id: string;
+  enrollment_count: number;
+  active_count: number;
+  completed_count: number;
+  average_progress_percent: number;
+  lesson_count: number;
+  total_duration_min: number;
 };

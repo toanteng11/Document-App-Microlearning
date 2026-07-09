@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { getDatabaseStatus } from "../config/db";
+import { getMetricsSnapshot } from "../services/metrics.service";
 import { getRequestId } from "../shared/utils/request";
 
 export function createBaseRouter(): Router {
@@ -24,6 +25,10 @@ export function createBaseRouter(): Router {
         database
       }
     });
+  });
+
+  router.get("/metrics", (_req, res) => {
+    res.status(200).json(getMetricsSnapshot());
   });
 
   return router;

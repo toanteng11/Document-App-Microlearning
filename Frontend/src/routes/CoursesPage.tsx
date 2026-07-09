@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useQuery } from "@apollo/client/react";
 import { useSearchParams } from "react-router-dom";
 import {
@@ -54,6 +54,16 @@ export function CoursesPage() {
     }),
     [committedFilters, page]
   );
+  const filterKey = useMemo(
+    () =>
+      [
+        committedFilters.search,
+        committedFilters.category,
+        committedFilters.level,
+        committedFilters.priceType
+      ].join("|"),
+    [committedFilters]
+  );
   const { data, loading, error, refetch } = useQuery<
     { getPublishedCourses: CourseListResult },
     typeof variables
@@ -61,31 +71,34 @@ export function CoursesPage() {
     variables
   });
 
-  function commitFilters(nextFilters = committedFilters, nextPage = 1) {
-    const params = new URLSearchParams();
+  const commitFilters = useCallback(
+    (nextFilters: CourseFilterValues, nextPage = 1) => {
+      const params = new URLSearchParams();
 
-    if (nextFilters.search.trim()) {
-      params.set("search", nextFilters.search.trim());
-    }
+      if (nextFilters.search.trim()) {
+        params.set("search", nextFilters.search.trim());
+      }
 
-    if (nextFilters.category) {
-      params.set("category", nextFilters.category);
-    }
+      if (nextFilters.category) {
+        params.set("category", nextFilters.category);
+      }
 
-    if (nextFilters.level) {
-      params.set("level", nextFilters.level);
-    }
+      if (nextFilters.level) {
+        params.set("level", nextFilters.level);
+      }
 
-    if (nextFilters.priceType !== "all") {
-      params.set("priceType", nextFilters.priceType);
-    }
+      if (nextFilters.priceType !== "all") {
+        params.set("priceType", nextFilters.priceType);
+      }
 
-    if (nextPage > 1) {
-      params.set("page", String(nextPage));
-    }
+      if (nextPage > 1) {
+        params.set("page", String(nextPage));
+      }
 
-    setSearchParams(params);
-  }
+      setSearchParams(params);
+    },
+    [setSearchParams]
+  );
 
   function clearFilters() {
     const nextFilters: CourseFilterValues = {
@@ -97,6 +110,16 @@ export function CoursesPage() {
 
     commitFilters(nextFilters, 1);
   }
+
+  const handleFilterChange = useCallback(
+    (nextFilters: CourseFilterValues) => commitFilters(nextFilters, 1),
+    [commitFilters]
+  );
+
+  const handleFilterSubmit = useCallback(
+    (nextFilters: CourseFilterValues) => commitFilters(nextFilters, 1),
+    [commitFilters]
+  );
 
   if (loading && !data) {
     return <LoadingState title="Loading course catalog" />;
@@ -131,9 +154,10 @@ export function CoursesPage() {
       </header>
 
       <CourseFilterBar
+        key={filterKey}
         value={committedFilters}
-        onChange={(nextFilters) => commitFilters(nextFilters, 1)}
-        onSubmit={() => commitFilters(committedFilters, 1)}
+        onChange={handleFilterChange}
+        onSubmit={handleFilterSubmit}
         onClear={clearFilters}
       />
 

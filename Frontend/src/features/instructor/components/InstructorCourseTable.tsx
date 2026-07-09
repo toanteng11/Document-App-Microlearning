@@ -39,7 +39,7 @@ export function InstructorCourseTable({ courses }: InstructorCourseTableProps) {
               </td>
               <td>{formatCoursePrice(course.price)}</td>
               <td>
-                {course.total_lessons} lessons · {formatDuration(course.total_duration_min)}
+                {course.total_lessons} lessons / {formatDuration(course.total_duration_min)}
               </td>
               <td>{new Date(course.updated_at).toLocaleDateString("vi-VN")}</td>
               <td>

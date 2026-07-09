@@ -24,7 +24,7 @@ export const GET_PUBLISHED_COURSES_QUERY = gql`
 export const SEARCH_COURSES_QUERY = gql`
   ${COURSE_CARD_FIELDS}
 
-  query SearchCourses($keyword: String, $pagination: PaginationInput) {
+  query SearchCourses($keyword: String!, $pagination: PaginationInput) {
     searchCourses(keyword: $keyword, pagination: $pagination) {
       courses {
         ...CourseCardFields

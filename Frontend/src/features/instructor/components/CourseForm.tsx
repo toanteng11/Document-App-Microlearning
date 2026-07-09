@@ -3,6 +3,7 @@ import { FormField } from "../../../shared/components/FormField";
 import { Button } from "../../../shared/components/Button";
 import { courseCategories, courseLevels, parseTagsInput } from "../../catalog/courseFilters";
 import type { Course, CourseCategory, CourseLevel } from "../../catalog/course.types";
+import { FileUploadField } from "../../upload/components/FileUploadField";
 
 export type CourseFormValues = {
   title: string;
@@ -53,7 +54,7 @@ function toInitialValues(course?: Course): CourseFormValues {
   };
 }
 
-function validateCourseForm(values: CourseFormValues, mode: "create" | "edit") {
+function validateCourseForm(values: CourseFormValues) {
   const errors: CourseFormErrors = {};
   const price = Number(values.price);
 
@@ -73,12 +74,14 @@ function validateCourseForm(values: CourseFormValues, mode: "create" | "edit") {
     errors.thumbnail_url = "Thumbnail URL is invalid.";
   }
 
-  if (parseTagsInput(values.tags).length > 10) {
+  const tags = parseTagsInput(values.tags);
+
+  if (tags.length > 10) {
     errors.tags = "Use 10 tags or fewer.";
   }
 
-  if (mode === "create" && values.thumbnail_url.trim()) {
-    errors.thumbnail_url = "Thumbnail URL can be added after the draft is created.";
+  if (tags.some((tag) => tag.length > 30)) {
+    errors.tags = "Each tag must be 30 characters or fewer.";
   }
 
   return errors;
@@ -101,7 +104,7 @@ export function CourseForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const nextErrors = validateCourseForm(values, mode);
+    const nextErrors = validateCourseForm(values);
 
     setClientErrors(nextErrors);
 
@@ -180,15 +183,23 @@ export function CourseForm({
           onChange={(event) => setValues({ ...values, tags: event.target.value })}
         />
       </div>
+      <FileUploadField
+        label="Thumbnail upload"
+        endpoint="course-thumbnail"
+        accept="image/jpeg,image/png,image/webp"
+        currentUrl={values.thumbnail_url}
+        helpText="JPG, PNG or WebP. Max 5MB."
+        onUploaded={(publicUrl) => setValues({ ...values, thumbnail_url: publicUrl })}
+      />
+      <FormField
+        label="Thumbnail URL"
+        name="thumbnail_url"
+        value={values.thumbnail_url}
+        error={errors.thumbnail_url}
+        onChange={(event) => setValues({ ...values, thumbnail_url: event.target.value })}
+      />
       {mode === "edit" ? (
         <>
-          <FormField
-            label="Thumbnail URL"
-            name="thumbnail_url"
-            value={values.thumbnail_url}
-            error={errors.thumbnail_url}
-            onChange={(event) => setValues({ ...values, thumbnail_url: event.target.value })}
-          />
           <label className="checkbox-field">
             <input
               type="checkbox"

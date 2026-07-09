@@ -290,12 +290,25 @@ Frontend khong duoc chi dua vao UI hidden action de bao mat. Backend RBAC la bat
 
 ## 11. Frontend Done Checklist
 
-- [ ] Routes added and guarded correctly.
-- [ ] Course GraphQL documents match backend schema.
-- [ ] Catalog supports loading/empty/error/success.
-- [ ] Filters preserve state through query params or component state.
-- [ ] Course detail handles public and owner draft view.
-- [ ] Instructor can create/edit draft course.
-- [ ] Publish blocked state is understandable.
-- [ ] UI does not claim payment/enrollment is complete in Sprint 2.
-- [ ] Frontend `npm run lint`, `npm test`, `npm run build` pass.
+- [x] Routes added and guarded correctly.
+- [x] Course GraphQL documents match backend schema.
+- [x] Catalog supports loading/empty/error/success.
+- [x] Filters preserve state through query params or component state.
+- [x] Course detail handles public and owner draft view.
+- [x] Instructor can create/edit draft course.
+- [x] Publish blocked state is understandable.
+- [x] UI does not claim payment/enrollment is complete in Sprint 2.
+- [x] Frontend `npm run lint`, `npm test`, `npm run build` pass.
+
+---
+
+## 12. Implementation Evidence
+
+| Evidence                        | Result                                                                 |
+| ------------------------------- | ---------------------------------------------------------------------- |
+| Catalog filter UX               | Search debounce 400ms, URL-backed filters, clear action, empty state   |
+| Course form validation          | Tags are limited to 10 items and 30 chars per tag, matching backend BA |
+| Backend field error mapping     | Edit form displays `BAD_USER_INPUT` field errors                       |
+| Instructor guard                | Learner/guest cannot open instructor-only route                        |
+| Frontend automated verification | `npm run lint`, `npm test` 8 files / 27 tests, `npm run build` passed  |
+| Remaining frontend hardening    | Route-level lazy loading can be added later to reduce 529KB JS chunk   |

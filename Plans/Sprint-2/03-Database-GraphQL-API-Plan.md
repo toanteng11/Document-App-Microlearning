@@ -143,16 +143,16 @@ input CourseFilterInput {
 
 ## 3. API Operation Contract
 
-| Operation             | Type     | Args                        | Return              | Access                 | Sprint 2 acceptance                                 |
-| --------------------- | -------- | --------------------------- | ------------------- | ---------------------- | --------------------------------------------------- |
-| `getPublishedCourses` | Query    | `filter`, `pagination`      | `CourseListResult!` | Public                 | Only published, filter/page correct                 |
-| `searchCourses`       | Query    | `keyword`, `pagination`     | `CourseListResult!` | Public                 | Published only, text search                         |
-| `getCourseById`       | Query    | `id: ID!`                   | `Course`            | Public/Auth optional   | Public sees published; owner sees own draft         |
-| `getMyCourses`        | Query    | `status`, `pagination`      | `CourseListResult!` | Instructor             | Only current instructor courses                     |
-| `createCourse`        | Mutation | `input: CreateCourseInput!` | `Course!`           | Instructor             | Creates draft owned by actor                        |
-| `updateCourse`        | Mutation | `id`, `input`               | `Course!`           | Instructor owner       | Updates allowlist fields                            |
-| `publishCourse`       | Mutation | `id`                        | `Course!`           | Instructor owner       | Blocks missing section/lesson with `BAD_USER_INPUT` |
-| `archiveCourse`       | Mutation | `id`, `reason?`             | `Course!`           | Instructor owner/Admin | Optional baseline; hides from public                |
+| Operation             | Type     | Args                             | Return              | Access                 | Sprint 2 acceptance                                 |
+| --------------------- | -------- | -------------------------------- | ------------------- | ---------------------- | --------------------------------------------------- |
+| `getPublishedCourses` | Query    | `filter`, `pagination`           | `CourseListResult!` | Public                 | Only published, filter/page correct                 |
+| `searchCourses`       | Query    | `keyword: String!`, `pagination` | `CourseListResult!` | Public                 | Published only, text search                         |
+| `getCourseById`       | Query    | `id: ID!`                        | `Course`            | Public/Auth optional   | Public sees published; owner sees own draft         |
+| `getMyCourses`        | Query    | `status`, `pagination`           | `CourseListResult!` | Instructor             | Only current instructor courses                     |
+| `createCourse`        | Mutation | `input: CreateCourseInput!`      | `Course!`           | Instructor             | Creates draft owned by actor                        |
+| `updateCourse`        | Mutation | `id`, `input`                    | `Course!`           | Instructor owner       | Updates allowlist fields                            |
+| `publishCourse`       | Mutation | `id`                             | `Course!`           | Instructor owner       | Blocks missing section/lesson with `BAD_USER_INPUT` |
+| `archiveCourse`       | Mutation | `id`, `reason?`                  | `Course!`           | Instructor owner/Admin | Optional baseline; hides from public                |
 
 `deleteCourse`, `createSection`, `createLesson`, `getCourseStats`, `getAllCoursesAdmin` khong nam trong required Sprint 2. Neu can, chi de stub/document cho Sprint 3+.
 
@@ -360,6 +360,7 @@ Seed/test data must not contain real secrets or real paid provider data.
 | Public Course queries                   | Done   | `getPublishedCourses`, `searchCourses`, `getCourseById` integration tests pass                                                                                          |
 | Instructor Course operations            | Done   | `getMyCourses`, `createCourse`, `updateCourse`, `publishCourse`, `archiveCourse` schema exists; create/update/publish/archive behavior covered by integration tests     |
 | Error contract                          | Done   | `BAD_USER_INPUT`, `FORBIDDEN`, `NOT_FOUND` paths covered in Course integration tests; error envelope regression covered in GraphQL bootstrap tests                      |
+| Validation contract                     | Done   | `searchCourses.keyword` is `String!`; search max 100 chars; tags max 10 items and 30 chars each                                                                         |
 | Frontend GraphQL docs                   | Done   | `Frontend/src/graphql/queries/courses.ts`, `Frontend/src/graphql/mutations/courses.ts`, `Frontend/src/graphql/fragments/course.ts`                                      |
 | Apollo manual examples                  | Done   | `Backend/README.md` contains Course query/mutation examples                                                                                                             |
 | Local smoke seed                        | Done   | `npm run seed:sprint2` creates one instructor and Course smoke data                                                                                                     |

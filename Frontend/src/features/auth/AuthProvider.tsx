@@ -95,6 +95,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
 
   const login = useCallback(
     async (input: LoginInput): Promise<AuthUser> => {
+      await client.clearStore();
+
       const result = await client.mutate<{ login: AuthPayloadResult }, LoginInput>({
         mutation: LOGIN_MUTATION,
         variables: input
@@ -113,6 +115,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
 
   const register = useCallback(
     async (input: RegisterInput): Promise<AuthUser> => {
+      await client.clearStore();
+
       const result = await client.mutate<{ register: AuthPayloadResult }, { input: RegisterInput }>(
         {
           mutation: REGISTER_MUTATION,

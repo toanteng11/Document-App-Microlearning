@@ -51,6 +51,27 @@
   margin-top: var(--space-6);
 }
 
+.nav-link-with-badge {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.nav-badge,
+.inline-count {
+  align-items: center;
+  background: var(--color-danger);
+  border-radius: 999px;
+  color: white;
+  display: inline-flex;
+  font-size: 0.74rem;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 22px;
+  min-width: 22px;
+  padding: 0 var(--space-2);
+}
+
 .surface-panel {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -67,6 +88,22 @@
 .surface-panel--danger {
   background: var(--color-danger-bg);
   border-color: rgb(180 35 66 / 35%);
+}
+
+.admin-dashboard-grid,
+.admin-detail-grid {
+  align-items: start;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.admin-filter-bar {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.admin-action-panel {
+  max-width: none;
 }
 
 .auth-card {
@@ -181,6 +218,124 @@
   min-height: 1.2em;
 }
 
+.field-hint {
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  min-height: 1.2em;
+}
+
+.file-upload-field {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.file-upload-field__header {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.file-upload-field__header > div {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.file-upload-field__label {
+  font-weight: 800;
+}
+
+.file-upload-field__input {
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+.upload-preview {
+  align-items: center;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-muted);
+  display: flex;
+  min-height: 120px;
+  overflow: hidden;
+}
+
+.upload-preview img {
+  aspect-ratio: 16 / 9;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.upload-preview--empty {
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.upload-preview--file {
+  align-items: flex-start;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.upload-preview--file span,
+.upload-preview--file strong {
+  overflow-wrap: anywhere;
+}
+
+.upload-progress {
+  align-items: center;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: minmax(120px, 1fr) auto auto;
+}
+
+.upload-progress [role="progressbar"] {
+  background: var(--color-surface-muted);
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.upload-progress [role="progressbar"] span {
+  background: var(--color-primary);
+  display: block;
+  height: 100%;
+}
+
+.upload-error,
+.upload-success {
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  overflow-wrap: anywhere;
+  padding: var(--space-3);
+}
+
+.upload-error {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.upload-error small {
+  color: inherit;
+}
+
+.upload-success {
+  background: #ecfdf3;
+  color: #12653b;
+}
+
 .form-actions {
   align-items: center;
   display: flex;
@@ -293,6 +448,24 @@
   color: var(--color-muted);
 }
 
+.status-pill--role-admin {
+  background: #e8f2ff;
+  border-color: #8eb8ef;
+  color: #1f518b;
+}
+
+.status-pill--role-instructor {
+  background: #ecfdf3;
+  border-color: #75c596;
+  color: #12653b;
+}
+
+.status-pill--role-learner {
+  background: #fff8e6;
+  border-color: #f2c94c;
+  color: #745100;
+}
+
 .status-pill--expired,
 .status-pill--cancelled {
   background: var(--color-danger-bg);
@@ -364,6 +537,10 @@
   gap: var(--space-4);
   grid-template-columns: minmax(180px, 1.4fr) repeat(3, minmax(150px, 1fr)) auto;
   padding: var(--space-4);
+}
+
+.filter-bar--compact {
+  grid-template-columns: repeat(3, minmax(160px, 1fr)) auto;
 }
 
 .filter-bar label {
@@ -619,6 +796,226 @@
   gap: var(--space-2);
 }
 
+.text-button {
+  background: transparent;
+  border: 0;
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  padding: 0;
+}
+
+.text-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.messaging-shell {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+}
+
+.messaging-shell__list,
+.messaging-shell__thread,
+.message-thread,
+.message-composer,
+.conversation-list,
+.notification-list,
+.ticket-workflow {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.messaging-shell__list,
+.messaging-shell__thread {
+  min-width: 0;
+}
+
+.conversation-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  text-align: left;
+  width: 100%;
+}
+
+.conversation-card.is-active {
+  border-color: var(--color-primary);
+  box-shadow: inset 4px 0 0 var(--color-primary);
+}
+
+.conversation-card__top,
+.message-thread__header,
+.message-bubble > div,
+.message-bubble footer,
+.notification-row__top,
+.notification-row__actions {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.conversation-card small,
+.conversation-card time,
+.message-thread__header span,
+.message-bubble time,
+.message-bubble footer,
+.notification-row span,
+.notification-row time,
+.ticket-workflow p {
+  color: var(--color-muted);
+}
+
+.conversation-card small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.message-thread,
+.message-composer,
+.ticket-workflow {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.message-thread__header {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-3);
+}
+
+.message-thread__header h2,
+.ticket-workflow h2 {
+  margin: 0;
+}
+
+.message-thread__body {
+  display: grid;
+  gap: var(--space-3);
+  max-height: 560px;
+  overflow-y: auto;
+  padding-right: var(--space-2);
+}
+
+.message-bubble {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-2);
+  justify-self: start;
+  max-width: min(640px, 92%);
+  padding: var(--space-3);
+}
+
+.message-bubble--mine {
+  background: #ecfdf3;
+  border-color: #75c596;
+  justify-self: end;
+}
+
+.message-bubble p,
+.notification-row p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.message-composer textarea {
+  min-height: 112px;
+}
+
+.notification-list {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.notification-row {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  padding: var(--space-4);
+}
+
+.notification-row:last-child {
+  border-bottom: 0;
+}
+
+.notification-row--read {
+  background: var(--color-surface-muted);
+}
+
+.notification-row--unread {
+  background: white;
+}
+
+.notification-row__marker {
+  align-items: center;
+  background: var(--color-primary);
+  border-radius: 999px;
+  color: white;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 800;
+  height: 32px;
+  justify-content: center;
+  width: 32px;
+}
+
+.notification-row__actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.status-pill--ticket-open,
+.status-pill--priority-medium {
+  background: #fff8e6;
+  border-color: #f2c94c;
+  color: #745100;
+}
+
+.status-pill--ticket-in_progress,
+.status-pill--priority-high,
+.status-pill--priority-urgent {
+  background: #e8f2ff;
+  border-color: #8eb8ef;
+  color: #1f518b;
+}
+
+.status-pill--ticket-resolved,
+.status-pill--priority-low {
+  background: #ecfdf3;
+  border-color: #75c596;
+  color: #12653b;
+}
+
+.status-pill--ticket-closed {
+  background: var(--color-surface-muted);
+  color: var(--color-muted);
+}
+
+.ticket-detail-grid {
+  align-items: start;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+}
+
 .form-grid {
   display: grid;
   gap: var(--space-4);
@@ -630,6 +1027,12 @@
   display: flex;
   gap: var(--space-2);
   font-weight: 700;
+}
+
+.role-checkbox-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 }
 
 .form-actions--after {
@@ -659,6 +1062,11 @@
   border-color: #75c596;
 }
 
+.checklist li.is-recommendation {
+  background: #eef3f7;
+  border-color: var(--color-border);
+}
+
 .checklist li > span {
   align-items: center;
   background: white;
@@ -678,6 +1086,459 @@
   margin-top: var(--space-1);
 }
 
+.content-manager {
+  gap: var(--space-5);
+}
+
+.content-manager__header,
+.section-card__header,
+.lesson-row,
+.lesson-row__main,
+.lesson-row__actions,
+.section-card__actions,
+.lesson-type-menu,
+.reorder-controls {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+}
+
+.content-manager__header,
+.section-card__header,
+.lesson-row {
+  justify-content: space-between;
+}
+
+.content-create-panel,
+.empty-state,
+.section-card,
+.lesson-editor__section {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.section-form {
+  max-width: 680px;
+}
+
+.section-stack,
+.flashcard-stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.section-card {
+  background: white;
+}
+
+.section-card__header {
+  align-items: flex-start;
+}
+
+.section-card__header h3,
+.content-create-panel h3,
+.empty-state h3,
+.lesson-editor__section h2 {
+  margin: 0;
+}
+
+.section-card__header p,
+.empty-copy {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.section-card__header small,
+.lesson-row small {
+  color: var(--color-muted);
+  display: block;
+}
+
+.section-card__actions,
+.lesson-row__actions,
+.lesson-type-menu {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.lesson-list {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lesson-row {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.lesson-row__main {
+  align-items: flex-start;
+  min-width: 220px;
+}
+
+.lesson-type {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 800;
+  min-width: 88px;
+  padding: var(--space-1) var(--space-3);
+  text-align: center;
+  justify-content: center;
+}
+
+.lesson-type--video {
+  background: #e8f2ff;
+  border-color: #8eb8ef;
+  color: #1f518b;
+}
+
+.lesson-type--flashcard {
+  background: #fff8e6;
+  border-color: #f2c94c;
+  color: #745100;
+}
+
+.lesson-type--article {
+  background: #ecfdf3;
+  border-color: #75c596;
+  color: #12653b;
+}
+
+.reorder-controls {
+  gap: var(--space-1);
+}
+
+.reorder-controls .button {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0;
+}
+
+.lesson-editor {
+  margin-top: var(--space-5);
+}
+
+.checkbox-field--inline {
+  align-self: center;
+  min-height: 44px;
+}
+
+.flashcard-editor {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+}
+
+.flashcard-editor legend {
+  font-weight: 800;
+  padding: 0 var(--space-2);
+}
+
+.outline-lesson-list {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+
+.outline-lesson-list li {
+  align-items: center;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: 120px minmax(0, 1fr) minmax(120px, auto);
+  padding: var(--space-3);
+}
+
+.outline-lesson-list small {
+  color: var(--color-muted);
+}
+
+.enrollment-cta {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.enrollment-cta h2 {
+  margin: 0;
+}
+
+.enrollment-cta--muted {
+  color: var(--color-muted);
+}
+
+.enrollment-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.enrollment-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  overflow: hidden;
+}
+
+.enrollment-card__media {
+  align-items: center;
+  background: linear-gradient(135deg, #e7f4ef, #edf1f7);
+  color: var(--color-primary);
+  display: flex;
+  font-size: 2rem;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 140px;
+}
+
+.enrollment-card__media img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.enrollment-card__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.enrollment-card__body h2,
+.progress-section__header h2,
+.lesson-player__side h2 {
+  margin: 0;
+}
+
+.enrollment-card__body p,
+.progress-section__header p {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.progress-meter {
+  background: var(--color-surface-muted);
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.progress-meter span {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  display: block;
+  height: 100%;
+}
+
+.progress-tree,
+.progress-lesson-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.progress-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.progress-section__header,
+.progress-lesson-list li,
+.lesson-player__header,
+.lesson-player__footer {
+  align-items: center;
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+}
+
+.progress-lesson-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.progress-lesson-list li {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.progress-lesson-list li.is-complete {
+  background: #ecfdf3;
+  border-color: #75c596;
+}
+
+.progress-dot {
+  align-items: center;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 800;
+  height: 32px;
+  justify-content: center;
+  min-width: 32px;
+}
+
+.progress-lesson-list div {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress-lesson-list small {
+  color: var(--color-muted);
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.lesson-player {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.lesson-player__header {
+  align-items: flex-start;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+
+.lesson-player__header h1 {
+  margin-bottom: var(--space-3);
+}
+
+.lesson-player__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+.lesson-player__main,
+.lesson-player__side,
+.lesson-content-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.lesson-content-panel video {
+  aspect-ratio: 16 / 9;
+  background: #111827;
+  border-radius: var(--radius-md);
+  width: 100%;
+}
+
+.compact-lesson-nav {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.compact-lesson-nav a {
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: 40px minmax(0, 1fr);
+  padding: var(--space-2);
+}
+
+.compact-lesson-nav span {
+  align-items: center;
+  background: var(--color-surface-muted);
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 800;
+  height: 28px;
+  justify-content: center;
+  min-width: 28px;
+}
+
+.compact-lesson-nav li.is-active a {
+  border-color: var(--color-primary);
+}
+
+.flashcard-view {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-3);
+  min-height: 220px;
+  padding: var(--space-5);
+  text-align: left;
+}
+
+.flashcard-view span {
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.flashcard-view strong {
+  font-size: 1.35rem;
+}
+
+.article-reader {
+  color: var(--color-text);
+  line-height: 1.7;
+  max-width: 72ch;
+}
+
+.transcript-panel {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.audit-drawer {
+  max-width: none;
+}
+
+.metadata-json {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: auto;
+  padding: var(--space-4);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 @media (max-width: 860px) {
   .app-frame--workspace {
     grid-template-columns: 1fr;
@@ -688,12 +1549,66 @@
   }
 
   .filter-bar,
-  .course-hero {
+  .filter-bar--compact,
+  .course-hero,
+  .messaging-shell,
+  .ticket-detail-grid {
     grid-template-columns: 1fr;
   }
 
   .page-heading--with-action {
     display: grid;
+  }
+
+  .content-manager__header,
+  .section-card__header,
+  .lesson-row {
+    align-items: stretch;
+    display: grid;
+  }
+
+  .section-card__actions,
+  .lesson-row__actions,
+  .lesson-type-menu {
+    justify-content: flex-start;
+  }
+
+  .outline-lesson-list li,
+  .progress-lesson-list li,
+  .lesson-player__header,
+  .lesson-player__footer {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .lesson-player__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .message-thread__header,
+  .message-bubble > div,
+  .message-bubble footer {
+    align-items: flex-start;
+    display: grid;
+  }
+
+  .message-bubble {
+    max-width: 100%;
+  }
+
+  .notification-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .notification-row__actions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .file-upload-field__header,
+  .upload-progress {
+    display: grid;
+    grid-template-columns: 1fr;
   }
 }
 

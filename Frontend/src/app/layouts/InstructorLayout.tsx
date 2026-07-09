@@ -1,5 +1,7 @@
 import { Link, Outlet } from "react-router-dom";
 import { useAuth } from "../../features/auth/useAuth";
+import { UnreadMessageBadge } from "../../features/messaging/components/UnreadMessageBadge";
+import { NotificationBadge } from "../../features/notifications/components/NotificationBadge";
 import { Button } from "../../shared/components/Button";
 
 export function InstructorLayout() {
@@ -15,6 +17,16 @@ export function InstructorLayout() {
           <Link to="/instructor">Dashboard</Link>
           <Link to="/instructor/courses">My courses</Link>
           <Link to="/instructor/courses/new">Create course</Link>
+          <Link className="nav-link-with-badge" to="/instructor/messages">
+            Messages
+            <UnreadMessageBadge />
+          </Link>
+          <Link to="/instructor/support/new">Support</Link>
+          <Link to="/support/my">My tickets</Link>
+          <Link className="nav-link-with-badge" to="/notifications">
+            Notifications
+            <NotificationBadge />
+          </Link>
           <Link to="/profile">Profile</Link>
         </nav>
         {auth.user ? (

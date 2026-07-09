@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { AuthContext, type AuthContextValue } from "../../src/features/auth/auth-context";
-import { PublicOnlyRoute, RequireAuth } from "../../src/features/auth/guards";
+import { PublicOnlyRoute, RequireAuth, RequireRole } from "../../src/features/auth/guards";
 
 const anonymousAuthValue: AuthContextValue = {
   status: "anonymous",
@@ -62,12 +62,34 @@ describe("route guards", () => {
                 </PublicOnlyRoute>
               }
             />
-            <Route path="/profile" element={<p>Profile route</p>} />
+            <Route path="/learn" element={<p>Learner route</p>} />
           </Routes>
         </MemoryRouter>
       </AuthContext.Provider>
     );
 
-    expect(await screen.findByText("Profile route")).toBeInTheDocument();
+    expect(await screen.findByText("Learner route")).toBeInTheDocument();
+  });
+
+  it("shows forbidden state when learner opens an instructor route", async () => {
+    render(
+      <AuthContext.Provider value={authenticatedAuthValue}>
+        <MemoryRouter initialEntries={["/instructor"]}>
+          <Routes>
+            <Route
+              path="/instructor"
+              element={
+                <RequireRole roles={["instructor"]}>
+                  <p>Instructor route</p>
+                </RequireRole>
+              }
+            />
+          </Routes>
+        </MemoryRouter>
+      </AuthContext.Provider>
+    );
+
+    expect(await screen.findByRole("heading", { name: "Forbidden" })).toBeInTheDocument();
+    expect(screen.queryByText("Instructor route")).not.toBeInTheDocument();
   });
 });

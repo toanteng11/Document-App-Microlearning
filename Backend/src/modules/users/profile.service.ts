@@ -2,6 +2,7 @@ import { UserModel, type UserDocument } from "../../models/User.model";
 import type { GraphQLContext } from "../../graphql/context";
 import { AuthenticationError, NotFoundError } from "../../shared/errors";
 import { requireAuth, requireCsrf } from "../auth/auth.guards";
+import { linkUploadAssetByUrl } from "../upload/upload.service";
 import { normalizeUpdateMyProfileInput, type UpdateMyProfileInput } from "./profile.validation";
 
 export async function getMyProfile(context: GraphQLContext): Promise<UserDocument> {
@@ -36,6 +37,15 @@ export async function updateMyProfile(
 
   if (!updatedProfile) {
     throw new NotFoundError("Hồ sơ người dùng không tồn tại");
+  }
+
+  if (Object.prototype.hasOwnProperty.call(update, "avatar_url")) {
+    await linkUploadAssetByUrl({
+      publicUrl: update.avatar_url,
+      usageType: "avatar",
+      targetType: "user",
+      targetId: user._id
+    });
   }
 
   return updatedProfile;

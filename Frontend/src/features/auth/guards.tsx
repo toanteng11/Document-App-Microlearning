@@ -11,7 +11,7 @@ export function PublicOnlyRoute({ children }: PropsWithChildren) {
   const params = new URLSearchParams(location.search);
 
   if (auth.status === "loading") {
-    return <LoadingState title="Đang kiểm tra phiên đăng nhập" />;
+    return <LoadingState title="Checking session" />;
   }
 
   if (auth.status === "authenticated" && auth.user) {
@@ -27,7 +27,7 @@ export function RequireAuth({ children }: PropsWithChildren) {
   const next = `${location.pathname}${location.search}`;
 
   if (auth.status === "loading") {
-    return <LoadingState title="Đang kiểm tra quyền truy cập" />;
+    return <LoadingState title="Checking access" />;
   }
 
   if (auth.status === "anonymous") {
@@ -46,7 +46,7 @@ export function RequireRole({
   const auth = useAuth();
 
   if (auth.status === "loading") {
-    return <LoadingState title="Đang kiểm tra quyền truy cập" />;
+    return <LoadingState title="Checking access" />;
   }
 
   if (!auth.user) {
@@ -57,8 +57,8 @@ export function RequireRole({
     return (
       <section className="surface-panel surface-panel--danger">
         <p className="eyebrow">403</p>
-        <h1>Không có quyền truy cập</h1>
-        <p className="lede">Tài khoản hiện tại không có quyền mở màn hình này.</p>
+        <h1>Forbidden</h1>
+        <p className="lede">The current account cannot open this screen.</p>
       </section>
     );
   }

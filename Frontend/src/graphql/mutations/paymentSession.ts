@@ -1,46 +1,26 @@
 import { gql } from "@apollo/client";
+import { PAYMENT_SESSION_FIELDS } from "../fragments/payment";
 
 export const CREATE_PAYMENT_SESSION_MUTATION = gql`
+  ${PAYMENT_SESSION_FIELDS}
+
   mutation CreatePaymentSession($courseId: ID!) {
     createPaymentSession(courseId: $courseId) {
-      _id
-      amount
-      currency
-      status
-      expires_at
-      course {
-        _id
-        title
-        price
-        currency
-      }
+      ...PaymentSessionFields
     }
   }
 `;
 
 export const CONFIRM_PAYMENT_SESSION_MUTATION = gql`
+  ${PAYMENT_SESSION_FIELDS}
+
   mutation ConfirmPaymentSession($id: ID!) {
     confirmPaymentSession(id: $id) {
       session {
-        _id
-        status
-        paid_at
-        expires_at
-        amount
-        currency
-        course {
-          _id
-          title
-          price
-          currency
-        }
+        ...PaymentSessionFields
       }
       enrollment {
-        _id
-        course_id
-        learner_id
-        status
-        progress_percent
+        ...EnrollmentSummaryFields
       }
     }
   }

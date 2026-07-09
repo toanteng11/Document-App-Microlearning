@@ -49,6 +49,8 @@ export function requireCsrf(context: GraphQLContext): void {
     cookieToken.length !== headerToken.length ||
     !crypto.timingSafeEqual(Buffer.from(cookieToken), Buffer.from(headerToken))
   ) {
-    throw new AuthorizationError("CSRF token không hợp lệ");
+    throw new AuthorizationError("CSRF token không hợp lệ", {
+      domainCode: "CSRF_INVALID"
+    });
   }
 }

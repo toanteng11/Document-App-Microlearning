@@ -1,4 +1,5 @@
 import request from "supertest";
+import { Types } from "mongoose";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../../src/app/createApp";
 import { CourseModel } from "../../src/models/Course.model";
@@ -242,7 +243,7 @@ describe("Course Catalog/Authoring GraphQL", () => {
       .post("/graphql")
       .send({
         query: `
-          query SearchCourses($keyword: String) {
+          query SearchCourses($keyword: String!) {
             searchCourses(keyword: $keyword) {
               courses {
                 _id
@@ -269,6 +270,33 @@ describe("Course Catalog/Authoring GraphQL", () => {
         status: "published"
       })
     ]);
+  });
+
+  it("rejects course search keywords longer than the BA validation limit", async () => {
+    await seedBaseCourses();
+
+    const response = await request(app)
+      .post("/graphql")
+      .send({
+        query: `
+          query SearchCourses($keyword: String!) {
+            searchCourses(keyword: $keyword) {
+              courses {
+                _id
+              }
+            }
+          }
+        `,
+        variables: {
+          keyword: "x".repeat(101)
+        }
+      })
+      .expect(200);
+
+    expect(response.body.errors[0].extensions).toMatchObject({
+      code: "BAD_USER_INPUT",
+      field: "search"
+    });
   });
 
   it("hides draft course detail from public users but allows the owner instructor to view it", async () => {
@@ -324,6 +352,53 @@ describe("Course Catalog/Authoring GraphQL", () => {
     });
   });
 
+  it("returns only current instructor courses from getMyCourses", async () => {
+    await seedBaseCourses();
+    const ownerAgent = await loginAs(app, "instructor.alpha@example.test");
+
+    const response = await ownerAgent
+      .post("/graphql")
+      .send({
+        query: `
+          query MyDraftCourses($status: CourseStatus, $pagination: PaginationInput) {
+            getMyCourses(status: $status, pagination: $pagination) {
+              courses {
+                _id
+                title
+                status
+                instructor {
+                  email
+                }
+              }
+              pagination {
+                total
+              }
+            }
+          }
+        `,
+        variables: {
+          status: "draft",
+          pagination: {
+            page: 1,
+            limit: 10
+          }
+        }
+      })
+      .expect(200);
+
+    expect(response.body.errors).toBeUndefined();
+    expect(response.body.data.getMyCourses.pagination.total).toBe(1);
+    expect(response.body.data.getMyCourses.courses).toEqual([
+      expect.objectContaining({
+        title: "React Internal Draft Course",
+        status: "draft",
+        instructor: {
+          email: "instructor.alpha@example.test"
+        }
+      })
+    ]);
+  });
+
   it("allows an instructor to create a draft course owned by them", async () => {
     await seedBaseCourses();
     const instructorAgent = await loginAs(app, "instructor.alpha@example.test");
@@ -339,6 +414,7 @@ describe("Course Catalog/Authoring GraphQL", () => {
               status
               price
               tags
+              thumbnail_url
               total_lessons
               instructor {
                 email
@@ -353,7 +429,8 @@ describe("Course Catalog/Authoring GraphQL", () => {
             level: "beginner",
             category: "data_science",
             price: 0,
-            tags: ["Data", "DATA", "analytics"]
+            tags: ["Data", "DATA", "analytics"],
+            thumbnail_url: "https://example.com/data-science-basics.png"
           }
         }
       })
@@ -365,6 +442,7 @@ describe("Course Catalog/Authoring GraphQL", () => {
       status: "draft",
       price: 0,
       tags: ["data", "analytics"],
+      thumbnail_url: "https://example.com/data-science-basics.png",
       total_lessons: 0,
       instructor: {
         email: "instructor.alpha@example.test"
@@ -426,6 +504,34 @@ describe("Course Catalog/Authoring GraphQL", () => {
     expect(invalidResponse.body.errors[0].extensions).toMatchObject({
       code: "BAD_USER_INPUT",
       field: "title"
+    });
+
+    const invalidTagResponse = await instructorAgent
+      .post("/graphql")
+      .send({
+        query: `
+          mutation CreateCourse($input: CreateCourseInput!) {
+            createCourse(input: $input) {
+              _id
+            }
+          }
+        `,
+        variables: {
+          input: {
+            title: "Valid Course Title",
+            description: "This description is valid enough for the service.",
+            level: "beginner",
+            category: "technology",
+            price: 0,
+            tags: ["x".repeat(31)]
+          }
+        }
+      })
+      .expect(200);
+
+    expect(invalidTagResponse.body.errors[0].extensions).toMatchObject({
+      code: "BAD_USER_INPUT",
+      field: "tags"
     });
   });
 
@@ -514,6 +620,36 @@ describe("Course Catalog/Authoring GraphQL", () => {
       code: "BAD_USER_INPUT",
       field: "sections",
       domainCode: "COURSE_MISSING_SECTIONS"
+    });
+
+    await CourseModel.db.collection("sections").insertOne({
+      _id: new Types.ObjectId(),
+      course_id: draftCourse._id,
+      title: "Getting started",
+      order: 1
+    });
+
+    const emptySectionPublishResponse = await instructorAgent
+      .post("/graphql")
+      .send({
+        query: `
+          mutation PublishCourse($id: ID!) {
+            publishCourse(id: $id) {
+              _id
+              status
+            }
+          }
+        `,
+        variables: {
+          id: String(draftCourse._id)
+        }
+      })
+      .expect(200);
+
+    expect(emptySectionPublishResponse.body.errors[0].extensions).toMatchObject({
+      code: "BAD_USER_INPUT",
+      field: "lessons",
+      domainCode: "COURSE_SECTION_WITHOUT_LESSON"
     });
 
     const archiveResponse = await instructorAgent

@@ -82,16 +82,17 @@
 
 ## 5. QA Tasks
 
-| ID       | Task                                     | Priority | Dependency     | Status | Acceptance Criteria                           |
-| -------- | ---------------------------------------- | -------- | -------------- | ------ | --------------------------------------------- |
-| QA-02-01 | Prepare Course fixtures                  | High     | BE model       | Done   | Published/free/paid/draft/archived data ready |
-| QA-02-02 | Backend catalog test matrix              | High     | BE-02-14       | Done   | `TC-COURSE-01..03` mapped                     |
-| QA-02-03 | Backend instructor/RBAC test matrix      | High     | BE-02-14       | Done   | `TC-COURSE-04..06` mapped                     |
-| QA-02-04 | Frontend catalog/detail tests            | High     | FE-02-16       | Done   | Loading/empty/success/error covered           |
-| QA-02-05 | Frontend instructor form/checklist tests | High     | FE-02-16       | Done   | Validation/publish blocked covered            |
-| QA-02-06 | Manual smoke public catalog              | High     | BE/FE complete | Done   | Smoke pass against local backend/frontend     |
-| QA-02-07 | Manual smoke instructor course core      | High     | BE/FE complete | Done   | Create/edit/publish blocked flow pass         |
-| QA-02-08 | Security/RBAC review                     | High     | BE/FE complete | Done   | No public leak, owner checks pass             |
+| ID       | Task                                     | Priority | Dependency      | Status | Acceptance Criteria                           |
+| -------- | ---------------------------------------- | -------- | --------------- | ------ | --------------------------------------------- |
+| QA-02-01 | Prepare Course fixtures                  | High     | BE model        | Done   | Published/free/paid/draft/archived data ready |
+| QA-02-02 | Backend catalog test matrix              | High     | BE-02-14        | Done   | `TC-COURSE-01..03` mapped                     |
+| QA-02-03 | Backend instructor/RBAC test matrix      | High     | BE-02-14        | Done   | `TC-COURSE-04..06` mapped                     |
+| QA-02-04 | Frontend catalog/detail tests            | High     | FE-02-16        | Done   | Loading/empty/success/error covered           |
+| QA-02-05 | Frontend instructor form/checklist tests | High     | FE-02-16        | Done   | Validation/publish blocked covered            |
+| QA-02-06 | Manual smoke public catalog              | High     | BE/FE complete  | Done   | Smoke pass against local backend/frontend     |
+| QA-02-07 | Manual smoke instructor course core      | High     | BE/FE complete  | Done   | Create/edit/publish blocked flow pass         |
+| QA-02-08 | Security/RBAC review                     | High     | BE/FE complete  | Done   | No public leak, owner checks pass             |
+| QA-02-09 | Final QA/DevOps execution checklist      | High     | QA/OPS complete | Done   | Evidence and residual risks recorded          |
 
 ---
 
@@ -106,6 +107,7 @@
 | OPS-02-05 | Update README if Course setup changes | Medium   | BE/FE complete | Done   | Dev can run/test Course flow                      |
 | OPS-02-06 | Fill Sprint Report                    | High     | QA complete    | Done   | Done/deferred/evidence recorded                   |
 | OPS-02-07 | Add Sprint 2 smoke seed command       | Medium   | QA-02-06..07   | Done   | `npm run seed:sprint2` can recreate smoke data    |
+| OPS-02-08 | Verify generated artifact status      | Medium   | FE/BE build    | Done   | Build did not add tracked `dist` artifacts        |
 
 ---
 

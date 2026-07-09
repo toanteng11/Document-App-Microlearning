@@ -23,7 +23,8 @@ const optionalString = z.preprocess((value) => {
   return value;
 }, z.string().optional());
 
-const envSchema = z.object({
+const envSchema = z
+  .object({
   NODE_ENV: z.enum(["development", "test", "staging", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(4000),
   APP_BASE_URL: z.string().url(),
@@ -48,6 +49,7 @@ const envSchema = z.object({
   PAYMENT_SESSION_TTL_MINUTES: z.coerce.number().int().positive().default(10),
   PAYMENT_MOCK_CHECKOUT_ENABLED: booleanFromString.default(true),
   PAYMENT_PROVIDER_ENABLED: booleanFromString.default(false),
+  VIDEO_COMPLETION_THRESHOLD_PERCENT: z.coerce.number().int().min(1).max(100).default(80),
 
   JWT_ACCESS_TTL_MINUTES: z.coerce.number().int().min(1).max(60).default(15),
   JWT_REFRESH_TTL_DAYS: z.coerce.number().int().min(1).max(90).default(30),
@@ -62,9 +64,18 @@ const envSchema = z.object({
   ADMIN_PASSWORD: optionalString,
   ADMIN_FULL_NAME: z.string().trim().min(2).max(100).default("System Admin"),
 
-  UPLOAD_PROVIDER: z.enum(["local", "s3", "cloudinary"]).default("local"),
+  UPLOAD_PROVIDER: z.enum(["local", "cloudinary"]).default("local"),
+  UPLOAD_MAX_AVATAR_MB: z.coerce.number().int().positive().default(2),
   UPLOAD_MAX_IMAGE_MB: z.coerce.number().int().positive().default(5),
   UPLOAD_MAX_VIDEO_MB: z.coerce.number().int().positive().default(500),
+  UPLOAD_RATE_LIMIT: z.coerce.number().int().positive().default(20),
+  UPLOAD_ORPHAN_GRACE_HOURS: z.coerce.number().int().positive().default(24),
+  LOCAL_UPLOAD_DIR: z.string().min(1).default("storage/uploads"),
+  CLOUDINARY_CLOUD_NAME: optionalString,
+  CLOUDINARY_API_KEY: optionalString,
+  CLOUDINARY_API_SECRET: optionalString,
+  CLOUDINARY_UPLOAD_FOLDER: optionalString,
+  CLOUDINARY_SECURE_URL_ONLY: booleanFromString.default(true),
   STORAGE_BUCKET: z.string().default("local-dev"),
   STORAGE_REGION: optionalString,
   STORAGE_ACCESS_KEY_ID: optionalString,
@@ -79,8 +90,28 @@ const envSchema = z.object({
   LOG_LEVEL: z.enum(["trace", "debug", "info", "warn", "error", "fatal"]).default("info"),
   SENTRY_DSN: optionalString,
   JOB_SCHEDULER_ENABLED: booleanFromString.default(false),
+  AUDIT_RETENTION_DAYS: z.coerce.number().int().positive().default(365),
   BACKUP_ENABLED: booleanFromString.default(false)
-});
+  })
+  .superRefine((value, context) => {
+    if (value.UPLOAD_PROVIDER !== "cloudinary") {
+      return;
+    }
+
+    for (const key of [
+      "CLOUDINARY_CLOUD_NAME",
+      "CLOUDINARY_API_KEY",
+      "CLOUDINARY_API_SECRET"
+    ] as const) {
+      if (!value[key]) {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: [key],
+          message: `${key} is required when UPLOAD_PROVIDER=cloudinary`
+        });
+      }
+    }
+  });
 
 export type AppEnv = z.infer<typeof envSchema> & {
   CORS_ALLOWED_ORIGINS_LIST: string[];

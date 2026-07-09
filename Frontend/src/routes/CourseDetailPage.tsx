@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { CourseHero } from "../features/catalog/components/CourseHero";
 import { CourseOutlinePreview } from "../features/catalog/components/CourseOutlinePreview";
 import type { Course } from "../features/catalog/course.types";
+import { EnrollmentCTA } from "../features/enrollment/components/EnrollmentCTA";
 import { useAuth } from "../features/auth/useAuth";
 import { GET_COURSE_DETAIL_QUERY } from "../graphql/queries/courses";
 import { Button } from "../shared/components/Button";
@@ -63,16 +64,8 @@ export function CourseDetailPage() {
       <CourseHero course={course} />
 
       <section className="content-band">
-        <p className="eyebrow">Access</p>
-        <h2>{course.price > 0 ? "Paid course" : "Free course"}</h2>
-        <p className="lede">
-          Course-specific enrollment and mock checkout are planned for Sprint 4. This screen now
-          shows the correct catalog/detail state without granting access.
-        </p>
+        <EnrollmentCTA course={course} isOwner={isOwner} />
         <div className="action-row">
-          <Button type="button" disabled>
-            {course.price > 0 ? "Checkout available in Sprint 4" : "Enroll available in Sprint 4"}
-          </Button>
           {isOwner ? (
             <>
               <Button asChild variant="secondary">

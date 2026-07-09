@@ -1,15 +1,18 @@
 import { ApolloClient, ApolloLink, HttpLink, InMemoryCache } from "@apollo/client";
 import { ErrorLink } from "@apollo/client/link/error";
+import { getCookieValue } from "../shared/lib/cookies";
 
 const graphqlUrl = import.meta.env.VITE_GRAPHQL_URL || "http://localhost:4000/graphql";
 
 const requestIdLink = new ApolloLink((operation, forward) => {
   const requestId = crypto.randomUUID?.() ?? `req_${Date.now()}`;
+  const csrfToken = getCookieValue("csrfToken");
 
   operation.setContext(({ headers = {} }) => ({
     headers: {
       ...headers,
-      "X-Request-Id": requestId
+      "X-Request-Id": requestId,
+      ...(csrfToken ? { "X-CSRF-Token": csrfToken } : {})
     }
   }));
 

@@ -16,6 +16,8 @@ export type CourseCategory =
 
 export type PriceType = "free" | "paid" | "all";
 
+export type LessonType = "video" | "flashcard" | "article";
+
 export type PaginationInfo = {
   total: number;
   page: number;
@@ -25,15 +27,62 @@ export type PaginationInfo = {
   hasPrevPage: boolean;
 };
 
-export type CourseSection = {
+export type VideoLessonContent = {
+  __typename: "VideoContent";
+  video_url: string;
+  thumbnail_url?: string | null;
+  duration_seconds: number;
+  transcript?: string | null;
+};
+
+export type Flashcard = {
+  front: string;
+  back: string;
+};
+
+export type FlashcardLessonContent = {
+  __typename: "FlashcardContent";
+  cards: Flashcard[];
+};
+
+export type ArticleLessonContent = {
+  __typename: "ArticleContent";
+  body: string;
+  reading_time_min?: number | null;
+};
+
+export type LessonContent = VideoLessonContent | FlashcardLessonContent | ArticleLessonContent;
+
+export type CourseLesson = {
+  __typename?: "Lesson";
   _id: string;
+  section_id: string;
+  course_id: string;
+  title: string;
+  type: LessonType;
+  order: number;
+  is_free_preview: boolean;
+  duration_min?: number | null;
+  content?: LessonContent | null;
+  created_at: string;
+  updated_at?: string | null;
+};
+
+export type CourseSection = {
+  __typename?: "Section";
+  _id: string;
+  course_id?: string;
   title: string;
   description?: string | null;
   order: number;
   lesson_count: number;
+  lessons?: CourseLesson[] | null;
+  created_at?: string;
+  updated_at?: string | null;
 };
 
 export type Course = {
+  __typename?: "Course";
   _id: string;
   title: string;
   description: string;
@@ -77,6 +126,7 @@ export type CreateCourseInput = {
   category: CourseCategory;
   price: number;
   tags?: string[];
+  thumbnail_url?: string | null;
 };
 
 export type UpdateCourseInput = Partial<CreateCourseInput> & {

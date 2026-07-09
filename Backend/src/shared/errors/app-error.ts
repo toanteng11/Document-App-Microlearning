@@ -6,6 +6,12 @@ export type AppErrorCode =
   | "CONFLICT"
   | "PAYMENT_SESSION_EXPIRED"
   | "RATE_LIMITED"
+  | "QUERY_TOO_COMPLEX"
+  | "UPLOAD_FILE_REQUIRED"
+  | "UPLOAD_TOO_MANY_FILES"
+  | "UPLOAD_FILE_TOO_LARGE"
+  | "UPLOAD_INVALID_TYPE"
+  | "UPLOAD_STORAGE_FAILED"
   | "INTERNAL_SERVER_ERROR";
 
 export type AppErrorDetails = {
@@ -69,8 +75,24 @@ export class PaymentSessionExpiredError extends AppError {
 }
 
 export class RateLimitError extends AppError {
-  constructor(message = "Too many requests") {
-    super(message, "RATE_LIMITED", 429);
+  constructor(message = "Too many requests", details?: AppErrorDetails) {
+    super(message, "RATE_LIMITED", 429, details);
+  }
+}
+
+export class UploadError extends AppError {
+  constructor(
+    message: string,
+    code:
+      | "UPLOAD_FILE_REQUIRED"
+      | "UPLOAD_TOO_MANY_FILES"
+      | "UPLOAD_FILE_TOO_LARGE"
+      | "UPLOAD_INVALID_TYPE"
+      | "UPLOAD_STORAGE_FAILED",
+    statusCode: number,
+    details?: AppErrorDetails
+  ) {
+    super(message, code, statusCode, details);
   }
 }
 

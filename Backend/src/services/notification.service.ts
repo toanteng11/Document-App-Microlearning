@@ -1,19 +1,14 @@
-export type NotificationEvent = {
-  userId: string;
-  type: string;
-  title: string;
-  body?: string;
-  metadata?: Record<string, unknown>;
-};
-
-export interface NotificationService {
-  create(event: NotificationEvent): Promise<void>;
-}
-
-export class NoopNotificationService implements NotificationService {
-  async create(_event: NotificationEvent): Promise<void> {
-    return Promise.resolve();
-  }
-}
-
-export const notificationService: NotificationService = new NoopNotificationService();
+export {
+  createManyNotifications,
+  createNotification,
+  getMyNotifications,
+  getUnreadNotificationCount,
+  markAllNotificationsRead,
+  markNotificationRead,
+  notificationService
+} from "../modules/notifications/notification.service";
+export type {
+  NotificationEvent,
+  NotificationListResult,
+  NotificationService
+} from "../modules/notifications/notification.types";

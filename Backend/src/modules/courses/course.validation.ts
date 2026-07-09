@@ -3,6 +3,7 @@ import { Types } from "mongoose";
 import { COURSE_CATEGORIES, COURSE_LEVELS, COURSE_STATUSES, PRICE_TYPES } from "./course.constants";
 import { ValidationError } from "../../shared/errors";
 import type {
+  AdminCourseFilterInput,
   CourseFilterInput,
   CreateCourseInput,
   MyCoursesArgs,
@@ -13,9 +14,11 @@ import type {
 const titleSchema = z.string().trim().min(10).max(200);
 const descriptionSchema = z.string().trim().min(20);
 const priceSchema = z.number().finite().min(0);
-const tagSchema = z.string().trim().min(1).max(32);
+const tagSchema = z.string().trim().min(1).max(30);
 const tagsSchema = z.array(tagSchema).max(10);
+const searchSchema = z.string().trim().max(100);
 const thumbnailUrlSchema = z.string().trim().url();
+const archiveReasonSchema = z.string().trim().min(10).max(500);
 const courseLevelSchema = z.enum(COURSE_LEVELS);
 const courseCategorySchema = z.enum(COURSE_CATEGORIES);
 const courseStatusSchema = z.enum(COURSE_STATUSES);
@@ -73,6 +76,21 @@ export function normalizeCourseTags(value: unknown): string[] {
   return [...new Set(normalizedTags)];
 }
 
+export function normalizeCourseSearch(value: unknown): string | undefined {
+  if (value === undefined || value === null) {
+    return undefined;
+  }
+
+  const search = parseOrThrow(
+    searchSchema,
+    value,
+    "Tu khoa tim kiem khong qua 100 ky tu",
+    "search"
+  );
+
+  return search.length > 0 ? search : undefined;
+}
+
 export function normalizeOptionalThumbnailUrl(value: unknown): string | null | undefined {
   if (value === undefined) {
     return undefined;
@@ -104,7 +122,10 @@ export function normalizeCreateCourseInput(input: CreateCourseInput) {
     level: normalizeCourseLevel(input.level),
     category: normalizeCourseCategory(input.category),
     price: normalizeCoursePrice(input.price),
-    tags: normalizeCourseTags(input.tags)
+    tags: normalizeCourseTags(input.tags),
+    ...(input.thumbnail_url !== undefined
+      ? { thumbnail_url: normalizeOptionalThumbnailUrl(input.thumbnail_url) }
+      : {})
   };
 }
 
@@ -142,7 +163,7 @@ export function normalizeUpdateCourseInput(input: UpdateCourseInput) {
 }
 
 export function normalizeCourseFilter(input?: CourseFilterInput | null) {
-  const search = input?.search?.trim();
+  const search = normalizeCourseSearch(input?.search);
 
   return {
     ...(search ? { search } : {}),
@@ -152,6 +173,43 @@ export function normalizeCourseFilter(input?: CourseFilterInput | null) {
       ? parseOrThrow(priceTypeSchema, input.priceType, "Kieu gia khong hop le", "priceType")
       : "all"
   };
+}
+
+export function normalizeAdminCourseFilter(input?: AdminCourseFilterInput | null) {
+  const search = normalizeCourseSearch(input?.search);
+  const instructorId = input?.instructorId ?? undefined;
+
+  if (instructorId && !Types.ObjectId.isValid(instructorId)) {
+    throwValidation("Instructor ID khong hop le", "instructorId");
+  }
+
+  return {
+    ...(search ? { search } : {}),
+    ...(input?.status ? { status: normalizeCourseStatus(input.status) } : {}),
+    ...(input?.category ? { category: normalizeCourseCategory(input.category) } : {}),
+    ...(input?.level ? { level: normalizeCourseLevel(input.level) } : {}),
+    ...(instructorId ? { instructorId } : {})
+  };
+}
+
+export function normalizeArchiveCourseReason(
+  value: unknown,
+  options: { required: boolean }
+): string | null {
+  if (value === undefined || value === null || value === "") {
+    if (options.required) {
+      throwValidation("Ly do archive course la bat buoc", "reason");
+    }
+
+    return null;
+  }
+
+  return parseOrThrow(
+    archiveReasonSchema,
+    value,
+    "Ly do archive can tu 10 den 500 ky tu",
+    "reason"
+  );
 }
 
 export function normalizeMyCoursesArgs(args: MyCoursesArgs) {

@@ -42,7 +42,7 @@ export function CourseCard({ course }: CourseCardProps) {
           <div>
             <dt>Scope</dt>
             <dd>
-              {course.total_lessons} lessons · {formatDuration(course.total_duration_min)}
+              {course.total_lessons} lessons / {formatDuration(course.total_duration_min)}
             </dd>
           </div>
         </dl>
